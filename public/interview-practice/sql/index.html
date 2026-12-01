@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SQL practice lab</title><link rel="stylesheet" href="./lab.css"></head><body>
+<main><a href="../index.html#round/technical" style="display:inline-block;color:#944b32;margin-bottom:20px">Back to technical practice</a>
+<header><div><p class="kicker">TECHNICAL PRACTICE</p><h1>SQL lab</h1></div><span class="engine">SQLite · local dataset</span></header>
+<label for="exercise">Choose an exercise</label><select id="exercise"></select>
+<div class="layout">
+<section><p id="topic" class="kicker"></p><h2 id="title"></h2><p id="brief"></p><p><strong>Return columns in this order</strong><br><code id="fields"></code></p>
+<details open><summary>Dataset schema</summary><p class="subtle">Fictional accounts and events. Dates use YYYY-MM-DD.</p><div id="schema"></div></details>
+<details id="hint"><summary>Show a hint</summary><p id="clue"></p></details></section>
+<section><label for="editor">Your query</label><textarea autocomplete="off" autocapitalize="none" spellcheck="false" id="editor"></textarea>
+<div class="buttons"><button id="run" type="button">Run SQL</button><button id="check" class="primary" type="button">Check answer</button></div>
+<div id="feedback" role="status" aria-live="polite"></div><div id="results"></div>
+<details id="answer"><summary>Review the reference solution</summary><pre id="solution"></pre><p><strong>Interview follow-up</strong></p><p id="question"></p></details>
+</section></div></main><script src="./exercises.js"></script><script src="./lab.js"></script></body></html>
