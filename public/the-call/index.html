@@ -304,6 +304,17 @@ body:not([data-mode=lobby]) #shade{
   #start .tagline{max-width:260px}
 }
 
+#loading{pointer-events:auto}
+.loadBox{max-width:min(82vw,355px);text-align:center}
+.loadTrack{width:min(60vw,216px);height:4px;background:#ffffff26;border-radius:2px;overflow:hidden;margin:14px auto}
+#loadFill{display:block;height:100%;background:var(--orange);transform-origin:left;transform:scaleX(0);transition:transform .12s linear}
+#retryLoad{min-height:44px;padding:0 20px;background:#fff1;border:1px solid #fff5;border-radius:8px}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+  #callArea,#feedback{right:max(var(--edge),env(safe-area-inset-right));bottom:max(2vh,env(safe-area-inset-bottom))}
+  #tools{right:max(var(--edge),env(safe-area-inset-right))}
+  #strike{width:100%;min-height:46px;font-size:16px}
+}
+
 /* The scoreboard stays off the field while a pitch is in play. */
 body:not([data-mode=lobby]) #boardOpen{display:none}
 #boardOpen{gap:.6em;border-radius:30px;background:#0b111feb;border:1px solid #ffffff42;font-size:clamp(13px,1.66vh,18px);font-weight:720;align-self:stretch;padding:0 .82em 0 1.1em;box-shadow:0 2px 9px #06112326}
@@ -740,7 +751,13 @@ body:not([data-mode=lobby]) #boardOpen{display:none}
     <div class="dialogFooter"><button class="primary" id="resume">Got it</button><button id="newGame" hidden>Restart inning</button></div>
   </dialog>
 </main>
-<div id="loading"><span class="micro">Oracle Park</span></div>
+<div id="loading">
+  <div class="loadBox">
+    <span class="micro" id="loadMessage" role="status">Loading Oracle Park</span>
+    <div class="loadTrack"><i id="loadFill"></i></div>
+    <button class="copy" type="button" id="retryLoad" hidden>Try again</button>
+  </div>
+</div>
 <script>const ASSETS={"clay":"/the-call/assets/clay.webp","stands":"/the-call/assets/stands.webp","mask":"/the-call/assets/mask.webp","lead":"/the-call/assets/lead.webp","stance":"/the-call/assets/stance.webp","catch":"/the-call/assets/catch.webp","motion":"/the-call/assets/motion.webp","tap":"/the-call/assets/tap.webp","taps":"/the-call/assets/taps.webp","defense":"/the-call/assets/defense.webp","LA":"/the-call/assets/la.svg","SF":"/the-call/assets/sf.svg","whiteLA":"/the-call/assets/white-la.svg"};
 ;
 // The ballpark is generated locally. No network requests or audio decoding on a pitch.
@@ -893,32 +910,31 @@ body:not([data-mode=lobby]) #boardOpen{display:none}
       this.batters = 0;
       this.nextBoo = 0;
     }
-    async prepare() {
-      const Audio = globalThis.AudioContext || globalThis.webkitAudioContext;
+    prepare() {
+      // Precompute sounds without opening an audio output. WebKit can keep
+      // suspend() pending until a gesture, even on a suspended context.
       const Offline = globalThis.OfflineAudioContext || globalThis.webkitOfflineAudioContext;
-      if (!Audio || this.ctx || this.standby) return;
-      // Opening the output device is the most expensive step on some systems.
-      // Keep it suspended and source-free while the field images are decoding.
-      try {
-        const c = this.standby = new Audio({latencyHint:'interactive'});
-        await c.suspend();
-        if (this.standby !== c) return;
-        // Match the live rate exactly for ConvolverNode's impulse response.
-        const offline = Offline ? new Offline(2, 128, c.sampleRate) : c;
-        this.bank = buildBank(offline);
-      } catch {
-        // Some browsers require a gesture even to create a silent context.
-        // start() can create either the context or the buffers on demand.
-      }
+      if (!Offline || this.ctx || this.bank) return;
+      try { this.bank = buildBank(new Offline(2, 128, 44100)); }
+      catch { /* Create the buffers on the first tap if necessary. */ }
     }
     start() {
+      try { this._start(); }
+      catch {
+        // Audio is optional, including in restricted in-app browsers.
+        const old = this.ctx;
+        this.ctx = this.master = this.ambient = this.fx = null;
+        try { old?.close()?.catch(() => {}); } catch {}
+      }
+    }
+    _start() {
       const Audio = globalThis.AudioContext || globalThis.webkitAudioContext;
       if (!Audio) return;
       if (!this.ctx) {
-        try { this.ctx = this.standby || new Audio({latencyHint: 'interactive'}); } catch { return; }
-        const c = this.ctx;
-        this.standby = null;
+        // The Start button or spacebar supplies the user gesture on iOS.
+        const c = this.ctx = new Audio({latencyHint: 'interactive'});
         const bank = this.bank || buildBank(c);
+        if (bank.reverb.sampleRate !== c.sampleRate) bank.reverb = stadium(c);
         this.bank = null;
         this.crowd = bank.crowd;
         this.boos = bank.boos;
@@ -1701,11 +1717,24 @@ const Hitting=(()=>{
 const sat=t=>Math.max(0,Math.min(1,t)),ease=t=>sat(t)**2*(3-2*sat(t)),mix=(a,b,t)=>a+(b-a)*t
 const sprites={}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-const loadImages=async()=>{
-  await Promise.all(Object.entries(ASSETS).map(async([name,src])=>{
-    const im=new Image();im.src=src;await im.decode();sprites[name]=im
+const loadImages=async onProgress=>{
+  const entries=Object.entries(ASSETS)
+  let count=0
+  const fonts=document.fonts?Promise.all([
+    document.fonts.load('400 36px Anton'),document.fonts.load('700 12px Inter')
+  ]).catch(()=>{}):Promise.resolve()
+  await Promise.all(entries.map(async([name,src])=>{
+    const im=new Image()
+    await new Promise((resolve,reject)=>{
+      im.onload=resolve
+      im.onerror=()=>reject(new Error('Missing image '+name))
+      im.src=src
+    })
+    sprites[name]=im
+    onProgress?.(++count,entries.length)
   }))
-  await Promise.all([document.fonts.load('400 36px Anton'),document.fonts.load('700 12px Inter')])
+  // A slow font must never block access to the field.
+  await Promise.race([fonts,new Promise(done=>setTimeout(done,400))])
 }
 function radialShadow(c,x,y,w,h,amount){
   c.save();c.translate(x,y);c.scale(w,h)
@@ -1945,7 +1974,7 @@ class Field {
       c.strokeStyle='#0c111f80';c.lineWidth=5;c.stroke()
       c.strokeStyle='#fffefa';c.lineWidth=2.7;c.stroke()
       c.fillStyle='#101621e3'
-      c.beginPath();c.roundRect(x+length+12,y-14,76,28,5);c.fill()
+      c.beginPath();if(c.roundRect)c.roundRect(x+length+12,y-14,76,28,5);else c.rect(x+length+12,y-14,76,28);c.fill()
       c.fillStyle='#ffffff';c.font='750 16px Inter';c.textAlign='center'
       c.fillText(value.toFixed(1)+'″',x+length+50,y+5.8)
     }
@@ -2966,11 +2995,25 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&isPlaying(
 window.addEventListener('blur',()=>{if(isPlaying())pause()})
 window.addEventListener('resize',()=>{if(field){field.resize();if(paused||phase==='end')field.render({time:time(),pitch,ms:time()-release,phase,clock:time()-phaseTime,result,idx})}})
 async function boot(){
-  document.querySelector('.laLogo').src=ASSETS.whiteLA;document.querySelector('.sfLogo').src=ASSETS.SF
-  await Promise.all([loadImages(),audio.prepare()])
-  field=new Field($("field"));Replay.prepare();ready=true;loop();show('loading',false)
+  $('retryLoad').onclick=()=>location.reload()
+  const slow=setTimeout(()=>{
+    put('loadMessage','The field is taking longer to load.')
+    show('retryLoad')
+  },12000)
+  try{
+    document.querySelector('.laLogo').src=ASSETS.whiteLA;document.querySelector('.sfLogo').src=ASSETS.SF
+    const images=loadImages((done,total)=>{$('loadFill').style.transform='scaleX('+(done/total)+')'})
+    // Loading the field must not depend on a browser granting audio access.
+    setTimeout(()=>audio.prepare(),0)
+    await images
+    field=new Field($('field'));Replay.prepare();ready=true;loop();show('loading',false)
+  }catch(e){
+    console.error(e)
+    put('loadMessage','Couldn’t load the field. Check your connection.')
+    show('retryLoad')
+  }finally{clearTimeout(slow)}
 }
-boot().catch(e=>{console.error(e);put('loading','Couldn’t load the field. Reload to try again.')})
+boot()
 })()
 </script>
 <!--
