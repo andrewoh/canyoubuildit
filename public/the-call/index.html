@@ -1,0 +1,2417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Call — Oracle Park</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Call one half-inning of Dodgers vs. Giants at Oracle Park. Trust your eyes, beat the two-second clock and survive an ABS challenge.">
+<link rel="canonical" href="https://www.canyoubuildit.com/the-call">
+<meta property="og:title" content="The Call — Can you umpire a half-inning?">
+<meta property="og:description" content="Dodgers vs. Giants at Oracle Park. Two seconds per pitch. The earlier you call a strike, the more points you can win or lose.">
+<meta property="og:image" content="https://www.canyoubuildit.com/the-call/preview.jpg">
+<meta property="og:url" content="https://www.canyoubuildit.com/the-call">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ff652b' d='M3 3H37V23L20 37L3 23Z'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Inter;font-weight:100 900;src:url("/the-call/assets/inter.woff2") format("woff2")}
+@font-face{font-family:Anton;src:url("/the-call/assets/anton.woff2") format("woff2")}
+:root{--orange:#ff6227;--gold:#ffc147;--ink:#101217;--dim:#bbc0c8;--green:#84ebb8;--red:#ff8c78;--edge:clamp(18px,2.6vw,52px);--title:Anton,Impact,sans-serif}
+*{box-sizing:border-box}body,html,main{margin:0;width:100%;height:100%;overflow:hidden;background:#101217}
+body{color:#fff;font:500 16px/1.4 Inter,Arial,sans-serif;user-select:none;touch-action:manipulation;-webkit-user-select:none;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;outline-offset:4px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{padding:0;background:none;border:none;transition:transform .16s,background .16s,box-shadow .16s;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible{outline:3px solid var(--gold)}
+button:active{transform:scale(.96)}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px;flex-shrink:0}
+h1,h2,h3,p,dl,dd{margin:0}h2{font:400 clamp(34px,5vh,51px)/1.18 var(--title);text-transform:uppercase;letter-spacing:.01em}
+#loading,#shade,#field,#challenge,#post{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#loading{background:#151719;display:grid;place-items:center;z-index:30;color:#fff}
+#shade{background:linear-gradient(180deg,#0809104d,transparent 23%,transparent 63%,#08090a0d 70%,#08090ab3 100%),radial-gradient(ellipse at 50% 40%,transparent 39%,#0e0a1240 98%)}
+body[data-mode=lobby] #shade{background:linear-gradient(180deg,#100f1e38,transparent 19%,transparent 55%,#0d0b0c35 66%,#09090ade 100%),radial-gradient(ellipse at 50% 43%,transparent 39%,#130e1a54 98%)}
+#score,#tools{position:absolute;top:clamp(18px,3.6vh,50px)}
+#score{left:var(--edge);font-size:clamp(14px,min(1.32vw,2.3vh),23px);display:flex;align-items:stretch;border-radius:.52em;box-shadow:0 4px 22px #03091644,inset 0 0 0 1px #ffffff15;background:rgba(12,16,23,.94);backdrop-filter:blur(18px);z-index:2}
+.teams{overflow:hidden;border-radius:.52em 0 0 .52em}
+.team{display:flex;height:2.15em;align-items:center;width:6.45em;letter-spacing:.012em;font-weight:800}
+.team img{width:1.1em;height:1.4em;object-fit:contain;margin:0 .56em 0 .65em}
+.dodgers{background:linear-gradient(107deg,#0756b1,#003570)}.giants{background:linear-gradient(107deg,#26272c,#1a1a1c);border-top:1px solid #ffffff12}
+.team b{font-size:1.15em;margin-left:auto;width:1.62em;text-align:center;line-height:1.86em;background:#01041438;font-weight:770}
+.situation{width:5.4em;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;justify-items:center;padding:0 .28em}
+.inning,#count{display:flex;justify-content:center;align-items:center;font-weight:730;line-height:1;gap:.33em;font-size:.92em}
+.inning i{display:inline-block;border-bottom:.48em solid var(--orange);border-left:.3em solid transparent;border-right:.3em solid transparent}
+#bases{position:relative;width:1.65em;height:1.21em;margin-top:.16em}
+#bases i{position:absolute;transform:rotate(45deg);background:#5d626c;width:.59em;height:.59em;top:.55em;right:0;border-radius:.07em}
+#bases i:nth-child(2){top:0;right:.53em}#bases i:nth-child(3){right:1.06em}
+#outs{display:flex;gap:.27em}#outs i{background:#5d626c;width:.52em;height:.52em;border-radius:50%}
+#bases .active,#outs .active{background:var(--gold)}
+#chances{position:absolute;top:calc(100% + 6px);left:0;right:0;font:750 .57em/1.1 Inter,sans-serif;display:flex;justify-content:space-around;align-items:center;background:#0d1018d9;letter-spacing:.04em;padding:.68em;border-radius:.64em}
+#chances span{color:#c6c9d1}#chances div{display:flex;align-items:center;gap:.34em}
+#chances i{height:.7em;width:.96em;transform:skew(-12deg);background:#515565}
+#chances i:first-of-type{margin-left:.3em}#chances .active{background:#ff6b30}#chances div:first-of-type .active{background:#4897ff}
+#tools{right:var(--edge);display:flex;align-items:center;gap:clamp(7px,.72vw,14px);z-index:3}
+.round{width:clamp(38px,min(3.4vw,5.9vh),54px);aspect-ratio:1;border-radius:50%;background:#10121baf;border:1px solid #ffffff3d;backdrop-filter:blur(16px);box-shadow:0 3px 14px #08051717}
+.round svg{width:51%;height:51%}.round:hover{background:#232632;box-shadow:0 2px 12px #0002}
+#start,#callArea,#feedback{position:absolute;bottom:clamp(24px,5.1vh,86px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;text-align:center}
+.brand{font:400 clamp(52px,10vh,140px)/1.12 var(--title);text-transform:uppercase;letter-spacing:-.017em;color:#fffcf6;display:flex;align-items:center;justify-content:center;gap:.2em;transform:skew(-9deg);margin-bottom:.28em;text-shadow:0 4px 15px #0a0b0f60}
+.brand i{width:.53em;height:.30em;position:relative;display:block;background:linear-gradient(var(--orange) 0 24%,transparent 24% 38%,var(--orange) 38% 62%,transparent 62% 76%,var(--orange) 76%);clip-path:polygon(47% 0,100% 0,100% 100%,47% 100%,0 59%,0 41%)}.brand i:last-child{transform:scaleX(-1)}
+.primary{min-height:clamp(48px,6.8vh,72px);padding:0 1.85em;gap:.62em;border-radius:10px;background:var(--orange);font-weight:780;font-size:clamp(16px,2.16vh,23px);box-shadow:inset 0 1px #ffffff45,0 3px 0 #aa360e,0 6px 20px #0a080828;letter-spacing:-.02em}
+.primary svg{width:1.15em;height:1.15em}.primary:hover{background:#ff7c46;transform:translateY(-2px)}.primary:active{transform:translateY(2px);box-shadow:none}
+#play{min-width:clamp(200px,25vh,300px)}
+.guide,#strike,.micro,.hitterInfo,#pitchBadge,#feedback,#default{ text-shadow:0 1px 8px #03030980}
+.guide{display:flex;align-items:center;gap:1em;margin-top:clamp(19px,3vh,40px);font-size:clamp(13px,1.8vh,19px);font-weight:570;letter-spacing:-.012em}
+.guide span{display:flex;align-items:center;gap:.55em}.guide i{border-radius:50%;background:#ffffffad;width:4px;height:4px}
+kbd{font:750 .78em/1 Inter,sans-serif;letter-spacing:.065em;text-transform:uppercase;display:inline-flex;align-items:center;padding:.52em .88em;color:white;border:1px solid #ffffff88;border-bottom-width:2px;border-radius:5px;background:#ffffff19;box-shadow:0 2px 6px #0002}
+.hitterInfo,#pitchBadge{position:absolute;bottom:5.2vh;left:var(--edge);font-size:clamp(16px,2.35vh,27px);font-weight:710;line-height:1.4}
+#pitchBadge{left:auto;right:var(--edge);text-align:right}
+#pitchType{font-size:.72em;font-weight:540;color:#e3e5e7}
+.micro{font-weight:780;font-size:clamp(10px,1.32vh,14px);letter-spacing:.15em;text-transform:uppercase}
+#batterName,#speed{margin-top:.2em}.hitterInfo .micro,#pitchBadge .micro{color:#fffb}
+#callArea,#feedback{bottom:4.4vh}
+#timing,#detail{margin-bottom:9px}
+#strike{border:1px solid #ffffff55;border-radius:10px;gap:.9em;padding:.72em 1.3em;background:#12151cd9;font-size:clamp(15px,2vh,22px);font-weight:710;backdrop-filter:blur(10px)}
+#strike kbd{font-size:.72em;background:#fafafa;text-shadow:none;color:#15161b;border:0;border-bottom:2px solid #abb0bd}
+#strike:disabled{cursor:default}
+#strike:not(:disabled){border-color:#ff865699;background:#472615de}#strike.locked{background:var(--orange);transform:scale(.97)}
+#default,#pitchInfo{font-size:clamp(13px,1.74vh,18px);font-weight:580}
+.clock{border-radius:20px;overflow:hidden;margin:10px 0;width:98%;height:4px;background:#ffffff3b}.clock div{background:var(--orange);height:100%;transform-origin:left}
+#decision{font:400 clamp(39px,7vh,80px)/1.14 var(--title);text-transform:uppercase;transform:skew(-7deg);margin-bottom:6px}
+#feedback.show{animation:pop .21s ease-out}
+@keyframes pop{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+#challenge,#post{display:grid;place-items:center;z-index:5;background:#090d15a8;backdrop-filter:blur(9px);animation:fadein .2s ease-out}
+@keyframes fadein{from{opacity:0}}
+.reviewBox,.report,dialog{background:#141821f7;box-shadow:0 24px 90px #02040877;border:1px solid #ffffff29;border-radius:20px;color:white;overflow:hidden}
+.reviewBox{width:min(430px,88vw,73vh);padding-bottom:22px;text-align:center}
+.reviewHeader{display:flex;justify-content:space-between;align-items:center;padding:1.2em 1.4em}
+.reviewHeader .micro,.eyebrow{color:#ff804b}#who{font-weight:670;font-size:.9em}
+#reviewMedia{display:grid;overflow:hidden;place-items:center;position:relative;background:#0b0f15}
+#reviewMedia canvas{display:block;width:100%}
+#ruling{font:400 clamp(25px,4vh,46px)/1.1 var(--title);margin:20px 0 9px;text-transform:uppercase}
+#reviewNote,#chartNote{font-size:14px;color:#d7dae1;font-weight:550}#post{pointer-events:auto;overflow:auto;padding:24px}
+.report{width:min(680px,95vw);padding:clamp(22px,4vh,40px);margin:auto}
+.eyebrow{margin-bottom:.65em}.reportBody{display:grid;grid-template-columns:.95fr 1.05fr;gap:7%;margin-top:3.4vh}
+.stats{display:flex;flex-direction:column;justify-content:center}.gradeRow{display:flex;gap:26px;align-items:center}
+#grade{font:400 clamp(72px,12vh,115px)/1.04 var(--title);color:var(--orange);transform:skew(-6deg)}
+.gradeRow b,.gradeRow span{display:block}.gradeRow b{font-size:36px;line-height:1.15;letter-spacing:-.04em}
+.gradeRow span,dt,.reportBottom p{font-size:14px;color:var(--dim)}dl{margin-top:2.5vh}dl>div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff20;padding:.48em 0;font-size:15px}dd{font-weight:730}
+.chartPane{background:#0c1018;border-radius:14px;overflow:hidden;padding:14px 15px;display:flex;flex-direction:column;justify-content:center}
+.chartTop,.reportBottom{display:flex;justify-content:space-between;align-items:center}
+.chartTop button.round{width:32px;background:#ffffff0b;border-color:#ffffff2b}
+.chartTop button.round:hover{background:#ffffff24}#all{height:30px;font-size:11px}
+#chartNote{text-align:center;font-size:12px;min-height:3.1em;line-height:1.55}
+#chartNote i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 .46em 0 1em}
+.reportBottom{margin-top:3.2vh;gap:22px}.reportBottom .primary,.dialogFooter .primary{font-size:16px;min-height:48px;padding:0 23px;flex-shrink:0}
+dialog{padding:32px;width:min(470px,92vw);max-height:92dvh;overflow:auto;margin:auto}dialog::backdrop{background:#0b0e15a1;backdrop-filter:blur(10px)}
+#close{position:absolute;right:24px;top:22px;width:34px;background:#ffffff0b}#close:hover{background:#ffffff26}
+#rules p{color:#d8dbe3;font-size:14px;line-height:1.58;margin:.5em 0 0}#rules p.small{color:#b2b9c7;font-size:13px;margin-top:1.2em}
+#rules h3{font-size:15px;margin-top:1.4em}#rules kbd{padding:.36em .5em;border-color:#ffffff40}#rules strong{color:#fff}
+
+
+
+.dialogFooter{margin-top:25px;display:flex;gap:24px}.dialogFooter .primary{flex-grow:1}#newGame{color:#ced1d7;font-size:14px}
+@media(max-height:600px){
+ #score,#tools{top:14px}#score{font-size:13px}.brand{font-size:9.5vh;margin-bottom:.23em}#start{bottom:3.7vh}.primary{min-height:39px}#play{min-width:172px;font-size:15px}.guide{margin-top:13px;font-size:12px}
+ #callArea,#feedback{bottom:3vh}#strike{padding:.38em .86em}#timing,.clock,#detail{margin:3px auto 5px}#default{display:none}.round{width:32px}
+ .reviewBox{width:min(76vh,80vw);padding-bottom:12px}.reviewHeader{padding:9px 14px}#ruling{margin:10px 0 4px}#reviewNote,#who{font-size:12px}.reportBody{margin:10px 0;gap:22px;grid-template-columns:1fr auto}.chartPane{width:230px}#post{padding:12px}.report{padding:20px;width:540px}dl{margin-top:10px}dl>div{padding:.34em 0}
+}
+@media(max-width:680px){
+ :root{--edge:14px}#tools,#score{top:calc(14px + env(safe-area-inset-top))}#score{font-size:13px}#tools{gap:5px}.round{width:34px}
+ #start{bottom:6vh}.brand{font-size:min(16vw,8.9vh)}.guide{gap:.8em;font-size:13px}
+ .report{padding:22px;width:min(95vw,420px)}#post{padding:12px}.report h2{font-size:34px}.reportBody{display:flex;flex-direction:column;gap:16px;margin-top:15px}
+ .stats{flex-direction:row;justify-content:space-between;align-items:center}.gradeRow{display:block;text-align:center;padding:0 12px}
+ .gradeRow b{font-size:23px;margin-top:5px}.gradeRow span,dt,dd{font-size:12px}#grade{font-size:58px}
+ dl{margin:0;width:60%}dl>div{padding:.35em 0}dl>div:first-child{border:0}
+ .reportBottom{margin-top:16px;gap:10px}.reportBottom p{font-size:11px}.reportBottom .primary{padding:0 14px;min-height:43px;font-size:14px}.chartPane{width:100%;padding:10px 18px}
+ .hitterInfo,#pitchBadge{bottom:21vh;font-size:15px}#strike{font-size:16px}#feedback{bottom:6vh}#timing{font-size:11px}#pitchType{font-size:12px}
+ .reviewHeader{padding:15px}#who{font-size:13px}dialog{padding:25px}
+}
+@media(max-width:365px){#score{font-size:12px}#full{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.reportTitle{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#line{font-size:14px;color:#d4d9e2;font-weight:600}
+@media(max-width:680px){#line{font-size:12px}#pitchBadge,.hitterInfo{bottom:19.5vh}#callArea{bottom:3.3vh}}
+@media(max-height:690px) and (min-height:601px){#start{bottom:4vh}.brand{font-size:9.5vh}.guide{margin-top:16px}#callArea{bottom:3.1vh}#strike{padding:.55em 1.2em}}
+@media(max-height:500px){.brand{font-size:8.5vh}.guide{margin-top:1.8vh}#start{bottom:2.7vh}#callArea{bottom:2vh}.clock{height:3px}#strike{font-size:13px}#timing{display:none}#feedback{bottom:1.8vh}#decision{font-size:8.5vh}}
+@media(max-height:395px){.brand{display:none}#reviewNote{font-size:11px}.reviewBox{width:65vh}}
+
+#park{position:absolute;top:0;left:50%;height:100%;transform:translateX(-50%);pointer-events:none}
+#progress{position:absolute;height:4px;left:0;right:0;bottom:0;background:#070a1059}
+#progress i{display:block;height:100%;width:100%;background:var(--orange);transform-origin:left;transform:scaleX(0)}
+#ledger{min-height:175px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:7px 6px;padding:17px 0}
+#ledger button{font:700 13px Inter;background:#84ebb813;color:var(--green);border:1px solid #84ebb842;width:38px;height:32px;border-radius:6px}
+#ledger button.miss{color:#ff9574;background:#ff855c18;border-color:#ff855c4a}
+#ledger.dense{gap:4px}#ledger.dense button{width:30px;height:26px;font-size:12px}
+#ledger button:is(:hover,.picked){color:#10131b;background:var(--green)}
+#ledger button.miss:is(:hover,.picked){background:#ff9574}
+#reviewNote{padding:0 12px}
+#ruling{font-size:clamp(22px,4vh,min(46px,8vw))}
+#chartNote{min-height:3.2em}
+@media(max-height:600px){#ledger{min-height:128px;padding:10px 0}#ledger button{height:26px;width:32px}#ruling{font-size:clamp(19px,5vh,32px)}}
+@media(max-width:680px){#ledger{min-height:132px; padding:14px 0}#ledger button{width:34px}}
+
+/* Leave the plate and the inside chalk visible while the ball is live. */
+body:not([data-mode=lobby]) #shade{
+  background:linear-gradient(180deg,#0809104d,transparent 24%),radial-gradient(ellipse at 50% 42%,transparent 46%,#0e0a123d 85%),radial-gradient(ellipse 36% 32% at 0 100%,#08090ae6,transparent),radial-gradient(ellipse 36% 32% at 100% 100%,#08090ab3,transparent)
+}
+@media(min-aspect-ratio:1/1) and (min-width:681px){
+  #callArea,#feedback{left:auto;right:var(--edge);transform:none}
+  #feedback{align-items:flex-end;text-align:right}
+  #timing,#detail,#default,#pitchInfo,.hitterInfo,#pitchBadge{text-shadow:0 1px 5px #08080afa,0 2px 15px #08080acc}
+  #pitchBadge{bottom:auto;top:calc(clamp(18px,3.6vh,50px) + clamp(44px,6.1vh,64px));background:#0c1017cf;line-height:1.25;border-radius:9px;padding:.55em .74em;font-size:clamp(15px,2.1vh,24px)}
+  #pitchBadge .micro{color:#eee}
+}
+#challenge{background:#080d19bd;backdrop-filter:blur(7px)}
+#challenge .reviewBox{width:min(91vw,152vh,1540px);border-radius:12px;border-color:#fff3;padding:0;font-size:min(1.55vw,2.55vh,24px);line-height:1.22;background:#101723;--highlight:#f71280}
+#challenge .reviewHeader{padding:0 1.16em 0 0;background:linear-gradient(112deg,#ae0057,#dd006a 54%,#b50055 60%,#2b3545 60.1%,#152231 69%,#111923);height:3.2em;border-bottom:2px solid #101621}
+#who{font-size:.87em;font-weight:720}
+.reviewTitle{height:100%;display:flex;align-items:center;gap:.95em}
+.reviewTitle b{display:grid;place-items:center;height:100%;font:italic 400 1.48em/1 var(--title);background:#111a29;padding:0 1em 0 .67em;clip-path:polygon(0 0,100% 0,82% 100%,0 100%);letter-spacing:.015em}
+.reviewTitle span{font-weight:850;font-size:1.09em;letter-spacing:-.035em;text-transform:uppercase}
+#reviewMedia{display:flex;align-items:stretch;gap:3px;background:#a50557}
+#reviewMedia .trajectory{position:relative;width:54%}
+#reviewMedia .reaction{position:relative;flex:1;overflow:hidden}
+#headTap{position:absolute;inset:0;height:100%;object-fit:cover}
+.original{position:absolute;bottom:1.15em;right:1.12em;display:flex;align-items:center;background:#101622ed;border-radius:.23em;overflow:hidden}
+.original .micro{font-size:.66em;padding:0 1em}
+#onField{background:#f5f6f9;color:#101622;font-size:.93em;font-weight:850;text-transform:uppercase;padding:.5em .88em}
+#progress{height:3px}#progress i{background:var(--highlight)}
+#verdict{display:grid;position:absolute;left:50%;bottom:10%;transform:translateX(-50%);padding:.58em 1.2em;box-shadow:0 .15em .6em #0004;border-radius:.25em;gap:.18em;min-width:11em;background:white;color:#121a29;animation:pop .18s ease-out;text-transform:uppercase;font-weight:800;white-space:nowrap}
+#verdict strong{color:#c0015a;font-weight:850}
+#verdict span{font-size:.87em}
+.reviewFooter{display:flex;align-items:center;justify-content:space-between;padding:0 1.22em;height:3.8em}
+.reviewFooter #ruling{font-size:1.45em;letter-spacing:.008em;margin:0}
+.reviewFooter #reviewNote{font-size:.86em;padding:0;color:#f5f5f8}
+@media(max-aspect-ratio:4/5){
+ #challenge .reviewBox{width:min(92vw,58vh);font-size:min(3.6vw,2.1vh)}
+ .reviewTitle span{display:none}
+ #challenge .reviewHeader{height:2.9em;background:linear-gradient(105deg,#b00055 11%,#182638 50%)}
+ #reviewMedia{display:block}
+ #reviewMedia .trajectory{width:100%}
+ #reviewMedia .reaction{height:19vh;max-height:49vw;border-top:2px solid #dc0268}
+ .reviewFooter{flex-direction:column;justify-content:center;gap:.5em;height:5.4em}
+ #verdict{font-size:.9em}
+}
+/* A narrower desktop window can put the scorebug over the hitter's helmet. */
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:31/20) and (min-width:681px){
+  #score{right:var(--edge);left:auto}
+  #tools{top:calc(clamp(18px,3.6vh,50px) + clamp(98px,8.7vw,152px))}
+  #pitchBadge{top:calc(clamp(18px,3.6vh,50px) + clamp(100px,8.7vw,152px) + clamp(44px,6vh,63px))}
+  .hitterInfo{bottom:2.9vh;background:#0c1017c9;border-radius:9px;padding:.45em .7em}
+}
+@media(max-width:680px) and (orientation:landscape){
+  #callArea,#feedback{left:auto;right:var(--edge);transform:none}
+  #pitchBadge{top:56px;bottom:auto}
+  .hitterInfo{bottom:12px}
+}
+
+/* The umpire's score is independent of the teams' runs. */
+#personal{position:absolute;left:var(--edge);top:calc(clamp(18px,3.6vh,50px) + 6.45em);display:flex;align-items:center;padding:.58em .8em;justify-content:space-between;gap:.58em;min-width:11.85em;font-size:clamp(14px,min(1.32vw,2.3vh),23px);line-height:1;background:#10141bea;border-radius:.48em;text-shadow:0 2px 6px #0004}
+#personal .micro{font-size:.61em;color:#e4e8ef;letter-spacing:.115em}
+#points{font-size:1.16em;font-weight:850;color:var(--gold)}
+#start .brand{margin-bottom:.12em}
+.tagline{font-size:clamp(13px,1.82vh,21px);margin-bottom:1.35em;font-weight:590;white-space:normal;max-width:min(420px,90vw);text-shadow:0 1px 7px #000}
+.copy{color:#e9ebf0;gap:.52em;font-weight:660;font-size:14px;letter-spacing:-.01em}
+.copy svg{width:1.16em;height:1.16em}
+.copy:hover{color:white;text-decoration:underline}
+#start .copy{margin-top:1.3em;font-size:clamp(12px,1.55vh,17px);text-shadow:0 1px 6px #000}
+#start .guide{margin-top:1.5em}
+#start{bottom:3.4vh}
+.atStake,#default{display:flex;align-items:center;justify-content:space-between;width:100%;gap:14px}
+.atStake{margin-bottom:8px;text-shadow:0 1px 6px #000}
+#risk{font-size:clamp(13px,1.82vh,20px);color:var(--gold);font-weight:780}
+#callArea #timing{margin:0}
+#callArea.late #timing,#callArea.late #timer,#callArea.late #risk{color:#ff9c83}
+.late .clock div{background:#ff5b4e}
+#timer{font-weight:760}
+#earnings{display:flex;align-items:center;gap:.65em;font-size:clamp(14px,1.95vh,22px);padding:.4em .64em;background:#10151ddb;border-radius:.4em;margin-top:.6em}
+#response{font-size:.82em;font-weight:600}
+#delta{font-weight:850}
+.totalPoints{display:flex;align-items:baseline;gap:.68em;color:var(--gold);margin-bottom:1.8vh}
+#finalPoints{font:400 clamp(32px,5vh,50px)/1.1 var(--title);letter-spacing:.005em}
+.stats{position:relative}
+#chartNote{min-height:4.7em;display:block}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:31/20) and (min-width:681px){
+  #personal{left:auto;right:var(--edge)}
+  body:not([data-mode=lobby]) #tools{top:calc(clamp(18px,3.6vh,50px) + clamp(128px,12vw,216px))}
+  #pitchBadge{top:calc(clamp(18px,3.6vh,50px) + clamp(130px,12vw,216px) + clamp(44px,6vh,63px))}
+}
+@media(max-width:680px){
+  #personal{font-size:13px;top:calc(100px + env(safe-area-inset-top))}
+  .totalPoints{position:absolute;top:0;left:0;display:block;text-align:center;width:36%;line-height:1.1;margin:0}
+  .totalPoints .micro{font-size:9px;display:block}
+  #finalPoints{font-size:27px}
+  .gradeRow{padding-top:50px;width:36%}
+  #grade{font-size:49px}
+  .reportBottom .copy{font-size:12px}
+  #start .tagline{max-width:284px}
+}
+@media(max-height:600px){
+  #personal{top:98px;font-size:13px}
+  #start{bottom:2vh}
+  #start .copy{position:fixed;right:calc(-50vw + 50% + var(--edge));bottom:1vh;font-size:11px}
+  #start .guide{margin-top:.8em}
+  #start .tagline{margin-bottom:.8em;font-size:12px}
+  #callArea #default{display:flex;font-size:11px}
+  .atStake{margin-bottom:4px}
+  #callArea #timing{display:block;font-size:9px}
+  #earnings{font-size:12px}
+  .totalPoints{margin-bottom:2px}
+}
+.tagline{text-wrap:balance}
+@media(max-aspect-ratio:49/50){
+  #game{background:linear-gradient(170deg,#232136,#0c1019 23%,#101722 74%,#09101c)}
+  #game #shade{background:linear-gradient(180deg,#02051333,transparent 21%,transparent calc(var(--field-end) - 24px),#0a101c63 var(--field-end),transparent calc(var(--field-end) + 15px))}
+  #start{bottom:max(2.7vh,env(safe-area-inset-bottom));gap:0}
+  #start .brand{font-size:clamp(40px,min(14vw,6.8vh),70px);margin-bottom:.12em}
+  #start .tagline{margin-bottom:1em;font-size:clamp(12px,1.65vh,16px)}
+  #start .guide{margin-top:1.2em}#start .copy{margin-top:1em}
+  #callArea,#feedback{bottom:max(4.5vh,env(safe-area-inset-bottom));width:min(76vw,340px)}
+  #strike{width:100%;padding:1.04em;font-size:18px;background:#30394a}
+  #strike:not(:disabled){background:var(--orange);border-color:#ff8a5c}
+  #strike kbd,.guide kbd{display:none}
+  .guide span:first-child{font-size:0}.guide span:first-child:before{content:"Tap for strike";font-size:13px}
+  #pitchBadge,.hitterInfo{bottom:auto;top:calc(var(--field-end) + 1.7vh);font-size:clamp(14px,1.9vh,21px)}
+  #pitchBadge .micro,.hitterInfo .micro{font-size:10px}
+  #pitchType{font-size:11px}
+  #feedback{bottom:3.5vh}
+  #callArea #timing{font-size:11px}
+  #callArea .clock{height:5px}
+}
+@media(max-aspect-ratio:49/50) and (max-height:755px){
+  #start .brand{font-size:38px}
+  #start .tagline{margin-bottom:.7em}
+  #start .guide{margin-top:.8em}
+  #start .copy{margin-top:.7em}
+  #play{min-height:42px}
+  #callArea,#feedback{bottom:2.9vh}
+  #decision{font-size:35px;margin-bottom:3px}
+  #detail{margin-bottom:2px}
+  #strike{padding:.62em}
+  #callArea .clock{margin:6px 0}
+  #pitchBadge,.hitterInfo{top:calc(var(--field-end) + 1vh)}
+  #earnings{margin-top:.35em;font-size:13px}
+}
+@media(pointer:coarse){
+  #strike kbd,.guide kbd{display:none}
+  .guide span:first-child{font-size:0}.guide span:first-child:before{content:"Tap for strike";font-size:13px}
+}
+</style>
+</head>
+<body data-mode="lobby">
+<svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="s-link" viewBox="0 0 24 24"><path d="m9.8 14.2 4.4-4.4M7 9l-2.6 2.6a5.65 5.65 0 1 0 8 8l2.3-2.3M17 15l2.6-2.6a5.65 5.65 0 1 0-8-8L9.3 6.7"/></symbol>
+<symbol id="s-sound" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="s-mute" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="s-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.3 9a2.76 2.76 0 1 1 4.25 2.34c-1 .68-1.55 1.03-1.55 2.06m0 3v.05"/></symbol>
+<symbol id="s-expand" viewBox="0 0 24 24"><path d="M8 4H4v4m16 0V4h-4M4 16v4h4m8 0h4v-4"/></symbol>
+<symbol id="s-contract" viewBox="0 0 24 24"><path d="M4 8h4V4m8 0v4h4M8 20v-4H4m16 0h-4v4"/></symbol>
+<symbol id="s-pause" viewBox="0 0 24 24"><path d="M8.5 6v12m7-12v12" stroke-width="4" stroke-linecap="square"/></symbol>
+<symbol id="s-play" viewBox="0 0 24 24"><path d="M5 4.6q0-2.3 2-1.2L20 11q1.7 1 0 2L7 20.6q-2 1.1-2-1.2Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="s-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="s-replay" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8.2 8.2 0 1 1 1.3 7"/></symbol>
+<symbol id="s-check" viewBox="0 0 24 24"><path d="M4 12l5.3 5.5L20 6"/></symbol>
+<symbol id="s-map" viewBox="0 0 24 24"><path d="M19.5 10c0 5.1-7.5 12-7.5 12S4.5 15.1 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="9.5" r="2.4"/></symbol>
+<symbol id="s-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+<symbol id="s-next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+</svg>
+<main id="game" aria-label="The Call. Baseball umpire simulator at Oracle Park.">
+  <canvas id="park" aria-hidden="true"></canvas>
+  <canvas id="field" aria-label="An umpire’s view behind home plate at Oracle Park"></canvas>
+  <div id="shade"></div>
+  <section id="score" aria-label="Scoreboard">
+    <div class="teams">
+      <div class="team dodgers"><img alt="" class="laLogo"><span>LAD</span><b id="runs">0</b></div>
+      <div class="team giants"><img alt="" class="sfLogo"><span>SF</span><b>0</b></div>
+    </div>
+    <div class="situation">
+      <div class="inning"><i></i>1</div>
+      <div id="bases" aria-label="Bases empty"><i></i><i></i><i></i></div>
+      <div id="count">0-0</div>
+      <div id="outs" aria-label="No outs"><i></i><i></i></div>
+    </div>
+    <div id="chances" hidden><span>ABS</span><div>LA <i></i><i></i></div><div>SF <i></i><i></i></div></div>
+  </section>
+  <nav id="tools" aria-label="Game controls">
+    <button class="round" id="pause" title="Pause (P)" aria-label="Pause" hidden><svg><use href="#s-pause"/></svg></button>
+    <button class="round" id="sound" title="Mute (M)" aria-label="Mute"><svg><use href="#s-sound"/></svg></button>
+    <button class="round" id="help" title="How to play" aria-label="How to play"><svg><use href="#s-help"/></svg></button>
+    <button class="round" id="full" title="Enter full screen (F)" aria-label="Enter full screen"><svg><use href="#s-expand"/></svg></button>
+  </nav>
+  <section id="start">
+    <h1 class="brand"><i></i>The Call<i></i></h1>
+    <p class="tagline">Two seconds per pitch. Call a strike early to win or lose more points.</p>
+    <button class="primary" id="play"><svg><use href="#s-play"/></svg>Start inning</button>
+    <div class="guide"><span><kbd>Space</kbd> for strike</span><i></i><span>Wait for ball</span></div>
+    <button id="copyLink" class="copy"><svg><use href="#s-link"/></svg><span>Copy game link</span></button>
+  </section>
+  <section id="live" hidden>
+    <div id="personal"><span class="micro">Umpire points</span><strong id="points">0</strong></div>
+    <div class="hitterInfo"><span class="micro" id="pitchNumber"></span><div id="batterName"></div></div>
+    <div id="callArea">
+      <div class="atStake"><span class="micro" id="timing">Get ready</span><b id="risk">±250 pts</b></div>
+      <button id="strike"><kbd>Space</kbd><span>Call strike</span></button>
+      <div class="clock"><div></div></div>
+      <div id="default"><span id="timer">2.00 s</span><span>Wait for ball</span></div>
+    </div>
+    <div id="feedback" role="status" hidden>
+      <div class="micro" id="detail"></div>
+      <div id="decision"></div>
+      <div id="pitchInfo"></div>
+      <div id="earnings" hidden><span id="response"></span><b id="delta"></b></div>
+    </div>
+    <div id="pitchBadge"><div class="micro">Last pitch</div><div id="speed"></div><div id="pitchType"></div></div>
+  </section>
+  <section id="challenge" hidden>
+    <div class="reviewBox">
+      <div class="reviewHeader"><span class="reviewTitle"><b>ABS</b> <span>Automated Balls &amp; Strikes</span></span><span id="who"></span></div>
+      <div id="reviewMedia">
+        <div class="trajectory"><canvas id="replay" width="1000" height="800" aria-label="ABS animated review"></canvas><div id="verdict" hidden><strong></strong><span></span></div></div>
+        <div class="reaction"><canvas id="headTap" width="768" height="648" aria-label="The challenger taps their head"></canvas>
+          <div class="original"><span class="micro">Your call</span><span id="onField"></span></div>
+        </div>
+        <div id="progress"><i></i></div>
+      </div>
+      <div class="reviewFooter" role="status"><div id="ruling"></div><div id="reviewNote"></div></div>
+    </div>
+  </section>
+  <section id="post" hidden>
+    <div class="report">
+      <div class="micro eyebrow">Oracle Park &nbsp; / &nbsp; Top of the 1st</div>
+      <div class="reportTitle"><h2>Umpire report</h2><span id="line"></span></div>
+      <div class="reportBody">
+        <div class="stats">
+          <div class="totalPoints"><strong id="finalPoints"></strong> <span class="micro">points</span></div>
+          <div class="gradeRow"><strong id="grade"></strong><div><b id="accuracy"></b><span>Accuracy</span></div></div>
+          <dl>
+            <div><dt>Correct calls</dt><dd id="correct"></dd></div>
+            <div><dt>Missed strikes</dt><dd id="missS"></dd></div>
+            <div><dt>Missed balls</dt><dd id="missB"></dd></div>
+            <div><dt>ABS challenges</dt><dd id="abs"></dd></div>
+            <div><dt>Overturned</dt><dd id="overturned"></dd></div>
+          </dl>
+        </div>
+        <div class="chartPane">
+          <div class="chartTop">
+            <button class="round" id="prev" title="Previous pitch" aria-label="Previous pitch"><svg><use href="#s-back"/></svg></button>
+            <button id="all" class="micro" title="Show all pitches">All pitches</button>
+            <button class="round" id="next" title="Next pitch" aria-label="Next pitch"><svg><use href="#s-next"/></svg></button>
+          </div>
+          <div id="ledger" aria-label="Pitch history"></div>
+          <div id="chartNote"></div>
+        </div>
+      </div>
+      <div class="reportBottom"><button class="copy" id="copyScore"><svg><use href="#s-link"/></svg><span>Copy score &amp; link</span></button><button class="primary" id="restart"><svg><use href="#s-replay"/></svg>Play again</button></div>
+    </div>
+  </section>
+  <dialog id="modal">
+    <button id="close" class="round" aria-label="Close"><svg><use href="#s-close"/></svg></button>
+    <div class="eyebrow micro">The Call &nbsp; / &nbsp; Oracle Park</div>
+    <h2 id="modalTitle">How to play</h2>
+    <div id="rules">
+      <p>You’re the home plate umpire. Call the top of the first until the Giants record three outs.</p>
+      <h3>Make the call</h3>
+      <p>Press <kbd>Space</kbd> or tap <strong>Call strike</strong> within <strong>2 seconds</strong> of release. Let the timer expire for a ball. The two lines show each new hitter’s upper and lower limits, then fade before release. The catcher may try to sell a close ball by moving his mitt.</p>
+      <h3>Risk and reward</h3>
+      <p>A strike call starts at 250 points and drops to 50. Get it right to earn those points or lose them if you’re wrong. Wait for a ball to earn or lose 50. Call a strike in the last half-second and the crowd will boo.</p>
+      <h3>Watch for a head tap</h3>
+      <p>The batter, pitcher or catcher can challenge immediately. Each club starts with two ABS challenges and keeps successful ones. Your grade counts your original calls.</p>
+      <p class="small">Three strikes retire the hitter. Four balls give them first base. After two straight walks, the next hitter flies out automatically.</p>
+    </div>
+
+    <div class="dialogFooter"><button class="primary" id="resume">Got it</button><button id="newGame" hidden>Restart inning</button></div>
+  </dialog>
+</main>
+<div id="loading"><span class="micro">Oracle Park</span></div>
+<script>const ASSETS={"clay":"/the-call/assets/clay.webp","stands":"/the-call/assets/stands.webp","mask":"/the-call/assets/mask.webp","lead":"/the-call/assets/lead.webp","stance":"/the-call/assets/stance.webp","catch":"/the-call/assets/catch.webp","motion":"/the-call/assets/motion.webp","tap":"/the-call/assets/tap.webp","taps":"/the-call/assets/taps.webp","defense":"/the-call/assets/defense.webp","LA":"/the-call/assets/la.svg","SF":"/the-call/assets/sf.svg","whiteLA":"/the-call/assets/white-la.svg"};
+;
+// The ballpark is generated locally. No network requests or audio decoding on a pitch.
+(() => {
+  'use strict';
+  const rand = (a, b) => a + (b - a) * Math.random();
+  const tau = 2 * Math.PI;
+  const rate = 22050;
+
+  // A diffuse bed of hundreds of short, independent vowels. Varying play rates and
+  // loop offsets keep the left, center and right stands out of phase indefinitely.
+  function stands(ctx) {
+    const n = Math.floor(8.3 * rate);
+    const buf = ctx.createBuffer(1, n, rate), out = buf.getChannelData(0);
+    for (let voice = 0; voice < 18; voice++) {
+      const table = new Float32Array(1024);
+      const fundamental = rand(91, 220);
+      const low = rand(350, 780), high = rand(970, 2100);
+      for (let h = 1; h < 30; h++) {
+        const f = h * fundamental;
+        const band = (center, width) => Math.exp(-(((f - center) / width) ** 2));
+        const level = (.32 + 1.7 * band(low, 170) + band(high, 230) + .6 * band(2760, 380)) / h;
+        const shift = rand(0, tau);
+        for (let i = 0; i < 1024; i++) table[i] += level * Math.sin(tau * h * i / 1024 + shift);
+      }
+      for (let j = 0; j < 39; j++) {
+        const length = Math.floor(rand(.13, .56) * rate);
+        let offset = Math.floor(rand(0, n)), phase = 0;
+        let step = fundamental * rand(.82, 1.2) * 1024 / rate;
+        const bend = step * rand(-.19, .21) / length, amp = rand(.15, 1);
+        for (let i = 0; i < length; i++) {
+          const u = i / length;
+          out[offset] += amp * table[phase & 1023] * (4 * u * (1 - u));
+          phase += step;
+          step += bend;
+          if (++offset === n) offset = 0;
+        }
+      }
+    }
+    let rumble = 0, air = 0, sum = 0;
+    for (let i = 0; i < n; i++) {
+      const w = rand(-1, 1);
+      rumble += .058 * (w - rumble);
+      air += .49 * (w - air);
+      out[i] = out[i] * .54 + (12 * rumble + 2.4 * air + .48 * w) * Math.min(i / 200, (n - i) / 200, 1);
+      sum += out[i] ** 2;
+    }
+    const gain = .16 / Math.sqrt(sum / n);
+    for (let i = 0; i < n; i++) out[i] *= gain;
+    return buf;
+  }
+
+  // The crowd draws out a rounded "oo". Each spectator has a different
+  // register, vowel resonances, start time and downward pitch bend.
+  function boos(ctx) {
+    const buf = ctx.createBuffer(2, Math.ceil(rate * 1.58), rate);
+    const left = buf.getChannelData(0), right = buf.getChannelData(1);
+    const table = new Float32Array(512);
+    const sine = Float32Array.from({length:512}, (_,i) => Math.sin(tau * i / 512));
+    for (let voice = 0; voice < 72; voice++) {
+      const high = voice % 4 === 1;
+      const hz = high ? rand(221,325) : rand(122,220);
+      const formant = high ? rand(1.1,1.35) : rand(.92,1.12);
+      table.fill(0);
+      for (let h = 1; h*hz < 3900; h++) {
+        const f = h*hz/formant, phase = Math.floor(rand(0,512));
+        const band = (center,width) => Math.exp(-(((f-center)/width)**2));
+        const level = (.17 + 1.4*band(340,109) + 1.17*band(791,142) + .62*band(2510,432)) / h**.82;
+        for (let i=0; i<512; i++) table[i] += level*sine[(i*h+phase)&511];
+      }
+      const pan = rand(-1,1), l = Math.sqrt(1-pan), r = Math.sqrt(1+pan);
+      const onset = Math.floor(rate * (voice < 3 ? rand(.008,.021) : rand(.018,.205)));
+      const duration = Math.floor(rate * rand(.91,1.31));
+      const gain = voice < 3 ? 3.85 : rand(.38,1);
+      const fall = rand(.25,.41), lift = rand(.19,.38), attack = rand(.028,.074);
+      let phase=0, drift=0, breath=0;
+      for (let i=0; i<duration; i++) {
+        const t=i/rate, u=i/duration, w=rand(-1,1);
+        // An initial consonant burst gives way to a swell of sustained voices.
+        breath += .43*(w-breath);
+        drift = .998*drift + .0017*w;
+        const start = Math.max(0,1-t/attack);
+        const pitch = 1.08 - lift*start*start - fall*u*(.62+.38*u) + drift;
+        phase += hz * (512/rate) * pitch;
+        const amp = gain * (1-start*start) * Math.min(1, (1-u)*3.3);
+        const pop = Math.max(0,1-t/.034);
+        const burst = gain*pop*(3.36*sine[(phase*.93)&511]*(1-pop) + breath);
+        const value = burst + (table[phase&511] + breath*(.11+2.15*start*start)) * amp;
+        left[onset+i] += l*value;
+        right[onset+i] += r*value;
+      }
+    }
+    let peak=0;
+    for(let i=0;i<left.length;i++) peak=Math.max(peak,Math.abs(left[i]),Math.abs(right[i]));
+    for(let i=0;i<left.length;i++){left[i]/=peak; right[i]/=peak;}
+    return buf;
+  }
+
+  // A sharp contact, hollow pocket resonance and a softer second flap of leather.
+  function impact(ctx, wood) {
+    const buf = ctx.createBuffer(1, Math.floor(.32 * 44100), 44100), data = buf.getChannelData(0);
+    let lp = 0, peak = 0;
+    for (let i = 0; i < data.length; i++) {
+      const t = i / 44100, noise = rand(-1, 1);
+      lp += .39 * (noise - lp);
+      const ring = (hz, decay) => Math.sin(tau * hz * t) * Math.exp(-t / decay);
+      const slap = (time, length) => t < time ? 0 : Math.exp((time - t) / length);
+      const snap = noise * slap(0, .0028) + lp * (2.6 * slap(.002, .009) + .94 * slap(.014, .016));
+      data[i] = wood
+        ? snap + .65 * ring(1570, .021) + .48 * ring(571, .036) + .24 * ring(2570, .016)
+        : snap * .84 + .22 * ring(421, .02) + .43 * ring(218, .024)
+          + .82 * Math.sin(tau * (97 * t + .94 * (1 - Math.exp(-87 * t)))) * slap(0, .045)
+          + lp * .78 * slap(.038, .028);
+      peak = Math.max(peak, Math.abs(data[i]));
+    }
+    for (let i = 0; i < data.length; i++) data[i] /= peak;
+    return buf;
+  }
+
+  // Sparse early reflections and a stereo, high-frequency-damped stadium tail.
+  function stadium(ctx) {
+    const ir = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 1.28), ctx.sampleRate);
+    const tailLevel = .0175 * Math.sqrt(48000 / ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = ir.getChannelData(ch);
+      let v = 0;
+      for (let i = 0; i < data.length; i++) {
+        const t = i / ctx.sampleRate;
+        v += .32 * (rand(-1, 1) - v);
+        data[i] = v * Math.min(1, Math.max(0, (t - .055) * 13)) * Math.exp(-4.1 * t) * tailLevel;
+      }
+      for (const t of [.037, .079, .132, .205, .28]) {
+        data[Math.floor((t + rand(0, .012)) * ctx.sampleRate)] += .14 * Math.exp(-4.5 * t);
+      }
+    }
+    return ir;
+  }
+
+  function buildBank(ctx) {
+    const white = ctx.createBuffer(1, rate * 3, rate);
+    const data = white.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = rand(-1, 1);
+    return {white, crowd: stands(ctx), boos: boos(ctx), mitt: impact(ctx, false),
+      bat: impact(ctx, true), reverb: stadium(ctx)};
+  }
+
+  class BallparkAudio {
+    constructor() {
+      this.muted = this.paused = this.ended = false;
+      this.batters = 0;
+      this.nextBoo = 0;
+    }
+    async prepare() {
+      const Audio = globalThis.AudioContext || globalThis.webkitAudioContext;
+      const Offline = globalThis.OfflineAudioContext || globalThis.webkitOfflineAudioContext;
+      if (!Audio || this.ctx || this.standby) return;
+      // Opening the output device is the most expensive step on some systems.
+      // Keep it suspended and source-free while the field images are decoding.
+      try {
+        const c = this.standby = new Audio({latencyHint:'interactive'});
+        await c.suspend();
+        if (this.standby !== c) return;
+        // Match the live rate exactly for ConvolverNode's impulse response.
+        const offline = Offline ? new Offline(2, 128, c.sampleRate) : c;
+        this.bank = buildBank(offline);
+      } catch {
+        // Some browsers require a gesture even to create a silent context.
+        // start() can create either the context or the buffers on demand.
+      }
+    }
+    start() {
+      const Audio = globalThis.AudioContext || globalThis.webkitAudioContext;
+      if (!Audio) return;
+      if (!this.ctx) {
+        try { this.ctx = this.standby || new Audio({latencyHint: 'interactive'}); } catch { return; }
+        const c = this.ctx;
+        this.standby = null;
+        const bank = this.bank || buildBank(c);
+        this.bank = null;
+        this.crowd = bank.crowd;
+        this.boos = bank.boos;
+        this.mitt = bank.mitt;
+        this.bat = bank.bat;
+        this.white = bank.white;
+        this.master = c.createGain();
+        this.master.gain.value = this.muted ? 0 : .88;
+        this.master.connect(c.destination);
+        this.fx = c.createBiquadFilter();
+        this.fx.type = 'highpass';
+        this.fx.frequency.value = 47;
+        this.fx.connect(this.master);
+        const reverb = c.createConvolver();
+        reverb.normalize = false;
+        reverb.buffer = bank.reverb;
+        this.fx.connect(reverb);
+        reverb.connect(this.master);
+        this.ambient = c.createGain();
+        this.ambient.gain.value = 0;
+        this.ambient.connect(this.fx);
+        for (const pan of [-.91, 0, .91]) {
+          const bed = c.createBufferSource();
+          bed.buffer = this.crowd;
+          bed.playbackRate.value = 1 + pan * .087;
+          bed.loop = true;
+          bed.connect(this._pan(pan, this.ambient));
+          bed.start(c.currentTime, rand(0, 8));
+        }
+      }
+      if (!this.paused) this.ctx.resume().catch(() => {});
+      this.ended = false;
+      const level = this.ambient.gain;
+      level.cancelScheduledValues(this.ctx.currentTime);
+      level.setTargetAtTime(.091, this.ctx.currentTime, .24);
+    }
+    setMuted(value) {
+      this.muted = !!value;
+      if (this.master) this.master.gain.setTargetAtTime(value ? 0 : .88, this.ctx.currentTime, .014);
+    }
+    setPaused(value) {
+      this.paused = !!value;
+      if (this.ctx) this.ctx[value ? 'suspend' : 'resume']().catch(() => {});
+    }
+    _pan(pan, target = this.fx) {
+      if (!pan || !this.ctx.createStereoPanner) return target;
+      const p = this.ctx.createStereoPanner();
+      p.pan.value = pan;
+      p.connect(target);
+      return p;
+    }
+    _envelope(t, attack, decay, volume, pan) {
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(volume, t + attack);
+      g.gain.exponentialRampToValueAtTime(.00001, t + attack + decay);
+      g.connect(this._pan(pan));
+      return g;
+    }
+    _note(t, freq, end, volume, length, pan = 0, attack = .006) {
+      const o = this.ctx.createOscillator();
+      o.frequency.setValueAtTime(freq, t);
+      o.frequency.exponentialRampToValueAtTime(end, t + length * .52);
+      o.connect(this._envelope(t, attack, length, volume, pan));
+      o.start(t);
+      o.stop(t + length + attack);
+    }
+    _air(t, freq, end, resonance, volume, attack, decay, pan = 0) {
+      const s = this.ctx.createBufferSource(), f = this.ctx.createBiquadFilter();
+      s.buffer = this.white;
+      f.type = 'bandpass';
+      f.Q.value = resonance;
+      f.frequency.setValueAtTime(freq, t);
+      f.frequency.exponentialRampToValueAtTime(end, t + attack + .03);
+      s.connect(f);
+      f.connect(this._envelope(t, attack, decay, volume, pan));
+      s.start(t, rand(0, .5));
+      s.stop(t + attack + decay);
+    }
+    _hit(buffer, volume, delay = 0, rate = 1) {
+      if (!this.ctx) return;
+      const s = this.ctx.createBufferSource(), g = this.ctx.createGain();
+      s.buffer = buffer;
+      g.gain.value = volume;
+      s.playbackRate.value = rand(.957, 1.05) * rate;
+      s.connect(g);
+      g.connect(this.fx);
+      s.start(this.ctx.currentTime + delay);
+    }
+    pitch(flightSeconds = .41) {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime + Math.max(0, flightSeconds - .189);
+      this._air(t, 2100, 420, 1.1, .174, .17, .103);
+      this._air(t + .021, 670, 175, .8, .29, .154, .081);
+    }
+    catch() { this._hit(this.mitt, .77); }
+    contact() { this._hit(this.bat, .8); }
+    call(isStrike) {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      if (isStrike) {
+        this._note(t, 197, 76, .14, .36);
+        this._air(t, 2500, 720, .8, .13, .004, .26);
+      } else {
+        this._note(t, 311, 227, .06, .15);
+      }
+    }
+    tap() {
+      this._hit(this.mitt, .23, 0, 1.72);
+      this._hit(this.mitt, .21, .14, 1.8);
+    }
+    review() {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      this._air(t, 410, 3400, 1.8, .074, .38, .59);
+      for (const i of [0, 1, 2]) this._note(t + .2 * i, 660, 660, .048, .36, (i - 1) * .38);
+    }
+    verdict(overturned) {
+      if (!this.ctx) return;
+      const notes = overturned ? [554, 370] : [494, 740];
+      notes.forEach((hz, i) => this._note(this.ctx.currentTime + .095 * i, hz, hz, .071, .56));
+    }
+    boo() {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      if (t < this.nextBoo) return;
+      this.nextBoo = t + 1.25;
+      this._hit(this.boos, .45);
+      this._air(t+.03, 540, 1220, .7, .107, .279, 2.08);
+      this._note(t+.26, rand(1630,1770), 1390, .009, .72, rand(-.8,.8), .075);
+    }
+    cheer(intensity = .6) {
+      if (!this.ctx) return;
+      const strength = Math.min(1, Math.max(0, intensity)), t = this.ctx.currentTime;
+      for (const pan of [-.83, 0, .83]) {
+        const s = this.ctx.createBufferSource();
+        s.buffer = this.crowd;
+        s.loop = true;
+        s.playbackRate.value = rand(1.13, 1.44);
+        const g = this._envelope(t, rand(.18, .32), 4.8, .31 * strength, pan);
+        s.connect(g);
+        s.start(t, rand(0, 8));
+        s.stop(t + 5.2);
+      }
+      this._air(t, 1000, 1950, .62, .172 * strength, .29, 2.18);
+      for (let i = 0; i < 42 * strength; i++) {
+        this._air(t + rand(.21, 1.92), rand(800, 2400), 1330, .91,
+          rand(.025, .095) * strength, .001, .123, rand(-1, 1));
+      }
+      if (strength > .68 && Math.random() > .36) {
+        const f = rand(1220, 1600), pan = rand(-.94, .94);
+        this._note(t + .36, f * .87, f, .013, .58, pan, .086);
+        this._note(t + .5, f, f * .79, .012, .51, pan, .062);
+      }
+    }
+    _organ(pattern) {
+      const t = this.ctx.currentTime + .085;
+      for (const [beat, degree, beats] of pattern) {
+        const start = t + beat * .145, freq = 261.626 * 2 ** (degree / 12);
+        for (const [partial, level] of [[.5,.36],[1,1],[2,.48],[3,.21],[4,.15],[6,.04]]) {
+          const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+          osc.frequency.value = freq * partial * rand(.998, 1.002);
+          g.gain.setValueAtTime(0, start);
+          g.gain.linearRampToValueAtTime(level * .033, start + .014);
+          g.gain.setTargetAtTime(0, start + .132 * beats, .048);
+          osc.connect(g);
+          g.connect(this.fx);
+          osc.start(start);
+          osc.stop(start + .132 * beats + .28);
+        }
+      }
+    }
+    nextBatter() {
+      if (!this.ctx || ++this.batters % 2 === 0) return;
+      this._organ(this.batters % 4 === 1
+        ? [[0,0,1],[1,4,1],[2,7,1],[3,12,2],[3,4,2],[5,11,1],[6,12,3],[6,7,3]]
+        : [[0,7,2],[2,9,1],[3,7,1],[4,4,1],[5,2,1],[6,0,3],[6,4,3]]);
+    }
+    finish() {
+      if (!this.ctx || this.ended) return;
+      this.ended = true;
+      this.batters = 0;
+      this.cheer(.95);
+      this._organ([[0,0,1],[1,4,1],[2,7,2],[4,9,1],[5,11,1],[6,12,5],[6,4,5],[6,7,5]]);
+      this.ambient.gain.setTargetAtTime(.024, this.ctx.currentTime + 2, .75);
+    }
+  }
+  globalThis.BallparkAudio = BallparkAudio;
+})();
+
+;
+// Standalone, seedable half-inning simulation. Frame timing is the renderer's responsibility.
+(() => {
+  "use strict";
+  const R = 1.45; // ball radius, inches
+  const G = 32.174 * 12;
+  const hitters = [
+    ['Julian Vega', 72, 19], ['Eli Foster', 75, 24], ['Nico Cruz', 73, 35],
+    ['Marcus Ward', 77, 44], ['Diego Lunares', 71, 28], ['Cameron Park', 74, 32],
+    ['Drew Torres', 70, 17], ['Alex Hayes', 76, 48], ['Mateo Wells', 73, 10]
+  ].map(([name,height,number]) => Object.freeze({name,height,number}));
+  // Estimates from a Baseball Savant Statcast sample, 1–5 July 2025, MLB RHP.
+  // Locations against RHB projected another 8.5" to the 2026 mid-plate plane.
+  // Horizontal break >0 is to the umpire's right. IVB excludes gravity.
+  // Speeds, release and dispersion tuned to one simulated starter.
+  const arsenal = [
+    // type, mph, rpm, horizontal break, IVB, typical x/z, 2-strike chase x/z
+    ['4-Seam Fastball',95.6,2350,-8.4,16.7, 2,32.3, 2.4,36.2],
+    ['Sinker',94.1,2200,-16.2,7.7, -1.7,28, -2.3,26.2],
+    ['Slider',87.2,2460,5.2,2.4, 4.5,24.5, 7.4,21.5],
+    ['Changeup',86.4,1810,-15.8,4.1, -0.1,22.4, -2.5,19.1],
+    ['Curveball',80.6,2670,9.1,-11, 3.7,24.3, 3.1,22.2]
+  ];
+  function generator(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s + 0x6d2b79f5) >>> 0;
+      let x = Math.imul(s ^ (s >>> 15), s | 1);
+      x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function zoneFor(height) {
+    return {left:-8.5, right:8.5, bottom:height * 0.27, top:height * 0.535};
+  }
+  // Signed distance from the baseball edge to the closest point in a rectangle.
+  // Includes corner grazes while rejecting a miss just beyond a rounded corner.
+  function margin(x,z,zone) {
+    const dx = Math.max(zone.left - x, x - zone.right);
+    const dz = Math.max(zone.bottom - z, z - zone.top);
+    const d = Math.hypot(Math.max(0,dx),Math.max(0,dz)) + Math.min(0,Math.max(dx,dz));
+    const m = R - d;
+    return Math.abs(m) < 1e-9 ? 0 : m;
+  }
+  // Constant-acceleration fit, matching Statcast's nine-parameter convention.
+  // Solve for travel time while keeping total speed at release consistent with
+  // the velocity components required to hit this location with this movement.
+  function trajectory(release,x,z,mph,breakX,ivb,drag) {
+    const speed = mph * 17.6;
+    const dx = x - release.x - breakX;
+    const dy = release.depth / (1 - drag / 2);
+    let seconds = dy / speed;
+    for (let k=0; k<4; k++) {
+      const dz = z - release.z - ivb + G * seconds * seconds / 2;
+      seconds = Math.hypot(dx,dy,dz) / speed;
+    }
+    const breakZ = ivb - G * seconds * seconds / 2;
+    const position = t => ({
+      x: release.x * (1-t) + x*t + breakX*t*(t-1),
+      z: release.z * (1-t) + z*t + breakZ*t*(t-1),
+      depth: release.depth*(1-t) - dy*drag*t*(1-t)/2
+    });
+    return {flightMs:seconds*1000, breakX, breakZ, position};
+  }
+  class PlateEngine {
+    static radius = R;
+    static zoneFor = zoneFor;
+    static margin = margin;
+    static strikeValue(ms) {
+      return Math.max(50, Math.min(250, Math.round(250 - 200*ms/2000)));
+    }
+    constructor(seed = Math.random() * 4294967296) {
+      this.seed = seed >>> 0;
+      this.random = generator(this.seed);
+      this.current = null;
+      this.walkStreak = 0;
+      this.state = {
+        balls:0, strikes:0, outs:0, runs:0, points:0, bases:[false,false,false],
+        batterIndex:0, batter:hitters[0], remaining:{SF:2,LAD:2}, history:[], done:false
+      };
+    }
+    nextPitch() {
+      const {balls,strikes,batter,history,done} = this.state;
+      if (done) return null;
+      if (this.current) return this.current;
+      const rand = this.random;
+      const normal = () => Math.sqrt(-2 * Math.log(1-rand())) * Math.cos(2*Math.PI*rand());
+      const jitter = sd => Math.min(2.5,Math.max(-2.5,normal()))*sd;
+      const chase = strikes === 2 && balls < 2;
+      const behind = balls > strikes && balls >= 2;
+      const opening = history.length === 0;
+      const weights = chase ? [30,9,34,12,15] : behind ? [51,24,15,6,4] : [39,18,23,10,10];
+      let choice = rand()*100, i = 0;
+      while (i<weights.length-1 && (choice -= weights[i]) >= 0) i++;
+      if (opening) i = rand() < 0.8 ? 0 : 1;
+      const [type,speed,spin,h,v,baseX,baseZ,chaseX,chaseZ] = arsenal[i];
+      const mph = Math.round((speed+jitter(i < 2 ? 1.22 : 1.44))*10)/10;
+      const rpm = Math.round(spin+jitter(112));
+      const release = {
+        x: -23.4 + jitter(1.25),
+        z: 71.4 + jitter(1.26),
+        depth: 60.5*12 - 8.5 - (6.44+jitter(0.14))*12
+      };
+      const zone = zoneFor(batter.height);
+      const mid = (zone.top + zone.bottom) / 2;
+      // When behind, the pitcher attacks the zone. With two strikes he can
+      // instead try to induce a chase high on a heater or low on a breaker.
+      const attack = behind ? (balls===3 && strikes<2 ? 0.68 : 0.79) : 1;
+      const targetX = (chase ? chaseX : baseX)*attack;
+      const targetZ = mid + ((chase ? chaseZ : baseZ)-29.4)*attack;
+      let x,z,edge;
+      do {
+        x = targetX + normal()*7.7*attack;
+        z = targetZ + normal()*8.35*attack;
+        edge = margin(x,z,zone);
+        // Keep the demo inside the playable camera area. Start with a
+        // readable first pitch, before introducing borderline decisions.
+      } while (Math.abs(x)>20 || z<9 || z>51 || (opening && Math.abs(edge)<2.2));
+      const path = trajectory(release,x,z,mph,h+jitter(1.7),v+jitter(1.55),
+                              (i===4 ? 0.095 : 0.089)+jitter(0.004));
+      this.current = {id:history.length+1,type,mph,rpm,release,x,z,zone,
+                      strike:edge>=0,margin:edge,batter,...path};
+      return this.current;
+    }
+    call(calledStrike, elapsedMs = 2000) {
+      if (!this.current || this.state.done) return null;
+      const s = this.state;
+      const p = this.current;
+      this.current = null;
+      calledStrike = Boolean(calledStrike);
+      const correct = calledStrike === p.strike;
+      // Score the umpire's original ruling. ABS changes the count only.
+      const late = calledStrike && elapsedMs >= 1500 && elapsedMs < 2000;
+      const value = calledStrike ? PlateEngine.strikeValue(elapsedMs) : 50;
+      const points = correct ? value : -value;
+      s.points += points;
+      const team = calledStrike ? 'LAD' : 'SF';
+      let challenge = null;
+      if (s.remaining[team]) {
+        // Players estimate location. A decisive count makes them more willing
+        // to spend a challenge, even on a call that will ultimately stand.
+        const decisive = s.strikes === 2 || s.balls === 3;
+        const signedError = calledStrike ? -p.margin : p.margin;
+        const doubt = 1 / (1 + Math.exp(-(signedError - 0.45) / 0.74));
+        const probability = doubt * (decisive ? 0.985 : 0.9) *
+          (s.remaining[team]===1 && !decisive && signedError<1.5 ? 0.6 : 1);
+        if (this.random() < probability) {
+          const role = calledStrike ? 'Batter' : this.random() < 0.68 ? 'Catcher' : 'Pitcher';
+          challenge = {team,role,overturned:!correct};
+          if (correct) s.remaining[team]--;
+        }
+      }
+      const finalStrike = challenge ? p.strike : calledStrike;
+      const record = {pitch:p,calledStrike,correct,challenge,finalStrike,
+                      points,late,elapsedMs:calledStrike ? elapsedMs : null,
+                      result:null,runs:0,extraOut:false};
+      if (finalStrike) s.strikes++;
+      else s.balls++;
+      if (s.strikes === 3 || s.balls === 4) {
+        if (s.strikes===3) {
+          record.result = 'Strikeout';
+          this.walkStreak = 0;
+          s.outs++;
+        } else {
+          record.result = 'Walk';
+          if (s.bases.every(Boolean)) {
+            s.runs++;
+            record.runs = 1;
+          } else {
+            s.bases[s.bases.indexOf(false)] = true;
+          }
+          // An off-screen, first-pitch flyout follows consecutive walks.
+          // No ball/strike decision on contact, so it cannot affect the grade.
+          if (++this.walkStreak===2) {
+            record.extraOut = true;
+            s.outs++;
+            this.walkStreak = 0;
+          }
+        }
+        s.balls = s.strikes = 0;
+        s.batterIndex = (s.batterIndex + (record.extraOut ? 2 : 1)) % hitters.length;
+        s.batter = hitters[s.batterIndex];
+        s.done = s.outs === 3;
+      }
+      s.history.push(record);
+      return record;
+    }
+    grade() {
+      const history = this.state.history;
+      const total = history.length;
+      const correct = history.filter(c=>c.correct).length;
+      const accuracy = total ? Math.round(correct*100/total) : 0;
+      const letter = !total ? '—' : accuracy===100 ? 'A+' : accuracy>=90 ? 'A' :
+        accuracy>=80 ? 'B' : accuracy>=70 ? 'C' : accuracy>=60 ? 'D' : 'F';
+      return {
+        letter,accuracy,correct,total,points:this.state.points,
+        missedStrikes:history.filter(c=>!c.correct && c.pitch.strike).length,
+        missedBalls:history.filter(c=>!c.correct && !c.pitch.strike).length,
+        overturned:history.filter(c=>c.challenge?.overturned).length,
+        challenges:history.filter(c=>c.challenge).length
+      };
+    }
+  }
+  globalThis.PlateEngine = PlateEngine;
+})();
+
+;
+// Final pocket displacement (inches, +x right and +z up) and change of
+// wrist angle (radians, clockwise positive). Visual only. Never alters a call.
+globalThis.Receipt = (() => {
+  function plan(p) {
+    const {x,z,zone} = p;
+    // Local hash makes repeated frames and replays identical, without consuming
+    // the pitcher or challenge generator's random sequence.
+    let s = Math.imul(p.id, 0x9e3779b1) ^ Math.imul(p.rpm, 0x85ebca6b) ^
+      Math.imul(Math.round(x*1000), 0x27d4eb2d) ^ Math.round(z*1000);
+    function rand() {
+      s = (s + 0x6d2b79f5) | 0;
+      let a = Math.imul(s ^ s>>>15, s|1);
+      a ^= a + Math.imul(a ^ a>>>7, a|61);
+      return ((a ^ a>>>14)>>>0) / 4294967296;
+    }
+    // Blend the two edges at a corner. More lift below the knees than
+    // downward pull up high. The catcher judges location with some error.
+    const u = x - (zone.left + zone.right)/2;
+    const v = z - (zone.top + zone.bottom)/2;
+    const side = Math.abs(u) - (zone.right-zone.left)/2;
+    const height = Math.abs(v) - (zone.top-zone.bottom)/2;
+    const gap = Math.hypot(Math.max(0,side),Math.max(0,height)) +
+      Math.min(0,Math.max(side,height)) - 1.45;
+    const proximity = (gap + (rand()-rand())*1.15) / 3.55;
+    const effort = Math.exp(-proximity*proximity);
+    const nx = -Math.sign(u) * Math.max(0,side+4);
+    const nz = -Math.sign(v) * Math.max(0,height+4);
+    const length = Math.max(1,Math.hypot(nx,nz));
+    // An occasional quiet take or glove carried slightly off line. Most
+    // borderline pitches get a short inward turn, with no giveaway at ±0.
+    const touch = rand();
+    const pull = effort * (touch < .055 ? -.36 : touch < .16 ? .28 :
+      1.15 + 1.38*rand() + (nz>0 ? .42 : -.36)*Math.abs(nz)/length);
+    const dx = nx/length*pull + (rand()-rand())*.26;
+    const dz = nz/length*pull + (rand()-rand())*.25 - .055;
+    // A left-hand mitt with its fingers high and to screen left rolls
+    // clockwise when lifting a low pitch or bringing a left-side pitch in.
+    const cant = Math.max(-.18,Math.min(.18,.057*dx + .044*dz + (rand()-rand())*.028));
+    return {dx,dz,cant};
+  }
+  return {plan};
+})();
+
+;
+const Delivery = {"ball":[-97.689,-283.323],"frames":[[3019,320,129,296,-89,-286.678,-24.189,0.081,0,20.124,6.469,0],[3154,320,129,296,-89,-286.678,-24.189,0.081,0,20.124,6.469,0],[1080,628,129,295,-89,-285.678,-24.189,0.081,0,20.124,6.469,0],[1215,628,129,295,-89,-285.678,-24.189,0.081,0,20.124,6.469,0],[2288,628,129,294,-89,-284.678,-24.189,0.081,0,20.124,6.469,0],[2423,628,130,294,-90,-284.678,-24.189,0.081,0,20.124,6.469,0],[1682,930,130,293,-90,-283.678,-24.189,0.081,0,20.124,6.469,0],[1818,930,130,293,-90,-283.678,-24.189,0.081,0,20.124,6.469,0],[1954,930,130,293,-90,-283.678,-24.189,0.081,0,20.124,6.469,0],[529,1230,130,292,-90,-282.678,-24.189,0.081,0,20.124,6.469,0],[665,1230,130,292,-90,-282.678,-24.189,0.081,0,20.124,6.469,0],[801,1230,131,292,-91,-282.678,-24.189,0.081,0,20.124,6.469,0],[2090,930,131,293,-91,-283.678,-24.189,0.081,0,20.124,6.469,0],[2227,930,132,293,-92,-283.678,-24.189,0.081,0,20.124,6.469,0],[2365,930,133,293,-93,-283.678,-24.189,0.081,0,19.851,6.438,0],[2504,930,133,293,-94,-284.678,-24.189,0.081,0,18.831,6.322,0.006],[2045,1230,132,291,-94,-284.678,-24.189,0.081,0,17.215,6.142,0.019],[2573,1230,131,290,-95,-285.678,-24.189,0.081,0,15.171,5.917,0.037],[3309,1230,130,289,-96,-286.678,-24.189,0.081,0,12.86,5.669,0.058],[3445,1230,128,289,-96,-286.678,-24.189,0.081,0,10.429,5.422,0.08],[2710,1230,127,290,-97,-287.678,-24.189,0.081,0,8.006,5.196,0.104],[2843,1230,124,290,-97,-287.678,-24.189,0.081,0,4.872,4.95,0.132],[2183,1230,122,291,-98,-288.678,-24.189,0.081,0,0.823,4.663,0.168],[938,1230,119,292,-99,-289.678,-24.189,0.081,0,-3.631,4.365,0.209],[2643,930,118,293,-99,-290.678,-24.189,0.081,0,-8.011,4.086,0.252],[2559,628,118,294,-99,-291.678,-24.189,0.081,0,-11.867,3.852,0.294],[2683,628,117,294,-99,-291.678,-24.189,0.081,0,-14.768,3.692,0.331],[2806,628,117,294,-99,-291.678,-24.189,0.081,0,-16.579,3.615,0.363],[2929,628,117,294,-99,-291.678,-24.189,0.081,0,-18.234,3.563,0.394],[3052,628,116,294,-98,-291.678,-24.189,0.081,0,-19.806,3.524,0.423],[3174,628,115,294,-97,-291.678,-24.189,0.081,0,-21.246,3.493,0.451],[3295,628,114,294,-97,-291.678,-24.189,0.081,0,-22.506,3.467,0.478],[3415,628,113,294,-96,-291.678,-24.189,0.081,0,-23.538,3.44,0.503],[3,930,112,294,-95,-291.678,-24.189,0.081,0,-24.295,3.408,0.525],[1350,628,111,295,-94,-292.678,-24.189,0.081,0,-24.728,3.367,0.546],[1467,628,111,295,-94,-292.678,-24.189,0.081,0,-24.758,3.311,0.565],[121,930,111,294,-93,-291.678,-24.189,0.081,0,-24.039,3.213,0.583],[238,930,111,294,-93,-291.678,-24.189,0.081,0,-22.89,3.097,0.601],[355,930,112,294,-93,-291.678,-24.189,0.081,0,-21.828,3.004,0.613],[2767,930,112,293,-93,-290.678,-24.189,0.081,0,-21.365,2.973,0.617],[2885,930,115,293,-95,-290.678,-24.189,0.081,0,-21.536,3.071,0.609],[1063,1230,119,292,-98,-289.678,-24.189,0.081,0,-21.981,3.3,0.59],[2311,1230,123,291,-102,-288.678,-24.189,0.081,0,-22.511,3.613,0.564],[2440,1230,127,291,-105,-288.678,-24.189,0.081,0,-22.938,3.965,0.534],[2973,1230,129,290,-107,-287.678,-24.189,0.081,0,-23.067,4.309,0.506],[3,1529,131,289,-108,-286.678,-24.189,0.081,0,-22.232,4.656,0.476],[140,1529,134,288,-110,-285.678,-24.189,0.081,0,-20.229,5.037,0.442],[485,1529,136,287,-112,-284.678,-24.189,0.081,0,-17.342,5.455,0.405],[627,1529,138,286,-113,-283.678,-24.189,0.081,0,-13.854,5.913,0.368],[771,1529,139,285,-114,-282.678,-24.189,0.081,0,-10.053,6.414,0.331],[1125,1529,139,284,-114,-281.678,-24.189,0.081,0,-6.229,6.962,0.297],[1573,1529,138,282,-113,-279.678,-24.189,0.081,0,-2.559,7.565,0.268],[2251,1529,137,281,-111,-278.678,-24.189,0.081,0,2.262,8.301,0.241],[2394,1529,136,280,-107,-277.678,-24.189,0.081,0,7.903,9.161,0.217],[2749,1529,139,278,-105,-275.678,-24.19,0.081,0,13.34,10.103,0.193],[2894,1529,141,276,-103,-273.678,-24.224,0.095,0,17.532,11.084,0.171],[3,1824,139,273,-100,-270.678,-24.303,0.127,0,19.418,12.059,0.15],[461,1824,134,271,-96,-268.678,-24.417,0.173,0,19.48,13.124,0.129],[601,1824,127,271,-90,-264.678,-24.558,0.23,0,19.258,14.321,0.111],[734,1824,121,271,-86,-262.678,-24.718,0.294,0.001,18.895,15.482,0.094],[861,1824,116,271,-82,-259.678,-25.109,0.371,0.005,18.456,16.429,0.078],[983,1824,109,271,-76,-256.678,-26.067,0.485,0.011,17.853,17.041,0.059],[1098,1824,102,271,-70,-254.678,-27.126,0.624,0.02,16.698,17.565,0.036],[148,1824,95,273,-63,-253.678,-27.84,0.776,0.031,15.398,17.994,0.013],[3041,1529,104,276,-71,-254.678,-27.838,0.933,0.04,14.451,18.257,0],[3151,1529,113,276,-80,-254.678,-27.122,1.147,0.049,14.251,18.307,0],[1270,1529,128,284,-87,-262.678,-26.195,1.476,0.056,14.251,18.307,0],[3006,930,139,293,-88,-271.678,-25.228,1.863,0.065,14.251,18.307,0],[1717,1529,151,282,-89,-260.678,-24.389,2.257,0.076,14.251,18.307,0],[1874,1529,159,282,-88,-260.678,-23.828,2.607,0.092,14.251,18.307,0],[1404,1529,163,284,-84,-262.678,-24.151,2.926,0.112,14.251,18.307,0],[1511,3,176,308,-90,-286.678,-25.338,3.242,0.14,14.251,18.307,0],[1149,3,195,309,-105,-287.678,-26.526,3.531,0.176,14.251,18.307,0],[1415,1824,163,268,-70,-246.678,-27.079,3.764,0.227,14.251,18.307,0],[1992,1824,139,261,-42,-239.678,-27.422,3.941,0.304,14.251,18.307,0],[2334,1824,142,256,-40,-234.678,-27.758,4.108,0.397,14.251,18.307,0],[3036,1824,146,252,-41,-230.678,-28.247,4.313,0.496,14.251,18.307,0],[3,2103,147,251,-42,-229.678,-29.042,4.604,0.591,14.251,18.307,0],[156,2103,149,251,-44,-229.678,-31.843,5.032,0.694,14.251,18.307,0],[3188,1824,155,252,-50,-230.678,-37.829,5.589,0.815,14.251,18.307,0],[3349,1824,163,252,-59,-230.678,-45.912,6.226,0.937,14.251,18.307,0],[2859,1824,171,253,-69,-231.678,-54.99,6.892,1.043,14.251,18.307,0],[2674,1824,179,254,-78,-232.678,-63.947,7.537,1.117,14.251,18.307,0],[2482,1824,186,255,-86,-233.678,-71.662,8.11,1.143,14.251,18.307,0],[2137,1824,191,258,-93,-236.678,-78.937,8.636,1.14,14.251,18.307,0],[1790,1824,196,262,-100,-240.678,-86.076,9.165,1.134,14.251,18.307,0],[1584,1824,200,266,-106,-244.678,-91.929,9.704,1.126,14.251,18.307,0],[1206,1824,203,269,-110,-247.678,-96.004,10.266,1.097,14.251,18.307,0],[249,1824,206,272,-113,-250.678,-99.806,10.858,1.002,14.251,18.307,0],[3270,1529,207,275,-116,-253.678,-102.985,11.457,0.872,14.251,18.307,0],[2536,1529,207,279,-118,-257.678,-105.004,12.035,0.743,14.251,18.307,0],[2039,1529,206,282,-118,-260.678,-105.299,12.569,0.646,14.251,18.307,0],[916,1529,203,285,-116,-263.678,-103.619,13.062,0.561,14.251,18.307,0],[280,1529,199,288,-113,-266.678,-100.529,13.533,0.48,14.251,18.307,0],[3108,1230,195,290,-109,-268.678,-96.687,14.002,0.403,14.251,18.307,0],[1188,1230,191,292,-105,-270.678,-92.756,14.485,0.329,14.251,18.307,0],[3151,930,187,293,-102,-271.678,-89.248,15.011,0.257,14.251,18.307,0],[473,930,183,294,-98,-272.678,-85.103,15.656,0.177,14.251,18.307,0],[662,930,177,294,-93,-272.678,-80.72,16.321,0.101,14.251,18.307,0],[845,930,173,294,-90,-272.678,-77.008,16.871,0.041,14.251,18.307,0],[1584,628,170,295,-88,-273.678,-74.869,17.179,0.011,14.251,18.307,0],[3289,320,168,296,-86,-274.678,-73.774,17.333,0,14.251,18.307,0],[2425,320,166,297,-86,-275.678,-73.375,17.39,0,14.251,18.307,0],[1552,320,165,299,-86,-277.678,-73.375,17.39,0,14.251,18.307,0],[818,320,164,301,-86,-279.678,-73.375,17.39,0,14.251,18.307,0],[2809,3,162,304,-86,-282.678,-73.375,17.39,0,14.251,18.307,0],[2333,3,161,306,-86,-284.678,-73.375,17.39,0,14.251,18.307,0],[1693,3,159,308,-86,-286.678,-73.375,17.39,0,14.251,18.307,0],[822,3,159,310,-86,-288.678,-73.375,17.39,0,14.251,18.307,0],[3,3,158,311,-86,-289.678,-73.375,17.39,0,14.251,18.307,0],[167,3,158,311,-86,-289.678,-73.372,17.386,0,14.251,18.307,0],[331,3,158,311,-86,-289.678,-73.143,17.179,0.002,14.251,18.307,0],[495,3,157,311,-85,-289.678,-72.589,16.705,0.018,14.251,18.307,0],[658,3,158,311,-85,-289.678,-71.748,16.042,0.039,14.251,18.307,0],[987,3,156,310,-83,-288.678,-70.663,15.268,0.062,14.251,18.307,0],[1350,3,155,309,-82,-287.678,-69.394,14.465,0.081,14.251,18.307,0],[1858,3,154,308,-81,-286.678,-68.022,13.713,0.095,14.251,18.307,0],[2018,3,152,307,-79,-285.678,-66.593,13.084,0.098,14.251,18.307,0],[2176,3,151,307,-78,-285.678,-63.971,12.428,0.091,14.251,18.307,0],[2500,3,149,306,-77,-284.678,-60.11,11.706,0.078,14.251,18.307,0],[2655,3,148,305,-77,-283.678,-55.567,10.967,0.059,14.251,18.307,0],[2977,3,148,304,-78,-282.678,-50.871,10.262,0.04,14.251,18.307,0],[3131,3,147,303,-78,-281.678,-46.538,9.645,0.021,14.251,18.307,0],[3284,3,146,303,-78,-281.678,-43.082,9.171,0.006,14.251,18.307,0],[3,320,145,302,-79,-280.678,-41.03,8.898,0,14.251,18.307,0],[988,320,142,301,-79,-279.678,-40.694,8.854,0,14.301,18.297,0],[1136,320,141,300,-80,-279.678,-40.694,8.854,0,14.742,18.206,0.002],[1723,320,140,299,-82,-279.678,-40.694,8.854,0,15.536,18.028,0.013],[2007,320,137,298,-83,-279.678,-40.694,8.854,0,16.564,17.775,0.027],[2150,320,136,298,-84,-280.678,-40.694,8.854,0,17.702,17.459,0.042],[2597,320,136,297,-85,-281.678,-40.694,8.854,0,18.82,17.095,0.058],[2739,320,135,297,-85,-283.678,-40.694,8.854,0,19.776,16.698,0.072],[2880,320,133,297,-86,-284.678,-40.694,8.854,0,20.417,16.284,0.082],[1869,320,132,299,-87,-287.678,-40.694,8.854,0,20.69,15.762,0.088],[1283,320,130,300,-87,-288.678,-40.694,8.854,0,20.809,14.939,0.095],[154,320,128,302,-87,-290.678,-40.694,8.854,0,20.838,13.919,0.1],[288,320,127,302,-88,-290.678,-40.694,8.854,0,20.83,12.816,0.105],[421,320,127,302,-89,-290.678,-40.694,8.854,0,20.835,11.74,0.109],[554,320,126,302,-89,-290.678,-40.694,8.854,0,20.905,10.797,0.111],[686,320,126,302,-89,-290.678,-40.653,8.83,0,21.094,10.072,0.111],[1419,320,127,300,-89,-289.678,-40.22,8.582,0.003,21.48,9.436,0.105],[2292,320,127,298,-88,-288.678,-39.37,8.115,0.015,21.971,8.842,0.094],[3,628,126,296,-87,-288.678,-38.164,7.492,0.031,22.442,8.302,0.079],[3344,930,126,293,-86,-287.678,-36.685,6.778,0.047,22.771,7.823,0.062],[3,1230,125,293,-85,-286.678,-35.054,6.037,0.064,22.836,7.415,0.046],[1024,930,124,294,-84,-286.678,-33.445,5.333,0.077,22.504,7.085,0.031],[1154,930,124,294,-84,-285.678,-32.071,4.728,0.085,21.448,6.768,0.013],[1760,628,123,295,-83,-285.678,-31.108,4.261,0.086,20.366,6.521,0],[1889,628,123,295,-83,-285.678,-30.259,3.805,0.083,20.124,6.469,0],[1284,930,125,294,-85,-284.678,-29.44,3.334,0.077,20.124,6.469,0],[134,1230,125,293,-85,-283.678,-28.653,2.859,0.069,20.124,6.469,0],[265,1230,125,293,-85,-283.678,-27.901,2.389,0.06,20.124,6.469,0],[1385,1230,126,292,-86,-282.678,-27.187,1.934,0.049,20.124,6.469,0],[1517,1230,126,292,-86,-282.678,-26.515,1.506,0.038,20.124,6.469,0],[1649,1230,126,292,-86,-282.678,-25.895,1.115,0.027,20.124,6.469,0],[1781,1230,126,292,-86,-282.678,-25.34,0.771,0.017,20.124,6.469,0],[1913,1230,126,292,-86,-282.678,-24.87,0.485,0.008,20.124,6.469,0],[396,1230,127,293,-87,-283.678,-24.506,0.267,0.001,20.124,6.469,0],[1415,930,127,294,-87,-284.678,-24.272,0.129,0,20.124,6.469,0],[1548,930,128,294,-88,-284.678,-24.189,0.081,0,20.124,6.469,0],[2018,628,129,295,-89,-285.678,-24.189,0.081,0,20.124,6.469,0],[2153,628,129,295,-89,-285.678,-24.189,0.081,0,20.124,6.469,0],[135,628,129,296,-89,-286.678,-24.189,0.081,0,20.124,6.469,0],[270,628,129,296,-89,-286.678,-24.189,0.081,0,20.124,6.469,0],[405,628,129,296,-89,-286.678,-24.189,0.081,0,20.124,6.469,0],[540,628,129,296,-89,-286.678,-24.189,0.081,0,20.124,6.469,0],[675,628,129,296,-89,-286.678,-24.189,0.081,0,20.124,6.469,0],[810,628,129,296,-89,-286.678,-24.189,0.081,0,20.124,6.469,0],[945,628,129,296,-89,-286.678,-24.189,0.081,0,20.124,6.469,0]]};
+
+;
+// The atlas is rendered from the 3D joint track at sixty samples per second.
+// Project the rubber and ball from the same Blender camera for subpixel registration.
+globalThis.Mound=(()=>{
+  const factor=2.95/(1.9*448)
+  function release(x,y,h){
+    return {x:x+h*factor*Delivery.ball[0],y:y+h*factor*Delivery.ball[1]}
+  }
+  function draw(c,img,x,y,h,ms=-1200){
+    const i=Math.max(0,Math.min(168,72+Math.floor(ms*.06+1e-6)))
+    const [sx,sy,w,k,dx,dy,rx,ry,rh,lx,ly,lh]=Delivery.frames[i]
+    const f=h*factor
+    const anchorX=x+f*(rx+lx)/2,anchorY=y+f*(ry+ly)/2
+    radialShadow(c,anchorX-.13*h,anchorY,.46*h,.044*h,.35)
+    radialShadow(c,anchorX+.12*h,anchorY,.45*h,.036*h,.27)
+    radialShadow(c,x+rx*f,y+ry*f,h*.142,h*.024,.87*Math.exp(-rh*9))
+    radialShadow(c,x+lx*f,y+ly*f,h*.132,h*.024,.87*Math.exp(-lh*9))
+    // The source is twice the common game scale. Filter the full atlas crop
+    // during minification so thin equipment details survive the delivery.
+    c.save()
+    c.imageSmoothingEnabled=true
+    c.imageSmoothingQuality='high'
+    c.drawImage(img,sx,sy,w,k,x+dx*f,y+dy*f,w*f,k*f)
+    c.restore()
+  }
+  return {release,draw}
+})()
+
+;
+// Field coordinates in inches. Depth is positive from the ABS plane to the rubber.
+// The pentagon, batter's boxes, foul lines and the ABS replay share this geometry.
+const Plate=(()=>{
+  const shape=[[-8.5,8.5],[8.5,8.5],[8.5,0],[0,-8.5],[-8.5,0]]
+  const chalk=[]
+  for(const sign of [-1,1]){
+    const add=(a,d,b,f,width=2.5)=>chalk.push([sign*a,d,sign*b,f,width])
+    // The lines are inside the four-by-six foot boxes.
+    add(14.5,34.75,62.5,34.75)
+    add(14.5,-34.75,62.5,-34.75)
+    add(15.75,-33.5,15.75,33.5)
+    add(61.25,-33.5,61.25,33.5)
+    add(44.5,36,608.5,600,2.4)
+    add(23,-36,23,-104)
+  }
+  const N=116
+  function lens(w){
+    const scale=Math.min(13.35,w/47)
+    const ground=486+29*scale
+    const vanishing=482-N*(ground-10*scale-482)/717.5
+    const k=d=>N/(N+d)
+    function point(x,d,z=0){
+      const f=k(d)
+      return [w/2+x*scale*f,vanishing+(ground-vanishing-z*scale)*f]
+    }
+    return {point,k,ground,scale,vanishing}
+  }
+  function poly(c,project,pts){
+    c.beginPath()
+    for(let i=0;i<pts.length;i++){
+      const xy=project(...pts[i])
+      if(!i)c.moveTo(...xy);else c.lineTo(...xy)
+    }
+    c.closePath()
+  }
+  function strip([x,y,u,v,s]){
+    const k=.5*s/Math.hypot(x-u,y-v)
+    const a=(v-y)*k,b=(x-u)*k
+    return [[x+a,y+b],[u+a,v+b],[u-a,v-b],[x-a,y-b]]
+  }
+  function paint(c,lens){
+    const {point,scale}=lens
+    let seed=6431
+    const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+    c.save()
+    // Chalk clumps and gaps are baked once, on resize.
+    for(const line of chalk){
+      const [x,y,u,v,width]=line
+      if(v<0)continue
+      const L=Math.hypot(u-x,v-y)
+      const max=Math.min(1,228/L)
+      const dx=(u-x)/L,dy=(v-y)/L
+      poly(c,point,strip(line));c.fillStyle='rgba(255,244,224,.71)';c.fill()
+      for(let i=0;i<L*max*38;i++){
+        const depth=rand()*max
+        const off=(rand()+rand()-1)*width*.90
+        const d=y+depth*(v-y)-dx*off
+        const [px,py]=point(x+depth*(u-x)+dy*off,d)
+        const s=scale*lens.k(d)*(.041+.27*rand()**3)
+        c.fillStyle=rand()>.34?'rgba(255,239,220,.51)':'rgba(116,57,32,.53)'
+        c.fillRect(px,py,s*1.62,s*.68)
+      }
+    }
+    poly(c,point,shape)
+    c.lineJoin='round';c.lineWidth=4;c.strokeStyle='#643118ad';c.stroke()
+    c.shadowColor='#481e10b0';c.shadowBlur=7;c.shadowOffsetY=2
+    c.fillStyle='#fff2e3';c.fill();c.shadowBlur=0;c.shadowOffsetY=0
+    c.clip()
+    const shade=c.createLinearGradient(...point(-8.5,8.5),...point(0,-8.5))
+    shade.addColorStop(0,'#b35f372c');shade.addColorStop(.7,'#fff2e700');shade.addColorStop(1,'#c06a3e45')
+    c.fillStyle=shade;c.fill()
+    c.lineWidth=4.5;c.strokeStyle='#bb785652';c.stroke()
+    for(let i=0;i<1540;i++){
+      const x=17*(rand()-.5),d=17*(rand()-.5)
+      const [px,py]=point(x,d),r=scale*(.025+.2*rand()**9)
+      c.globalAlpha=.04+.47*rand()**4
+      c.fillStyle='#93441e'
+      c.fillRect(px,py,r*1.65,r*.75)
+      if(i%11===0){
+        c.beginPath();c.moveTo(px,py);c.lineTo(px+rand()*9,py+rand()*4-2)
+        c.strokeStyle='#bd7541';c.lineWidth=rand();c.stroke()
+      }
+    }
+    c.restore()
+  }
+  return {shape,chalk,strip,poly,lens,paint}
+})()
+
+;
+// Right-handed takes. Each stance has its own joint landmarks, in a common
+// 1024-unit rest space. +Z points toward the umpire. The nearer foot is
+// planted. The lead leg is a separate surface behind the rear hip.
+const Hitting=(()=>{
+  const rigs=[
+    {width:683,head:[297,119,24],hands:[417,202,155],bat:340,
+     pelvis:[206,536,0],back:[[187,548,62],[307,689,119],[232,941,123]],front:[[250,527,-92],[343,656,-186],[312,817,-269]],
+     seam:[[510,320,342],[552,294,314],[600,330,357],[620,340,366],[650,358,385],[680,375,390],[700,376,380],[735,363,369],[780,337,355],[813,323,356],[840,314,407],[874,305,428],[887,305,433]],
+     end:887,lift:75,step:66,open:.13},
+    {width:768,head:[411,119,21],hands:[491,197,152],bat:398,
+     pelvis:[308,527,0],back:[[268,536,77],[369,681,113],[295,937,138]],front:[[349,519,-86],[450,664,-154],[400,866,-223]],
+     seam:[[497,426,446],[524,372,399],[557,388,433],[600,410,469],[650,431,493],[676,441,500],[704,438,493],[745,415,476],[810,387,452],[863,369,452],[890,354,491],[931,350,515],[936,350,515]],
+     end:936,lift:59,step:82,open:.095},
+    {width:768,head:[345,123,21],hands:[425,217,142],bat:365,
+     pelvis:[248,517,0],back:[[213,540,67],[313,688,125],[241,939,139]],front:[[296,516,-75],[397,667,-162],[345,866,-245]],
+     seam:[[500,367,385],[523,318,339],[563,342,393],[600,358,418],[645,372,433],[681,389,451],[706,386,438],[749,362,419],[810,339,397],[865,321,375],[893,309,419],[933,289,445],[936,288,445]],
+     end:936,lift:93,step:64,open:.16}
+  ]
+  const sum=(v,w)=>v.map((a,i)=>a+w[i]),dif=(v,w)=>v.map((a,i)=>a-w[i])
+  const times=(v,k)=>v.map(a=>a*k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+  const normalized=v=>times(v,1/Math.max(1e-6,Math.hypot(...v)))
+  const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
+  const align=(p,q)=>normalized(dif(q,p))
+  const turn=([x,y,z],r)=>v=>sum(sum(times(v,Math.cos(r)),times(cross([x,y,z],v),Math.sin(r))),times([x,y,z],dot([x,y,z],v)*(1-Math.cos(r))))
+  function motion(p,q,rotate){
+    const x=rotate([1,0,0]),y=rotate([0,1,0]),z=rotate([0,0,1])
+    const shift=dif(q,rotate(p))
+    return [...x,0,...y,0,...z,0,...shift,1]
+  }
+  function bone(p,q,x,y){
+    const a=align(p,q),b=align(x,y),n=cross(a,b)
+    return motion(p,x,turn(normalized(n),Math.atan2(Math.hypot(...n),dot(a,b))))
+  }
+  function joint(p,move,rx,ry,rz){
+    const x=turn([1,0,0],rx),y=turn([0,1,0],ry),z=turn([0,0,1],rz)
+    return motion(p,sum(p,move),v=>z(y(x(v))))
+  }
+  // Solve both knees with fixed femur and shin lengths, using the rest
+  // position as the bend direction and preserving the ankle's world target.
+  function leg(chain,hipOffset,shoe,pivot){
+    const [h,k,a]=chain
+    const p=sum(h,hipOffset),q=sum(a,shoe)
+    const d=Math.hypot(...dif(q,p)),axis=align(p,q),pole=dif(k,h)
+    const bend=normalized(dif(pole,times(axis,dot(pole,axis))))
+    const l1=dot(pole,pole),l2=dot(dif(k,a),dif(k,a))
+    const along=(l1-l2+d*d)/(2*d)
+    const knee=sum(sum(p,times(axis,along)),times(bend,Math.sqrt(Math.max(0,l1-along*along))))
+    return [bone(h,k,p,knee),bone(k,a,knee,q),joint(a,shoe,0,pivot*.32,pivot)]
+  }
+  function pose(i,p,ms,phase,t){
+    const r=rigs[i],active=p&&(phase==='pitch'||phase==='result')
+    const clock=active?ms:-3000, crossing=clock-(p?.flightMs||420)
+    const ramp=(start,duration)=>ease((clock-start)/duration)
+    const reset=1-ease((crossing-95)/588)
+    const load=ramp(-765,510)*(1-ramp(-210,436))
+    const plant=ramp(-203,420)*reset
+    const lift=ramp(-470,288)*(1-ramp(-182,340))
+    const check=ramp(88,239)*(1-ease((crossing-8)/405))
+    const breath=Math.sin(t*2.5+i)*(1-.92*ramp(-820,314)*reset)
+    const rock=Math.sin(t*3.3+.6*i)*(1-.89*ramp(-850,250)*reset)
+    const wag=Math.sin(t*5.1+1.2*i)*(1-ramp(-698,292)*reset)
+    const step=[-12+14*plant-2*lift,13*(1-plant)-r.lift*lift,38*(1-plant)-r.step*plant*.75+9*lift]
+    const hips=[-24*load+13*plant+2*rock,10*load+15*plant+2*breath,38*load-21*plant]
+    const rear=[0,-3*check,0],twist=r.open*(load-check*.76)
+    const shift=[-21*load+15*plant+3*rock,6*load+16*plant+3*breath,32*load-31*plant]
+    const head=[shift[0]*.69,shift[1]*.69,shift[2]*.82]
+    const hands=[-34*load+21*check+3*rock,9*load+21*check-6*wag,38*load-21*check]
+    const mats=[
+      joint(r.pelvis,hips,.031*plant,twist*.6,0),
+      joint([r.pelvis[0]+38,295,0],shift,.028*plant,twist,.019*load-.026*check),
+      joint(r.head,head,.035*check,-.033*load+.044*check,.027*plant+.008*rock),
+      joint(r.hands,hands,.02*plant,twist*.47,-.12*load+.15*check+wag*.05),
+      joint(r.hands,hands,.09*plant,.09*check,-.155*load+.2*check+wag*.083),
+      ...leg(r.back,hips,rear,.057*check),
+      ...leg(r.front,hips,step,.20*lift-.025*plant)
+    ]
+    return {mats:new Float32Array(mats.flat()),lift,step}
+  }
+  // Reconstruct the volume of the thighs, torso, helmet and arms from the
+  // different sight lines. Bind the visible surface to the joint palette.
+  const gripSlope=i=>[.4,.46,.26][i]
+  function mesh(i){
+    const r=rigs[i],vs=[],ix=[]
+    const bell=x=>Math.sqrt(Math.max(0,1-x*x))
+    function edge(y,axis){
+      const a=r.seam
+      for(let n=1;n<a.length;n++){
+        if(y<=a[n][0])return mix(a[n-1][axis],a[n][axis],sat((y-a[n-1][0])/(a[n][0]-a[n-1][0])))
+      }
+      return a.at(-1)[axis]
+    }
+    function surface(front){
+      const cols=front?72:136,rows=front?124:252
+      const first=vs.length/10
+      for(let j=0;j<=rows;j++){
+        const lo=r.seam[0][0],top=front?lo:-80
+        const y=mix(top,front?r.end:1024,j/rows)
+        const boundary=edge(y,1)
+        let last=mix(624,boundary,ease((y-(lo-20))/20))
+        if(y>r.end)last=mix(boundary,624,ease((y-r.end)/12))
+        for(let k=0;k<=cols;k++){
+          const depth=61*(1-ease((y-r.front[1][1]-13)/125))
+          const x=front?mix(boundary-depth,560,k/cols):mix(50,last,k/cols)
+          const under=front?Math.max(0,boundary-x):0
+          const reach=Math.max(0,edge(y,2)-boundary)
+          // Continue the inner trouser surface into the region normally hidden by the back knee.
+          const u=under?boundary+Math.min(reach*.54,4+under*.28):x-Math.min(0,y)*(gripSlope(i))
+          const [hip,knee,ankle]=front?r.front:r.back
+          const thigh=front?8:5
+          let a=0,b=0,f=0,c=0,g=0,z=0
+          if(y>hip[1]-84){
+            const q=sat((y-hip[1])/(knee[1]-hip[1])),m=sat((y-knee[1])/(ankle[1]-knee[1]))
+            const axis=mix(mix(hip[0],knee[0],q),ankle[0],m)
+            z=mix(mix(hip[2],knee[2],q),ankle[2],m)+(front?47:68)*bell((x-axis)/(90-m*30))
+            if(y<hip[1]+57){a=0;b=thigh;f=ease((y-hip[1]+84)/141)}
+            else if(y<knee[1]+69){a=thigh;b=a+1;f=ease((y-knee[1]+61)/130)}
+            else {a=thigh+1;b=a+1;f=ease((y-ankle[1]+49)/80)}
+          }else{
+            const shoulder=r.pelvis[0]+54,grip=r.hands
+            const near=ease((x-shoulder+75)/149)*ease((360-y)/89)*ease((y-128)/55)
+            const helmet=bell((x-r.head[0])/108)*bell((y-108)/112)
+            const volume=105*bell((x-shoulder)/149)
+            z=mix(mix(volume,30+helmet*106,ease((205-y)/60)),169,near)
+            if(y>355){a=1;b=0;f=ease((y-355)/(hip[1]-84-355))}
+            else{
+              a=1;b=2;f=ease((228-y)/80)
+              c=3;g=near
+              const handle=mix(r.bat,grip[0],y/grip[1])
+              const shaft=ease((76-Math.abs(x-handle))/56)*ease((grip[1]-y+19)/87)
+              if(shaft>0){c=4;g=Math.max(g,shaft*.85);z=mix(z,168,shaft)}
+            }
+          }
+          vs.push(x,y,z,u/(i?1536:682.66667)+(i===2?.5:0),y/1024,a,b,f,c,g)
+          if(j&&k){
+            const n=first+j*(cols+1)+k
+            ix.push(n-cols-2,n-cols-1,n,n-cols-2,n,n-1)
+          }
+        }
+      }
+    }
+    surface(true);surface(false)
+    return {data:new Float32Array(vs),indices:new Uint16Array(ix)}
+  }
+  const vertex=`#version 300 es
+  precision highp float;
+  layout(location=0) in vec3 position;
+  layout(location=1) in vec2 textureCoord;
+  layout(location=2) in vec3 weights;
+  layout(location=3) in vec2 outer;
+  uniform mat4 joints[11];
+  out vec2 uv;out float light;
+  void main(){
+    vec4 init=vec4(position,1.);
+    vec4 a=joints[int(weights.x)]*init,b=joints[int(weights.y)]*init;
+    vec3 p=mix(mix(a,b,weights.z),joints[int(outer.x)]*init,outer.y).xyz;
+    float lens=1.-(p.z-position.z)/2300.;
+    vec2 view=(p.xy-vec2(330.,452.))/lens+vec2(330.,452.);
+    gl_Position=vec4(view.x/344.-1.,1.-(view.y+16.)/536.,0.,1.);
+    uv=textureCoord;light=1.+clamp((p.z-position.z)*.0008,-.05,.05);
+  }`
+  const fragment=`#version 300 es
+  precision highp float;
+  in vec2 uv;in float light;
+  uniform sampler2D photo;
+  out vec4 color;
+  void main(){
+    vec4 tex=texture(photo,uv);
+    if(tex.a<.03)discard;
+    color=vec4(tex.rgb*light,tex.a);
+  }`
+  function create(){
+    const canvas=document.createElement('canvas')
+    canvas.width=1032;canvas.height=1608
+    const gl=canvas.getContext('webgl2',{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true})
+    if(!gl)return null
+    const program=gl.createProgram()
+    for(const [type,code] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+      const shader=gl.createShader(type)
+      gl.shaderSource(shader,code);gl.compileShader(shader)
+      if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader))
+      gl.attachShader(program,shader);gl.deleteShader(shader)
+    }
+    gl.linkProgram(program)
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+    gl.useProgram(program)
+    const poses=gl.getUniformLocation(program,'joints[0]')
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true)
+    const textures=[sprites.lead,sprites.stance].map(im=>{
+      const tex=gl.createTexture()
+      gl.bindTexture(gl.TEXTURE_2D,tex)
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im)
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+      return tex
+    })
+    const models=rigs.map((_,i)=>{
+      const {data,indices}=mesh(i)
+      const vao=gl.createVertexArray();gl.bindVertexArray(vao)
+      gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
+      gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
+      for(const [id,n,start] of [[0,3,0],[1,2,12],[2,3,20],[3,2,32]]){
+        gl.enableVertexAttribArray(id);gl.vertexAttribPointer(id,n,gl.FLOAT,false,40,start)
+      }
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer())
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW)
+      return {vao,n:indices.length}
+    })
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
+    return (i,p,ms,phase,t)=>{
+      if(gl.isContextLost())return null
+      const state=pose(i,p,ms,phase,t)
+      gl.clear(gl.COLOR_BUFFER_BIT)
+      gl.uniformMatrix4fv(poses,false,state.mats)
+      gl.bindVertexArray(models[i].vao)
+      gl.bindTexture(gl.TEXTURE_2D,textures[i?1:0])
+      gl.drawElements(gl.TRIANGLES,models[i].n,gl.UNSIGNED_SHORT,0)
+      return {canvas,...state}
+    }
+  }
+  return {create,pose}
+})()
+
+;
+// All world coordinates are inches, projected into a camera facing center field.
+// Draw scenery at the native aspect ratio, reframing the near layers for narrower displays.
+const sat=t=>Math.max(0,Math.min(1,t)),ease=t=>sat(t)**2*(3-2*sat(t)),mix=(a,b,t)=>a+(b-a)*t
+const sprites={}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const loadImages=async()=>{
+  await Promise.all(Object.entries(ASSETS).map(async([name,src])=>{
+    const im=new Image();im.src=src;await im.decode();sprites[name]=im
+  }))
+  await Promise.all([document.fonts.load('400 36px Anton'),document.fonts.load('700 12px Inter')])
+}
+function radialShadow(c,x,y,w,h,amount){
+  c.save();c.translate(x,y);c.scale(w,h)
+  const grad=c.createRadialGradient(0,0,0,0,0,1)
+  grad.addColorStop(0,'rgba(25,14,24,'+amount+')');grad.addColorStop(1,'rgba(30,10,10,0)')
+  c.fillStyle=grad;c.fillRect(-1,-1,2,2);c.restore()
+}
+function drawBoard(c){
+  // LED panel set inside the actual center-field housing.
+  c.save()
+  c.translate(635,222)
+  const w=416,h=130
+  c.beginPath();c.rect(0,0,w,h);c.clip()
+  const g=c.createLinearGradient(0,0,w,0)
+  ;[[0,'#0e54b3'],[.18,'#103e7c'],[.45,'#111829'],[.54,'#19161c'],[.78,'#512016'],[1,'#bd4b1b']].forEach(([t,v])=>g.addColorStop(t,v))
+  c.fillStyle=g;c.fillRect(0,0,w,h)
+  function accent(x,width,col){
+    c.fillStyle=col;c.beginPath();c.moveTo(x+56,0);c.lineTo(x+56+width,0);c.lineTo(x+width,h);c.lineTo(x,h);c.fill()
+  }
+  accent(-42,42,'#5fa8ef44');accent(7,5,'#5fa8ef44');accent(131,15,'#105eb736');accent(150,2,'#4ba9e83b')
+  accent(206,16,'#ff621514');accent(225,2,'#ff621542');accent(354,5,'#ff75396b');accent(365,24,'#ff753955')
+  c.globalAlpha=.08;c.drawImage(sprites.whiteLA,-20,-40,174,227);c.drawImage(sprites.SF,264,-45,182,252)
+  c.globalAlpha=.97;c.shadowColor='#d8eaff8a';c.shadowBlur=5
+  c.drawImage(sprites.whiteLA,74,20,68,89)
+  c.shadowColor='#ff450055';c.drawImage(sprites.SF,273,18,67,93)
+  c.save();c.shadowBlur=0;c.translate(208,65);c.transform(1,0,-.14,1,0,0);c.font='italic 900 37px Inter';c.textAlign='center'
+  c.fillStyle='#f4eee2';c.fillText('VS',0,13);c.restore()
+  c.shadowBlur=0;c.globalAlpha=.24;c.fillStyle='#110e16'
+  for(let y=0;y<h;y+=2.5)c.fillRect(0,y,w,1)
+  c.globalAlpha=.12;for(let x=0;x<w;x+=2.5)c.fillRect(x,0,.8,h)
+  c.restore()
+}
+function speedBoard(c,x,w,p,clock){
+  c.save();c.translate(x,222);c.scale(w/416,1)
+  c.beginPath();c.rect(0,0,416,130);c.clip()
+  c.globalAlpha=ease(clock/185)
+  const g=c.createLinearGradient(0,0,416,0)
+  ;[[0,'#842d12'],[.39,'#1b171e'],[.68,'#15151b'],[1,'#522418']].forEach(([t,v])=>g.addColorStop(t,v))
+  c.fillStyle=g;c.fillRect(0,0,416,130)
+  c.drawImage(sprites.SF,52,23,57,81)
+  c.fillStyle='#ffffff57';c.fillRect(145,20,1,89)
+  c.textAlign='center';c.fillStyle='#fff6e3'
+  c.font='400 60px Anton';c.fillText(p.mph.toFixed(1),242,75)
+  c.font='800 24px Inter';c.fillStyle='#ff824f';c.fillText('MPH',334,71)
+  c.font='800 20px Inter';c.fillStyle='#ede9df';c.fillText(p.type.toUpperCase(),276,104)
+  c.fillStyle='#110e163d'
+  for(let y=0;y<130;y+=2.5)c.fillRect(0,y,416,1)
+  c.restore()
+}
+function baseball(c,x,y,r,angle=0){
+  // Rotating sewn cover, offset specular light and an occluded lower hemisphere.
+  c.save();c.translate(x,y);c.scale(r,r)
+  const g=c.createRadialGradient(-.36,-.46,.09,-.1,-.22,1.22)
+  g.addColorStop(0,'#fff');g.addColorStop(.55,'#fffcf1');g.addColorStop(.82,'#e2d9cd');g.addColorStop(1,'#a9988d')
+  c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,Math.PI*2);c.shadowColor='#0d0712ab';c.shadowBlur=r*.2;c.fill();c.shadowBlur=0
+  c.clip();c.rotate(angle)
+  for(const s of [-1,1]){
+    c.save();c.scale(s,1)
+    c.strokeStyle='#c0413c';c.lineWidth=.043
+    c.beginPath();c.moveTo(.87,-.88);c.bezierCurveTo(.15,-.51,.15,.51,.87,.88);c.stroke()
+    c.lineWidth=.028;c.beginPath()
+    for(let i=0;i<=17;i++){
+      const t=i/17,u=1-t
+      const px=.87-2.16*u*t,py=-.88*u**3-1.53*u*u*t+1.53*u*t*t+.88*t**3
+      c.moveTo(px-.066,py+.02);c.lineTo(px,py-.016);c.lineTo(px+.066,py+.02)
+    }
+    c.stroke();c.restore()
+  }
+  c.restore()
+}
+class Field {
+  constructor(el) {
+    this.el=el;this.c=el.getContext('2d')
+    this.base=document.getElementById('park')
+    this.board=document.createElement("canvas")
+    this.board.width=832;this.board.height=260
+    try{this.hitter=Hitting.create()}catch(e){console.warn(e)}
+    this.resize()
+  }
+  resize(){
+    const d=Math.min(devicePixelRatio||1,2,2700/innerWidth)
+    // A portrait screen needs room above the field for the score and
+    // below it for touch input. Keep the hitter and the plate in the shot.
+    const portrait=innerWidth<innerHeight*.98
+    const height=portrait?Math.round(Math.min(innerHeight*.59,Math.max(innerWidth*.95,innerHeight*.465))):innerHeight
+    const top=portrait?Math.round(Math.min(innerHeight*.19,Math.max(132,innerHeight*.16))):0
+    document.documentElement.style.setProperty('--field-end',(top+height)+'px')
+    for(const surface of [this.base,this.el]){
+      surface.style.height=height+'px'
+      surface.style.top=top+'px'
+    }
+    this.reviewWidth=0;this.el.width=Math.round(innerWidth*d);this.el.height=Math.round(height*d)
+    this.w=innerWidth/height*941;this.center=this.w*.5
+    this.k=this.el.height/941;this.lens=Plate.lens(this.w)
+    this.base.width=2508;this.base.height=1412
+    this.base.style.width=Math.max(1,1672/this.w)*100+'%'
+    const b=this.base.getContext('2d',{alpha:false})
+    b.setTransform(1.5,0,0,1.5,0,0);b.drawImage(sprites.clay,0,0,1672,941);drawBoard(b)
+    b.save()
+    const ratio=Math.max(1,this.w/1672)
+    b.translate(836,0);b.scale(1/ratio,1);b.translate(-this.center,0)
+    Plate.paint(b,this.lens);b.restore()
+    const f=sprites.defense,sw=f.width/3
+    for(const [x,y,h,i] of [[325,465,27,2],[745,462,24,2],[1420,465,26,2],[574,478,67,0],[1132,477,71,1],[1532,485,82,0]]){
+      radialShadow(b,x,y,h*.59,h*.054,.78)
+      b.drawImage(f,sw*i,0,sw,f.height,x-h*sw/f.height/2,y-h,h*sw/f.height,h)
+    }
+  }
+  prep(pitch){
+    const graphics=this.board.getContext('2d')
+    graphics.setTransform(2,0,0,2,0,-444)
+    speedBoard(graphics,0,416,pitch,185)
+  }
+  render({time,pitch:p,ms,phase,clock,result,idx}){
+    // The broadcast fills the review. Keep the live field frozen behind it.
+    if(phase==="review"&&clock>0&&this.reviewWidth===this.el.width)return
+    this.reviewWidth=phase==="review"?this.el.width:0
+    const c=this.c,w=this.w,mid=this.center
+    const t=reduce?0:time/1000
+    const bw=Math.max(1672,w),bscale=bw/1672
+    const wide=sat((w-860)/820)
+    const {scale,point,k}=this.lens
+    const moundX=mid+1*bscale,moundY=482,ph=142
+    const rel=Mound.release(moundX,moundY,ph)
+    const active=!!p && (phase==='pitch'||phase==='result'||phase==='review')
+    const since=active?ms-p.flightMs:-10000
+    const take=active?ease((ms+380)/600)*(1-ease((since-90)/550)):0
+    c.setTransform(this.k,0,0,this.k,0,0)
+    c.imageSmoothingEnabled=true;c.imageSmoothingQuality='low'
+    c.clearRect(0,0,w+1,942)
+    if(phase==='result'&&p&&!result.challenge){
+      c.save()
+      c.globalAlpha=ease(clock/185)
+      c.drawImage(this.board,mid-201*bscale,222,416*bscale,130)
+      c.restore()
+    }
+    // A little sparkle in the stands.
+    if(!reduce){
+      c.fillStyle='#fff'
+      for(let i=0;i<32;i++){
+        let f=(time*(.00018+(i%5)*.000024)+i*.618)%1
+        if(f<.89)continue
+        const x=((i*377)%586+(i%2?998:18)-836)*bscale+mid
+        c.globalAlpha=(1-f)*4;c.fillRect(x,404+(i*33)%24,2.2,1.65)
+      }c.globalAlpha=1
+    }
+    Mound.draw(c,sprites.motion,moundX,moundY,ph,active?ms:-1200)
+    this.batter(c,idx,p,phase,clock,t,mid,scale,ms)
+    if(phase==='pitch'&&p?.entry){
+      const opacity=ease((clock-140)/220)*(1-ease((clock-1280)/300))
+      if(opacity>0)this.drawLimits(c,p,opacity)
+    }
+    // All flight samples, including the last few inches, pass behind the mitt.
+    // There is no drawing at the point of contact or on subsequent frames.
+    const catchMs=active?since-p.catchDelay:-10000
+    if(active && ms>=0 && catchMs<0){
+      const locate=u=>{
+        const q=p.position(u),far=p.release.depth
+        const size=k(q.depth),start=k(far)
+        const correction=size*Math.max(0,q.depth)/(start*far)
+        const a=point(q.x,q.depth,q.z),b=point(p.release.x,far,p.release.z)
+        return {
+          x:a[0]+(rel.x-b[0])*correction,
+          y:a[1]+(rel.y-b[1])*correction,
+          radius:scale*PlateEngine.radius*size+1.25*correction
+        }
+      }
+      const u=ms/p.flightMs,ball=locate(u)
+      const tail=locate(Math.max(0,u-5.5/p.flightMs))
+      c.save()
+      const g=c.createLinearGradient(tail.x,tail.y,ball.x,ball.y)
+      g.addColorStop(0,'#fff0');g.addColorStop(1,'#fff9')
+      c.strokeStyle=g;c.lineCap='round';c.lineWidth=ball.radius*1.65
+      c.beginPath();c.moveTo(tail.x,tail.y);c.lineTo(ball.x,ball.y);c.stroke()
+      baseball(c,ball.x,ball.y,ball.radius,ms*p.rpm*Math.PI/30000)
+      c.restore()
+    }
+    const catchMotion=this.receive(p,ms,catchMs,t,mid,w,scale,active)
+    const {gx,gy,angle,size,lean,duck}=catchMotion
+    c.save()
+    c.translate(gx,gy);c.rotate(angle)
+    c.drawImage(sprites.catch,-246*size,-206*size,1024*size,1536*size)
+    c.restore()
+    const maskSize=Math.min(w*.83,495+wide*170)
+    const headX=mid+Math.min(w*.51,565)+lean
+    const headY=636+Math.sin(t*1.42)*3+take*14+duck
+    c.drawImage(sprites.mask,headX-maskSize*.5,headY,maskSize,maskSize)
+  }
+  batter(c,idx,p,phase,clock,t,mid,scale,ms){
+    const i=idx%3
+    const config=[
+      // Source region, shoe contact points (x,y,half-width), front toe, crown.
+      [sprites.lead,0,1024,1536,[548,1310,111],[418,1526,162],654,54],
+      [sprites.stance,0,768,1024,[440,925,84],[329,1012,98],519,34],
+      [sprites.stance,768,768,1024,[366,925,82],[281,1012,95],445,37]
+    ][i]
+    const [photo,x0,sw,sh,lead,back,toe,crown]=config
+    const h=p?.batter.height||72
+    const feet=(lead[1]+back[1])/2
+    const centerY=this.lens.ground-(i===0?6.5:0)
+    // Taller batters flex their knees more. Fit the helmet and cleats while
+    // keeping the top of the bat beyond the camera crop on each stance.
+    const unit=Math.min((centerY-7)/(feet-crown),Math.max(h*.87*scale/(feet-crown),(centerY+4)/feet))
+    const by=centerY-feet*unit
+    const bx=mid-[22,22,24][i]*scale-toe*unit
+    // Anchor both feet to the clay. Only a short cut-in as the batter takes position.
+    c.save()
+    const walk=phase==='pitch'&&p?.entry&&p.id>1&&!reduce?1-ease(clock/320):0
+    c.globalAlpha=1-walk
+    const actor=this.hitter?.(i,p,ms,phase,t)
+    const factor=sh/1024
+    for(const shoe of [lead,back]){
+      let [x,y,len]=shoe
+      const front=actor&&shoe===lead
+      if(front){x+=actor.step[0]*factor;y+=(4+actor.step[2]*.30)*factor;c.globalAlpha*=(1-.80*actor.lift)}
+      radialShadow(c,bx+x*unit,by+y*unit-6,len*unit*1.55,26,.54)
+      radialShadow(c,bx+x*unit,by+y*unit-4,len*unit*1.12,11,.95)
+      c.globalAlpha=1-walk
+    }
+    if(actor)c.drawImage(actor.canvas,bx,by-16*unit*factor,688*unit*factor,1072*unit*factor)
+    else c.drawImage(photo,x0,0,sw,sh,bx,by,sw*unit,sh*unit)
+    c.restore()
+  }
+  drawLimits(c,p,alpha){
+    const s=this.lens.scale
+    const x=this.center
+    c.save()
+    c.globalAlpha=alpha
+    c.lineJoin='round';c.lineCap='round'
+    for(const [value,side] of [[p.zone.top,1],[p.zone.bottom,-1]]){
+      const y=this.lens.point(0,0,value)[1]
+      const length=8.5*s
+      c.beginPath();c.moveTo(x-length,y+side*9);c.lineTo(x-length,y);c.lineTo(x+length,y);c.lineTo(x+length,y+side*9)
+      c.strokeStyle='#0c111f80';c.lineWidth=5;c.stroke()
+      c.strokeStyle='#fffefa';c.lineWidth=2.7;c.stroke()
+      c.fillStyle='#101621e3'
+      c.beginPath();c.roundRect(x+length+12,y-14,76,28,5);c.fill()
+      c.fillStyle='#ffffff';c.font='750 16px Inter';c.textAlign='center'
+      c.fillText(value.toFixed(1)+'″',x+length+50,y+5.8)
+    }
+    c.restore()
+  }
+  receive(p,ms,elapsed,t,mid,w,scale,active){
+    const restX=mid+Math.min(w*.31,250)+Math.sin(t*1.7)*4
+    const restY=820+Math.cos(t*1.6)*4
+    let gx=restX,gy=restY,lean=0,duck=0,squeeze=0,roll=0,follow=0
+    if(active){
+      // Show a quiet, low target as the pitcher lifts. Track the incoming
+      // pitch only after release, then relax the arm after the presentation.
+      const settle=ease((ms+970)/595)*(1-ease((elapsed-610)/470))
+      const readyX=mix(restX,mid+Math.min(w*.17,115)+7*Math.sin(t*1.53),settle)
+      const readyY=mix(restY,674+Math.cos(t*1.3)*6,settle)
+      const mitt=p.pocket
+      const targetX=mid+mitt.x*scale*mitt.perspective
+      const targetY=this.lens.point(mitt.x,mitt.depth,mitt.z)[1]
+      // Leading with the elbow gives the mitt a curved, quick receiving path.
+      const travel=Math.hypot(targetX-readyX,targetY-readyY)
+      const duration=Math.min(274,166+.20*travel)
+      const gather=1-ease((elapsed-500)/453)
+      const side=ease((elapsed+duration)/duration)*gather
+      const lift=ease((elapsed+duration*.77)/(duration*.77+18))*gather
+      follow=Math.max(side,lift)
+      const arc=Math.sin(Math.PI*side)
+      const pull=ease((elapsed-17)/mitt.pullMs)
+      const tighten=ease((elapsed+12)/67)*(1-ease((elapsed-515)/335))
+      // Ball impact loads the wrist for a few frames. The catcher can stick
+      // the pitch, lift it, or subtly turn it back towards the middle.
+      const kick=elapsed>0?Math.sin(Math.PI*sat(elapsed/125))*Math.exp(-elapsed/135):0
+      gx=mix(readyX,targetX+6+mitt.dx*pull*scale,side)-arc*17+kick*(targetX-mid)*.022
+      gy=mix(readyY,targetY+35-mitt.dz*pull*scale,lift)+arc*26+kick*12
+      roll=mitt.cant*pull*gather+kick*.043-.11*settle+.11*arc
+      squeeze=kick*.034-tighten*.019
+      const weight=ease((elapsed+duration+60)/(duration+141))*(1-ease((elapsed-515)/480))
+      lean=Math.min(24,(targetX-mid)*.185-13)*weight
+      duck=Math.min(29,Math.max(-42,(targetY-550)*.19))*weight
+    }
+    const reach=Math.atan2(mid+Math.min(w*.38,337)-gx,Math.max(440,1075-gy))
+    // A high pitch brings the elbow under the mitt. This keeps the
+    // forearm from sweeping sideways across the plate on high reaches.
+    const high=ease((490-gy)/246)
+    const angle=.50-mix(Math.min(.7,reach),Math.min(.195,reach),high)+roll
+    duck-=36*high
+    lean-=Math.max(0,mid-gx)*.18*high
+    const edge=Math.min(766*Math.sin(angle)+1065*Math.cos(angle),451*Math.sin(angle)+1312*Math.cos(angle))
+    const size=Math.max(mix(.445,.415,follow)*(1+squeeze),(950-gy)/edge)
+    return {gx,gy,angle,size,lean,duck}
+  }
+}
+
+;
+// The review camera is independent of the umpire's lens. Everything from the
+// release to the mid-plane freeze uses the recorded pitch and the same inch units.
+const Replay=(()=>{
+  const W=1000,H=800,pi=Math.PI
+
+  const shapes=Plate.chalk.map(Plate.strip)
+  function surface(w,h){
+    const el=document.createElement('canvas')
+    el.width=w;el.height=h
+    return el
+  }
+  let panorama,soft,background,soil,finalPitch
+  function prepare(){
+    // Two stadium views on a panoramic backdrop. Depth of field keeps the
+    // focus on the measurement plane when the camera moves behind the ball.
+    const raw=surface(5000,800),b=raw.getContext('2d')
+    b.fillStyle='#263448';b.fillRect(0,0,5000,800)
+    b.drawImage(sprites.stands,0,0,2022,692,0,4,3160,645)
+    b.drawImage(sprites.stands,0,0,2022,692,3150,4,1840,645)
+    // Feather the joint at the third-base grandstand.
+    const front=surface(1672,465),f=front.getContext('2d')
+    f.drawImage(sprites.clay,0,0);drawBoard(f)
+    const dissolve=f.createLinearGradient(0,0,228,0)
+    dissolve.addColorStop(0,'#0000');dissolve.addColorStop(1,'#000')
+    f.globalCompositeOperation='destination-in';f.fillStyle=dissolve;f.fillRect(0,0,1672,465)
+    b.drawImage(front,2500,184)
+    const tint=b.createLinearGradient(0,0,0,650)
+    tint.addColorStop(0,'#1418284a');tint.addColorStop(1,'#080e2052')
+    b.fillStyle=tint;b.fillRect(0,0,5000,652)
+    panorama=surface(5000,680)
+    const blurred=panorama.getContext('2d')
+    blurred.filter='blur(3px)';blurred.drawImage(raw,0,0)
+    soft=surface(2500,340)
+    const blur=soft.getContext('2d')
+    blur.filter='blur(4px)';blur.drawImage(panorama,0,0,2500,340)
+    background=surface(W,H)
+    soil=surface(W,400);const clay=soil.getContext('2d')
+    clay.drawImage(sprites.clay,0,647,1672,293,0,0,W,400)
+    clay.fillStyle='#39281e93';clay.fillRect(0,0,W,400)
+  }
+  function camera(p,t){
+    const zone=p.zone,z0=(zone.top+zone.bottom)*.5
+    const orbit=reduce?+(t>=2650):ease((t-1740)/1430)
+    const pull=reduce?1:ease((t-220)/1420)
+    const zoom=reduce?+(t>=3650):ease((t-3120)/820)
+    const theta=orbit*pi,cs=Math.cos(theta),sn=Math.sin(theta)
+    const D=105+26*pull
+    // Hold an outer boundary in the frame even on an unusually wide miss.
+    const gap=Math.max(0,-p.margin)
+    const magnify=Math.min(80,310/(gap+2.8))
+    const f=1540*(1-zoom)+D*magnify*zoom
+    // Move the aim point in proportion to the visual magnification so the
+    // ball travels continuously toward center, including extreme pitches.
+    const focus=1-(1-zoom)*1540/f
+    const eye=mix(37+4*pull+2*sn-6*orbit,p.z,focus)
+    const aimX=focus*p.x,aimZ=mix(z0-3.4-1.5*pull+3.8*(1-orbit),p.z,focus)
+    const pitch=Math.atan2(eye-aimZ,D)
+    const cp=Math.cos(pitch),sp=Math.sin(pitch)
+    const cy=400-40*zoom
+    const depth=(x,d,z=0)=>(D-(x-aimX)*sn+d*cs)*cp+(eye-z)*sp
+    function project(x,d,z=0){
+      const u=(x-aimX)*cs+d*sn,v=D-(x-aimX)*sn+d*cs
+      const q=cp*v+sp*(eye-z),k=f/Math.max(1,q)
+      return [500+u*k,cy+((eye-z)*cp-v*sp)*k,k,q]
+    }
+    return {project,depth,orbit,zoom,theta,cs,sn,eye,D,f,horizon:cy-f*sp/cp}
+  }
+  // Clip the floor polygons before projecting them. As the camera orbits,
+  // the long foul lines and backstop chalk pass behind the viewing frustum.
+  function floorPoly(c,cam,pts,fill){
+    const clip=[]
+    let a=pts.at(-1),da=cam.depth(...a)-15
+    for(const b of pts){
+      const db=cam.depth(...b)-15
+      if((da>0)!==(db>0)){
+        const u=da/(da-db)
+        clip.push([mix(a[0],b[0],u),mix(a[1],b[1],u)])
+      }
+      if(db>=0)clip.push(b)
+      a=b;da=db
+    }
+    if(clip.length>=3){Plate.poly(c,cam.project,clip);c.fillStyle=fill;c.fill()}
+  }
+  function scene(c,cam){
+    const {horizon:y,theta,zoom,sn,cs,eye,f}=cam
+    c.fillStyle='#202632';c.fillRect(0,0,W,H)
+    const cx=3336-theta*810
+    const k=.83+.1*cam.orbit+zoom*.78
+    const panoramaStrip=(im,opacity)=>{
+      const ratio=im.width/5000
+      c.globalAlpha=opacity
+      c.drawImage(im,(cx-500/k)*ratio,(642-y/k)*ratio,1000*ratio/k,(y/k+6)*ratio,0,0,1000,y+6*k)
+      c.globalAlpha=1
+    }
+    if(zoom<1)panoramaStrip(panorama,1)
+    if(zoom>0)panoramaStrip(soft,zoom)
+    const lawn=c.createLinearGradient(0,y,0,y+210)
+    lawn.addColorStop(0,'#526233');lawn.addColorStop(.62,'#6c7b3b');lawn.addColorStop(1,'#3b4d27')
+    c.fillStyle=lawn;c.fillRect(0,y,W,H-y)
+    for(let i=0;i<16;i++){
+      c.fillStyle='#fff8db0d';c.fillRect(0,y+1.1*i*i,W,.82*i)
+    }
+    // The distant mound and the arc around the cutout.
+    if(cs>.42){
+      const [x1,y1,k1]=cam.project(0,717.5,0)
+      c.beginPath();c.ellipse(x1,y1-4,k1*102,6*k1,0,0,2*pi);c.fillStyle='#a56441';c.fill()
+      c.fillStyle='#fff0d2';c.fillRect(x1-12*k1,y1-10*k1,24*k1,k1*1.3)
+    }
+    const apex=cam.project(-sn*156,cs*156,0)[1]
+    c.save();c.beginPath()
+    c.moveTo(-10,apex+22);c.quadraticCurveTo(500,apex-22,1010,apex+22);c.lineTo(1010,810);c.lineTo(-10,810);c.closePath();c.clip()
+    c.drawImage(soil,-85+cam.orbit*74,apex-2,W+90,Math.max(60,H-apex+4))
+    const shadow=c.createLinearGradient(0,apex,0,800)
+    shadow.addColorStop(0,'#301e1d82');shadow.addColorStop(1,'#39241f32')
+    c.fillStyle=shadow;c.fillRect(0,0,W,H);c.restore()
+    for(const strip of shapes)floorPoly(c,cam,strip,'#fce7d7c2')
+    Plate.poly(c,cam.project,Plate.shape)
+    c.lineWidth=10;c.strokeStyle='#231e20';c.stroke()
+    c.fillStyle='#ede1d7';c.fill()
+    const fade=c.createRadialGradient(500,380,225,500,380,690)
+    fade.addColorStop(0,'#0a0f1c14');fade.addColorStop(1,'#08142881')
+    c.fillStyle=fade;c.fillRect(0,0,W,H)
+  }
+  function zone(c,cam,z){
+    const verts=[[z.left,0,z.bottom],[z.left,0,z.top],[z.right,0,z.top],[z.right,0,z.bottom]]
+    Plate.poly(c,cam.project,verts)
+    const fill=c.createLinearGradient(0,100,0,650)
+    fill.addColorStop(0,'#eef3fff0');fill.addColorStop(.6,'#e0eaffcc');fill.addColorStop(1,'#ebefffcc')
+    c.fillStyle=fill;c.fill()
+    c.lineWidth=1.5;c.strokeStyle='#f7fbffdb';c.stroke()
+  }
+  function track(c,cam,p,u,fade){
+    const pos=t=>{
+      const q=p.position(t)
+      return cam.project(q.x,q.depth,q.z)
+    }
+    c.save();c.lineCap='round'
+    const a=Math.max(0,u-.61)
+    const samples=[]
+    for(let j=0;j<=52;j++){
+      const q=pos(mix(a,u,j/52))
+      if(q[3]>12)samples.push(q)
+    }
+    if(samples.length>1){
+      const head=samples.at(-1),tail=samples[0]
+      const g=c.createLinearGradient(...tail.slice(0,2),...head.slice(0,2))
+      g.addColorStop(0,'#e3006b00')
+      g.addColorStop(.48,'#f9007c88');g.addColorStop(1,'#ff0d7fc8')
+      c.globalAlpha=fade
+      // Build a single tapered ribbon to avoid seams between trail samples.
+      const other=[]
+      c.beginPath()
+      for(const [i,q] of samples.entries()){
+        const l=samples[Math.max(0,i-1)],r=samples[Math.min(i+1,samples.length-1)]
+        const dx=r[0]-l[0],dy=r[1]-l[1],dist=Math.hypot(dx,dy)||1
+        const w=q[2]*(.2+.65*i/samples.length)/dist
+        c.lineTo(q[0]-w*dy,q[1]+w*dx);other.push([q[0]+w*dy,q[1]-w*dx])
+      }
+      for(let i=other.length-1;i>=0;i--)c.lineTo(...other[i])
+      c.closePath();c.fillStyle=g;c.fill()
+    }
+    c.restore()
+  }
+  function draw(canvas,p,ms){
+    if(!panorama)prepare()
+    if(ms>=3940&&finalPitch===p)return
+    finalPitch=ms>=3940?p:null
+    const c=canvas.getContext('2d',{alpha:false}),cam=camera(p,ms)
+    const plateTime=1530
+    const travel=sat((ms-500)/(plateTime-500))
+    // Slow the last few feet so the viewer can see the pitch bend.
+    const u=travel*(1.66-.66*travel)
+    const q=p.position(u),[x,y,k]=cam.project(q.x,q.depth,q.z)
+    const r=k*PlateEngine.radius
+    if(cam.zoom<.04)scene(c,cam)
+    else{
+      // Downsample only the defocused field. Keep the ball and the strike
+      // zone sharp without performing a full-canvas blur on every RAF.
+      const b=background.getContext('2d')
+      const scale=1/(1+cam.zoom*13)
+      b.setTransform(scale,0,0,scale,0,0);scene(b,cam)
+      c.drawImage(background,0,0,W*scale-1,H*scale-1,0,0,W,H)
+    }
+    const fade=1-ease((ms-2390)/590)
+    if(ms>=500&&fade>0)track(c,cam,p,u,fade)
+    zone(c,cam,p.zone)
+    if(ms>=500){
+      const glow=c.createRadialGradient(x,y,r*.5,x,y,r*(cam.zoom?1.62:2.25))
+      glow.addColorStop(0,'#ee006dda');glow.addColorStop(.46,'#ed006e64');glow.addColorStop(1,'#ed006e00')
+      c.fillStyle=glow;c.fillRect(x-r*2.4,y-r*2.4,r*4.8,r*4.8)
+      baseball(c,x,y,r,(u-1)*Math.PI*5.75+cam.theta)
+    }
+  }
+  return {prepare,draw,camera}
+})()
+
+;
+(()=>{
+'use strict'
+const $=id=>document.getElementById(id), show=(id,yes=true)=>$(id).hidden=!yes
+const put=(id,msg)=>$(id).textContent=msg
+const audio=new BallparkAudio()
+const LIMIT=2000, LATE=1500
+const fmt=n=>n.toLocaleString('en-US')
+const signed=n=>(n>0?'+':'−')+Math.abs(n)+' pts'
+const callTime=r=>r.calledStrike?(r.late?'Late · ':'')+(Math.floor(r.elapsedMs)/1000).toFixed(3)+' s':'Auto ball'
+const shareURL='https://www.canyoubuildit.com/the-call'
+async function copy(button,text){
+  const label=button.querySelector('span')
+  if(!button.dataset.label)button.dataset.label=label.textContent
+  try{
+    await navigator.clipboard.writeText(text)
+    label.textContent='Copied!'
+    clearTimeout(button.resetTimer)
+    button.resetTimer=setTimeout(()=>label.textContent=button.dataset.label,2000)
+  }catch{window.prompt('Copy to share',text)}
+}
+$('copyLink').onclick=e=>copy(e.currentTarget,shareURL)
+$('copyScore').onclick=e=>{
+  const g=game.grade()
+  copy(e.currentTarget,'I scored '+fmt(g.points)+' points in The Call at Oracle Park. '+g.correct+'/'+g.total+' correct ('+g.letter+'). Can you beat me? '+shareURL)
+}
+let field,game,phase='lobby',phaseTime=0,release=0,pitch=null,result=null,pressed=null,ready=false
+let paused=false,freeze=0,elapsedPause=0,idx=0,playback={},selected=-1
+const time=()=>paused?freeze:performance.now()-elapsedPause
+const modal=$('modal')
+const type=strike=>strike?'Strike':'Ball'
+const isPlaying=()=>phase!=='lobby'&&phase!=='end'
+function title(id,name,icon){
+  $(id).title=name;$(id).setAttribute('aria-label',name.split(' (')[0])
+  $(id).querySelector('use').setAttribute('href','#s-'+icon)
+}
+function phaseTo(value,now=time()){
+  phase=value;phaseTime=now;document.body.dataset.mode=value
+}
+function score(skipFly=false){
+  const {runs,balls,strikes,outs,bases,remaining}=game.state
+  put('points',fmt(game.state.points))
+  put('runs',runs);put('count',balls+'-'+strikes)
+  const lit=(el,flags)=>el.querySelectorAll('i').forEach((i,j)=>i.classList.toggle('active',!!flags[j]))
+  const n=outs-(skipFly?1:0)
+  lit($('bases'),bases);lit($('outs'),[n>0,n>1])
+  $('outs').setAttribute('aria-label',n+' out'+(n===1?'':'s'))
+  $('bases').setAttribute('aria-label',bases.some(Boolean)?'Runner on '+bases.map((b,i)=>b?['first','second','third'][i]:'').filter(Boolean).join(' and '):'Bases empty')
+  lit($('chances'),[remaining.LAD>0,remaining.LAD>1,remaining.SF>0,remaining.SF>1])
+  $('chances').setAttribute('aria-label','ABS challenges remaining. Dodgers '+remaining.LAD+', Giants '+remaining.SF)
+}
+function start(){
+  if(!ready)return
+  if(paused)unpause()
+  audio.start()
+  game=new PlateEngine()
+  show('start',false);show('post',false);show('challenge',false);show('live');show('pause');show('chances')
+  show('tools');show('score');show('pitchBadge',false)
+  score();nextPitch(true)
+}
+function nextPitch(first){
+  const change=!!result?.result
+  if(!first&&change)audio.nextBatter()
+  idx=game.state.batterIndex
+  pitch=game.nextPitch();result=null;pressed=null
+  const delay=16.5/(pitch.mph*.0176*.91)
+  const caught=pitch.position(1+delay/pitch.flightMs)
+  pitch.entry=first||change
+  pitch.catchDelay=delay
+  pitch.pocket={...Receipt.plan(pitch),x:caught.x,z:caught.z,depth:caught.depth,perspective:field.lens.k(caught.depth),
+    pullMs:123+pitch.rpm%48}
+  field.prep(pitch)
+  phaseTo('pitch')
+  release=phaseTime+(pitch.entry?2460:1530+Math.random()*260)
+  playback={}
+  put('batterName',pitch.batter.name);put('pitchNumber','At bat  /  Pitch '+String(pitch.id).padStart(2,'0'))
+  put('timing','Get ready')
+  $('callArea').classList.remove('late')
+  put('risk','±250 pts');put('timer','2.00 s')
+  show('earnings',false)
+  $('feedback').classList.remove('show')
+  show('feedback',false);show('callArea')
+  $('strike').disabled=true;$('strike').classList.remove('locked')
+  $('strike').querySelector('span').textContent='Call strike'
+  document.querySelector('.clock div').style.transform='scaleX(0)'
+}
+function strike(){
+  const t=time()
+  if(phase!=='pitch'||paused||pressed!==null||t<release||t>=release+LIMIT)return
+  pressed=t
+  $('strike').classList.add('locked');$('strike').querySelector('span').textContent='Strike'
+  put('timing',pressed-release>=LATE?'Late call':'Call locked')
+  updateClock(pressed-release)
+}
+function updateClock(elapsed){
+  const left=Math.max(0,LIMIT-elapsed)
+  document.querySelector('.clock div').style.transform='scaleX('+sat(left/LIMIT)+')'
+  const timing=elapsed>=LATE
+  $('callArea').classList.toggle('late',timing)
+  if(timing&&pressed===null&&$('timing').textContent!=='Late call')put('timing','Late call')
+  put('timer',(Math.ceil(left/10)/100).toFixed(2)+' s')
+  put('risk','±'+PlateEngine.strikeValue(elapsed)+' pts')
+}
+function feedback(label,headline,sub,color){
+  show('callArea',false)
+  put('detail',label);put('decision',headline);put('pitchInfo',sub)
+  $('detail').style.color=color||'white'
+  show('feedback')
+  $('feedback').classList.add('show')
+}
+function outcome(){
+  const r=result,st=game.state
+  const headline=r.result||type(r.finalStrike)
+  const due=r.extraOut?st.outs-1:st.outs
+  const sub=r.result==='Strikeout'?(due===3?'Side retired':due===1?'1 out':'2 outs'):r.result==='Walk'?
+    (r.runs?'A run scores':'Batter to first'):st.balls+'–'+st.strikes+' count'
+  feedback(r.result?type(r.finalStrike)+(r.finalStrike?' three':' four'):'Your call',headline,sub)
+  if(r.result==='Strikeout'&&!r.late)audio.cheer(.8)
+  if(r.result==='Walk')audio.cheer(.28)
+  score(r.extraOut)
+}
+function commit(now){
+  phaseTo('result',now)
+  result=game.call(pressed!==null,pressed===null?LIMIT:pressed-release)
+  if(result.late)audio.boo()
+  put('response',callTime(result));put('delta',signed(result.points))
+  $('delta').style.color=result.correct?'var(--green)':'var(--red)'
+  show('earnings',!result.challenge)
+  audio.call(result.calledStrike)
+  put('speed',pitch.mph.toFixed(1)+' mph');put('pitchType',pitch.type);show('pitchBadge')
+  if(result.challenge){
+    feedback('Your call',type(result.calledStrike),pitch.type+' · '+pitch.mph.toFixed(1)+' mph')
+  }else outcome()
+}
+function beginReview(now){
+  phaseTo('review',now)
+  show('live',false);show('challenge');show('headTap');$('progress').firstChild.style.transform='scaleX(0)'
+  const ch=result.challenge
+  show('verdict',false)
+  put('onField',type(result.calledStrike))
+  $('onField').previousElementSibling.textContent=result.late?'Late call':'Your call'
+  $('challenge').dataset.team=ch.team
+  put('who',(ch.team==='SF'?'Giants':'Dodgers')+' · '+ch.role)
+  put('ruling',ch.role+' challenges')
+  $('ruling').style.color='white'
+  put('reviewNote',pitch.type+'  ·  '+pitch.mph.toFixed(1)+' mph')
+  drawTap(0);Replay.draw($('replay'),pitch,0)
+}
+function drawTap(t){
+  const ch=result.challenge
+  const row={Batter:0,Pitcher:1,Catcher:2}[ch.role]
+  const col=t<136?0:t<224||t>=362&&t<448?1:2
+  const c=$('headTap').getContext('2d')
+  const alt=row===0&&idx%3
+  const im=alt?sprites.taps:sprites.tap
+  const sw=im.width/3,sh=im.height/(alt?2:3),r=alt?idx%3-1:row
+  const k=reduce?1:1+.072*(1-Math.exp(-t/1150))
+  const height=(sh-10)/k,width=height*768/648
+  c.drawImage(im,(col+.5)*sw-width/2,r*sh+4+(1-1/k)*42,width,height,0,0,768,648)
+}
+function reviewUpdate(clock){
+  if(clock>205&&!playback.tapped){playback.tapped=true;audio.tap()}
+  drawTap(clock)
+  Replay.draw($('replay'),pitch,clock)
+  $('progress').firstChild.style.transform='scaleX('+sat((clock-550)/3390)+')'
+  if(clock>=795&&!playback.review){
+    playback.review=true;audio.review()
+    put('ruling','Under review');put('reviewNote',pitch.type+'  ·  '+pitch.mph.toFixed(1)+' mph')
+  }
+  if(clock>=3940&&!playback.verdict){
+    playback.verdict=true
+    const ch=result.challenge,over=ch.overturned
+    audio.verdict(over)
+    if(result.result==='Strikeout'||ch.team==='SF'&&over)audio.cheer(.64)
+    score(result.extraOut)
+    $('ruling').style.color=over?'var(--red)':'var(--green)'
+    put('ruling',(over?'Overturned':'Confirmed')+' · '+type(result.finalStrike))
+    $('verdict').querySelector('strong').textContent=over?'Call overturned':'Call confirmed'
+    $('verdict').querySelector('span').textContent=result.result||'Count  '+game.state.balls+' – '+game.state.strikes
+    show('verdict')
+    put('reviewNote',signed(result.points)+'  ·  '+(over?'Challenge retained':'Challenge lost')+(result.result?'  ·  '+result.result:'')+(result.runs?'  ·  Run scores':''))
+  }
+  if(clock>=5680){
+    show('challenge',false);show('live')
+    advance()
+  }
+}
+function advance(){
+  if(result.extraOut&&phase!=='contact'){
+    show('earnings',false);phaseTo('contact')
+    audio.contact();audio.cheer(.6);score()
+    feedback('Next batter  /  Ball in play','Flyout',game.state.done?'Side retired':'Runner'+(game.state.bases[1]?'s':'')+' hold')
+    show('pitchBadge',false);put('pitchNumber','Dodgers');put('batterName','Fly to center')
+    return
+  }
+  if(game.state.done)finish()
+  else nextPitch(false)
+}
+function update(now){
+  const clock=now-phaseTime
+  if(phase==='pitch'){
+    const e=now-release
+    if(e>=0&&!playback.pitch){
+      playback.pitch=true;audio.pitch(pitch.flightMs/1000);$('strike').disabled=false
+      if(pressed===null)put('timing','Make the call')
+    }
+    if(e>=pitch.flightMs+pitch.catchDelay&&!playback.catch){playback.catch=true;audio.catch()}
+    if(e>=0&&pressed===null)updateClock(e)
+    if(e>=LIMIT||pressed!==null&&e>=pitch.flightMs+260&&now-pressed>130)commit(now)
+  }else if(phase==='result'){
+    if(result.challenge&&clock>=610)beginReview(now)
+    else if(!result.challenge&&clock>=(result.result?1710:1250))advance()
+  }else if(phase==='review')reviewUpdate(clock)
+  else if(phase==='contact'&&clock>2200)advance()
+}
+function loop(timestamp){
+  if(!paused&&phase!=='end'){
+    // Sample the animation at the display clock rather than at the unpredictable
+    // instant when each callback happens to start executing on the main thread.
+    const current=time()
+    const display=timestamp-elapsedPause
+    const now=Number.isFinite(display)&&Math.abs(display-current)<60?display:current
+    update(now)
+    field.render({time:now,pitch,ms:now-release,phase,clock:now-phaseTime,result,idx})
+  }
+  requestAnimationFrame(loop)
+}
+function finish(){
+  phaseTo('end')
+  audio.finish();show('live',false);show('post');show('score',false);show('tools',false)
+  const g=game.grade()
+  const walks=game.state.history.filter(r=>r.result==='Walk').length
+  const runs=game.state.runs
+  put('line','3 outs  ·  '+walks+(walks===1?' walk':' walks')+'  ·  '+runs+(runs===1?' run':' runs'))
+  put('finalPoints',fmt(g.points))
+  put('grade',g.letter);put('accuracy',g.accuracy+'%');put('correct',g.correct+' / '+g.total)
+  put('missS',g.missedStrikes);put('missB',g.missedBalls);put('abs',g.challenges);put('overturned',g.overturned)
+  renderChart(-1)
+}
+function renderChart(index){
+  const all=game.state.history
+  selected=index>=all.length?-1:index< -1?all.length-1:index
+  const chosen=all[selected],ledger=$('ledger')
+  ledger.classList.toggle('dense',all.length>20)
+  if(ledger.dataset.session!==String(game.seed)){
+    ledger.dataset.session=String(game.seed)
+    ledger.replaceChildren(...all.map((r,i)=>{
+      const button=document.createElement('button')
+      button.className=r.correct?'':'miss'
+      button.textContent=String(i+1).padStart(2,'0')
+      button.setAttribute('aria-label','Pitch '+(i+1)+(r.correct?', correct':', missed'))
+      button.onclick=()=>renderChart(selected===i?-1:i)
+      return button
+    }))
+  }
+  Array.from(ledger.children).forEach((b,i)=>{
+    b.classList.toggle('picked',selected===i)
+    b.setAttribute('aria-pressed',selected===i)
+  })
+  put('all',chosen?'Pitch '+(selected+1)+' / '+all.length:'All pitches')
+  if(!chosen){
+    $('chartNote').innerHTML='<i style="background:#84ebb8"></i>Correct <i style="background:#ff855c"></i>Missed<br>Select a pitch to review your call.'
+  }else{
+    const r=chosen,p=r.pitch
+    $('chartNote').innerHTML=p.type+' · '+p.mph.toFixed(1)+' mph<br>'+type(r.calledStrike)+' · '+callTime(r)+' · <b style="color:'+(r.correct?'#84ebb8':'#ff855c')+'">'+signed(r.points)+'</b><br>'+(r.correct?'Correct':'Missed')+' · Actual pitch was a '+type(p.strike).toLowerCase()
+  }
+}
+$('prev').onclick=()=>renderChart(selected-1)
+$('next').onclick=()=>renderChart(selected+1)
+$('all').onclick=()=>renderChart(-1)
+function pause(help=false){
+  if(paused||!ready||phase==='end')return
+  freeze=time();paused=true;audio.setPaused(true)
+  put('modalTitle',help?'How to play':'Game paused')
+  put('resume',isPlaying()?'Resume inning':'Got it')
+  show('rules',help);show('newGame',isPlaying())
+  modal.showModal()
+}
+function unpause(){
+  if(!paused)return
+  modal.close();elapsedPause=performance.now()-freeze;paused=false
+  if(isPlaying())audio.setPaused(false)
+  document.activeElement?.blur()
+}
+function mute(){
+  audio.setMuted(!audio.muted)
+  title('sound',audio.muted?'Unmute (M)':'Mute (M)',audio.muted?'mute':'sound')
+}
+async function fullscreen(){
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen()
+    else await document.documentElement.requestFullscreen()
+  }catch{if(!document.fullscreenEnabled)show('full',false)}
+}
+if(!document.fullscreenEnabled)show('full',false)
+document.addEventListener('fullscreenchange',()=>title('full',document.fullscreenElement?'Exit full screen (F)':'Enter full screen (F)',document.fullscreenElement?'contract':'expand'))
+$('help').onclick=()=>pause(true);$('pause').onclick=()=>pause()
+$('resume').onclick=$('close').onclick=unpause
+modal.oncancel=e=>{e.preventDefault();unpause()}
+modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)unpause()}
+
+$('play').onclick=$('restart').onclick=$('newGame').onclick=start
+$('strike').onpointerdown=e=>{if(e.button===0){e.preventDefault();strike()}}
+$('strike').onclick=strike;$('full').onclick=fullscreen;$('sound').onclick=mute
+window.addEventListener('keydown',e=>{
+  if(!ready||e.metaKey||e.altKey||e.ctrlKey)return
+  if(paused){
+    if(e.code==='KeyP'&&!e.repeat)unpause()
+    return
+  }
+  if(e.code==='Space')e.preventDefault()
+  if(e.repeat)return
+  if(e.code==='KeyM')return mute()
+  if(e.code==='KeyF')return fullscreen()
+  if(phase==='end'){
+    if(e.code==='ArrowLeft')renderChart(selected-1)
+    if(e.code==='ArrowRight')renderChart(selected+1)
+    if(e.code==='Enter'&&document.activeElement===document.body)start()
+    return
+  }
+
+  if(e.code==='KeyP'||e.code==='Escape'){if(isPlaying())pause();return}
+  if(e.code==='Space'){if(phase==='lobby')start();else strike()}
+  if(e.code==='Enter'&&phase==='lobby'&&document.activeElement===document.body)start()
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&isPlaying())pause()})
+window.addEventListener('blur',()=>{if(isPlaying())pause()})
+window.addEventListener('resize',()=>{if(field){field.resize();if(paused||phase==='end')field.render({time:time(),pitch,ms:time()-release,phase,clock:time()-phaseTime,result,idx})}})
+async function boot(){
+  document.querySelector('.laLogo').src=ASSETS.whiteLA;document.querySelector('.sfLogo').src=ASSETS.SF
+  await Promise.all([loadImages(),audio.prepare()])
+  field=new Field($("field"));Replay.prepare();ready=true;loop();show('loading',false)
+}
+boot().catch(e=>{console.error(e);put('loading','Couldn’t load the field. Reload to try again.')})
+})()
+</script>
+<!--
+The Call • Oracle Park
+An independent fictional matchup. Team marks from MLB.com (mlbstatic team assets 119 and 137).
+Pitch model based on Baseball Savant and MLB ABS rules.
+https://baseballsavant.mlb.com/statcast_search
+https://www.mlb.com/news/ball-strike-challenge-system-2026
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</body>
+</html>

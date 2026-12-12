@@ -11,6 +11,7 @@ const nextConfig = {
         ...assets.map(source => ({ source, has: interviewHost, destination: practiceRoot + source })),
       ],
       afterFiles: [
+        { source: "/the-call", destination: "/the-call/index.html" },
         { source: "/amex-platinum-tracker", destination: "/amex-platinum-tracker/index.html" },
         {
           source: "/interest-boards",
