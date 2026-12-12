@@ -1480,125 +1480,78 @@ const Plate=(()=>{
 })()
 
 ;
-// Right-handed takes. Each stance has its own joint landmarks, in a common
-// 1024-unit rest space. +Z points toward the umpire. The nearer foot is
-// planted. The lead leg is a separate surface behind the rear hip.
+// Distances are projected once in each hitter’s original stance. The upper
+// body, bat and hands share one unbroken piece from the belt to the barrel.
 const Hitting=(()=>{
   const rigs=[
-    {width:683,head:[297,119,24],hands:[417,202,155],bat:334,
-     pelvis:[206,536,0],back:[[187,548,62],[307,689,119],[232,941,123]],front:[[250,527,-92],[343,656,-186],[312,817,-269]],
+    {
+     pelvis:[206,536],back:[[187,548],[307,689],[232,941]],front:[[250,527],[343,656],[312,817]],
      seam:[[510,320,342],[552,294,314],[600,330,357],[620,340,366],[650,358,385],[680,375,390],[700,376,380],[735,363,369],[780,337,355],[813,323,356],[840,314,407],[874,305,428],[887,305,433]],
-     end:887,lift:75,step:66,open:.13},
-    {width:768,head:[411,119,21],hands:[491,197,152],bat:398,
-     pelvis:[308,527,0],back:[[268,536,77],[369,681,113],[295,937,138]],front:[[349,519,-86],[450,664,-154],[400,866,-223]],
+     end:887,lift:54,slope:.438},
+    {
+     pelvis:[308,527],back:[[268,536],[369,681],[295,937]],front:[[349,519],[450,664],[400,866]],
      seam:[[497,426,446],[524,372,399],[557,388,433],[600,410,469],[650,431,493],[676,441,500],[704,438,493],[745,415,476],[810,387,452],[863,369,452],[890,354,491],[931,350,515],[936,350,515]],
-     end:936,lift:59,step:82,open:.095},
-    {width:768,head:[345,123,21],hands:[425,217,142],bat:354,
-     pelvis:[248,517,0],back:[[213,540,67],[313,688,125],[241,939,139]],front:[[296,516,-75],[397,667,-162],[345,866,-245]],
+     end:936,lift:46,slope:.48},
+    {
+     pelvis:[248,517],back:[[213,540],[313,688],[241,939]],front:[[296,516],[397,667],[345,866]],
      seam:[[500,367,385],[523,318,339],[563,342,393],[600,358,418],[645,372,433],[681,389,451],[706,386,438],[749,362,419],[810,339,397],[865,321,375],[893,309,419],[933,289,445],[936,288,445]],
-     end:936,lift:93,step:64,open:.16}
+     end:936,lift:63,slope:.31}
   ]
-  // Each row describes the exposed bat in source space. The four values are
-  // y, left edge, right edge and the contour of the helmet behind the shaft.
-  // The bat is a separate tapered surface, never part of the helmet skin.
-  const barrels=[
-    [[0,316.5,351.7,0],[34,334,364.2,300],[43,338.4,367.3,336],
-     [50,342.2,369.8,344],[64,349.4,375.2,355],[80,357,381,360.3],
-     [89,361.1,384.6,361],[106,369.6,391.6,361],[122,377.9,397.9,371],
-     [136,384.5,403.4,350]],
-    [[0,382.3,415.8,0],[31,399.7,427.1,384],[34,401.5,428.2,423],
-     [39,404.4,430.2,436],[48,409.8,433.9,447],[69,421.8,442,459],
-     [90,433.1,450.9,462],[96,436.3,453.3,466],[104,440.7,456.8,476],
-     [106,441.8,457.6,451],[119,448.3,462.7,453],[133,456.2,469.8,453],
-     [137,458.4,471.5,452]],
-    [[0,338.6,370.6,0],[34,351,378.8,325],[37,352,379.6,368],
-     [42,354,380.8,382],[56,359,384.4,403],[82,368.2,391.2,414],
-     [102,375,396.5,417],[111,378.3,398.8,435],[114,379.3,399.6,415],
-     [127,383.5,403.5,409],[145,390,409.1,410],[159,395,412.7,407]]
-  ]
-  const sum=(v,w)=>v.map((a,i)=>a+w[i]),dif=(v,w)=>v.map((a,i)=>a-w[i])
-  const times=(v,k)=>v.map(a=>a*k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
-  const normalized=v=>times(v,1/Math.max(1e-6,Math.hypot(...v)))
-  const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
-  const align=(p,q)=>normalized(dif(q,p))
-  const turn=([x,y,z],r)=>v=>sum(sum(times(v,Math.cos(r)),times(cross([x,y,z],v),Math.sin(r))),times([x,y,z],dot([x,y,z],v)*(1-Math.cos(r))))
-  function motion(p,q,rotate){
-    const x=rotate([1,0,0]),y=rotate([0,1,0]),z=rotate([0,0,1])
-    const shift=dif(q,rotate(p))
-    return [...x,0,...y,0,...z,0,...shift,1]
+  // [cos, sin, tx, ty]. There is deliberately no scale or perspective term.
+  function rigid([x,y],[u,v],angle){
+    const c=Math.cos(angle),s=Math.sin(angle)
+    return [c,s,u-c*x+s*y,v-s*x-c*y]
   }
-  function bone(p,q,x,y){
-    const a=align(p,q),b=align(x,y),n=cross(a,b)
-    return motion(p,x,turn(normalized(n),Math.atan2(Math.hypot(...n),dot(a,b))))
+  function project([c,s,tx,ty],[x,y]){
+    return [c*x-s*y+tx,s*x+c*y+ty]
   }
-  function joint(p,move,rx,ry,rz){
-    const x=turn([1,0,0],rx),y=turn([0,1,0],ry),z=turn([0,0,1],rz)
-    return motion(p,sum(p,move),v=>z(y(x(v))))
-  }
-  // Solve both knees with fixed femur and shin lengths, using the rest
-  // position as the bend direction and preserving the ankle's world target.
-  function leg(chain,hipOffset,shoe,pivot){
-    const [h,k,a]=chain
-    const p=sum(h,hipOffset),q=sum(a,shoe)
-    const d=Math.hypot(...dif(q,p)),axis=align(p,q),pole=dif(k,h)
-    const bend=normalized(dif(pole,times(axis,dot(pole,axis))))
-    const l1=dot(pole,pole),l2=dot(dif(k,a),dif(k,a))
-    const along=(l1-l2+d*d)/(2*d)
-    const knee=sum(sum(p,times(axis,along)),times(bend,Math.sqrt(Math.max(0,l1-along*along))))
-    return [bone(h,k,p,knee),bone(k,a,knee,q),joint(a,shoe,0,pivot*.32,pivot)]
+  const bearing=([x,y],[u,v])=>Math.atan2(v-y,u-x)
+  const length=([x,y],[u,v])=>Math.hypot(u-x,v-y)
+  function leg([h,k,a],upper,foot,tilt){
+    // Intersect two circles around the hip and ankle. Both bones retain their
+    // original lengths, including when the rear cleat is carrying the load.
+    const p=project(upper,h),d=length(p,foot),l=length(h,k),r=length(k,a)
+    const along=(l*l-r*r+d*d)/(2*d)
+    const bend=Math.sqrt(Math.max(0,l*l-along*along))
+    const dx=(foot[0]-p[0])/d,dy=(foot[1]-p[1])/d
+    const knee=[p[0]+along*dx+bend*dy,p[1]+along*dy-bend*dx]
+    return [rigid(h,p,bearing(p,knee)-bearing(h,k)),
+            rigid(k,knee,bearing(knee,foot)-bearing(k,a)),
+            rigid(a,foot,tilt)]
   }
   function pose(i,p,ms,phase,t){
     const r=rigs[i],active=p&&(phase==='pitch'||phase==='result')
-    const clock=active?ms:-3000, crossing=clock-(p?.flightMs||420)
+    const clock=active?ms:-3000,crossing=clock-(p?.flightMs||420)
     const ramp=(start,duration)=>ease((clock-start)/duration)
-    const reset=1-ease((crossing-95)/588)
-    const load=ramp(-765,510)*(1-ramp(-210,436))
-    const plant=ramp(-203,420)*reset
-    const lift=ramp(-470,288)*(1-ramp(-182,340))
-    const check=ramp(88,239)*(1-ease((crossing-8)/405))
-    const breath=Math.sin(t*2.5+i)*(1-.92*ramp(-820,314)*reset)
-    const rock=Math.sin(t*3.3+.6*i)*(1-.89*ramp(-850,250)*reset)
-    const wag=Math.sin(t*5.1+1.2*i)*(1-ramp(-698,292)*reset)
-    const step=[-12+14*plant-2*lift,13*(1-plant)-r.lift*lift,38*(1-plant)-r.step*plant*.75+9*lift]
-    const hips=[-24*load+13*plant+2*rock,10*load+15*plant+2*breath,38*load-21*plant]
-    const rear=[0,-3*check,0],twist=r.open*(load-check*.76)
-    const shift=[-21*load+15*plant+3*rock,6*load+16*plant+3*breath,32*load-31*plant]
-    // Keep the eyes level as weight transfers. The hands turn the bat about
-    // a balance point above the grip so the barrel lags behind the wrists.
-    const head=[shift[0]*.82,shift[1]*.75,0]
-    const tilt=.012*load+.021*plant+.007*rock
-    const pivot=[r.bat+[28,33,21][i],68,0]
-    const batAngle=tilt+.077*load-.078*check+.039*wag
-    const grip=[head[0]+.6*rock,head[1]+1.8*load+2.3*check-1.6*wag,0]
-    const bat=joint(pivot,grip,0,0,batAngle)
-    const mats=[
-      joint(r.pelvis,hips,.031*plant,twist*.6,0),
-      joint([r.pelvis[0]+38,295,0],shift,.021*plant,twist*.55,.012*load-.013*check),
-      joint(r.head,head,0,0,tilt),
-      bat,bat,
-      ...leg(r.back,hips,rear,.057*check),
-      ...leg(r.front,hips,step,.20*lift-.025*plant)
-    ]
-    return {mats:new Float32Array(mats.flat()),lift,step}
+    const reset=1-ease((crossing-115)/610)
+    const load=ramp(-716,485)*(1-ramp(-190,411))
+    const plant=ramp(-186,395)*reset
+    const lift=ramp(-469,289)*(1-ramp(-180,354))
+    const check=ramp(70,233)*(1-ease((crossing-15)/392))
+    const idle=1-ramp(-855,370)*reset
+    const rock=Math.sin(t*3.3+.6*i)*idle
+    const breath=Math.sin(t*2.45+i)*idle
+    const [x,y]=r.pelvis
+    // The hitter gathers onto the back leg, strides, then holds the take.
+    // The same rigid motion carries the hands, head and barrel throughout.
+    const lean=-.015*load+.011*plant+.008*check+.004*rock
+    const upper=rigid(r.pelvis,[x-12*load+9*plant+1.6*rock,
+      y+4*load+9*plant+2*check+2.5*breath],lean)
+    const ground=9-17*plant
+    const step=[-9-4*lift+14*plant,ground-r.lift*lift]
+    const [ax,ay]=r.front[2]
+    const rear=leg(r.back,upper,r.back[2],0)
+    const front=leg(r.front,upper,[ax+step[0],ay+step[1]],.115*lift)
+    return {moves:new Float32Array([upper,...rear,...front].flat()),upper,lift,step,ground}
   }
-  // Reconstruct the volume of the thighs, torso, helmet and arms from the
-  // different sight lines. Bind the visible surface to the joint palette.
-  const stride=14
+
+  const stride=9
   function mesh(i){
-    const r=rigs[i],vs=[],ix=[],profile=barrels[i]
-    const cut=profile.at(-1)[0],uScale=1/(i?1536:682.66667)
-    const texX=x=>x*uScale+(i===2?.5:0)
-    function batRow(y){
-      for(let n=1;n<profile.length;n++){
-        const a=profile[n-1],b=profile[n]
-        if(y<=b[0]){
-          const f=sat((y-a[0])/(b[0]-a[0]))
-          return [1,2,3].map(k=>mix(a[k],b[k],f))
-        }
-      }
-      return profile.at(-1).slice(1)
+    const r=rigs[i],vs=[],ix=[]
+    const texX=x=>i===0?x*1.5/1024:(x+(i===2?768:0))/1536
+    const vertex=(x,y,u=x,v=y,a=0,b=0,f=0,pivot=[0,0])=>{
+      vs.push(x,y,texX(u),v/1024,a,b,f,pivot[0],pivot[1])
     }
-    const bell=x=>Math.sqrt(Math.max(0,1-x*x))
     function edge(y,axis){
       const a=r.seam
       for(let n=1;n<a.length;n++){
@@ -1607,50 +1560,40 @@ const Hitting=(()=>{
       return a.at(-1)[axis]
     }
     function surface(front){
-      const cols=front?72:136,rows=front?124:252
+      const cols=front?60:92,rows=front?140:170
       const first=vs.length/stride
+      const [hip,knee,ankle]=front?r.front:r.back
+      const thigh=front?4:1
+      const lo=r.seam[0][0]
       for(let j=0;j<=rows;j++){
-        const lo=r.seam[0][0],top=front?lo:-80
-        const y=mix(top,front?r.end:1024,j/rows)
+        const y=mix(front?lo:450,front?r.end:1024,j/rows)
         const boundary=edge(y,1)
-        const [left,right,contour]=batRow(y)
-        let last=mix(624,boundary,ease((y-(lo-20))/20))
-        if(y>r.end)last=mix(boundary,624,ease((y-r.end)/12))
+        // The far shoe overlaps the calf in the source stance. Preserve its
+        // heel on the moving surface alone when the front foot lifts.
+        const trim=[3.6,0,5][i]*ease((y-r.front[2][1]+65)/59)
+        let last=mix(624,boundary-trim,ease((y-(lo-20))/20))
+        if(y>r.end)last=mix(boundary-trim,624,ease((y-r.end)/12))
+        const depth=55*(1-ease((y-knee[1]-10)/121))+trim
+        const reach=Math.max(0,edge(y,2)-boundary)
+        // Only transition at the three flex points in the pants. Each pair
+        // of rigid transforms maps its shared pivot to the same location.
+        let a,b,f,pivot
+        if(y<knee[1]-60){
+          a=0;b=thigh;pivot=hip;f=ease((y-hip[1]+45)/99)
+        }else if(y<ankle[1]-49){
+          a=thigh;b=thigh+1;pivot=knee;f=ease((y-knee[1]+60)/119)
+        }else{
+          a=thigh+1;b=thigh+2;pivot=ankle;f=ease((y-ankle[1]+49)/74)
+        }
         for(let k=0;k<=cols;k++){
-          const depth=61*(1-ease((y-r.front[1][1]-13)/125))
           const x=front?mix(boundary-depth,560,k/cols):mix(50,last,k/cols)
-          const under=front?Math.max(0,boundary-x):0
-          const reach=Math.max(0,edge(y,2)-boundary)
-          // Continue the inner trouser surface into the region normally hidden by the back knee.
-          const u=under?boundary+Math.min(reach*.54,4+under*.28):x
-          const [hip,knee,ankle]=front?r.front:r.back
-          const thigh=front?8:5
-          let a=0,b=0,f=0,c=0,g=0,z=0
-          if(y>hip[1]-84){
-            const q=sat((y-hip[1])/(knee[1]-hip[1])),m=sat((y-knee[1])/(ankle[1]-knee[1]))
-            const axis=mix(mix(hip[0],knee[0],q),ankle[0],m)
-            z=mix(mix(hip[2],knee[2],q),ankle[2],m)+(front?47:68)*bell((x-axis)/(90-m*30))
-            if(y<hip[1]+57){a=0;b=thigh;f=ease((y-hip[1]+84)/141)}
-            else if(y<knee[1]+69){a=thigh;b=a+1;f=ease((y-knee[1]+61)/130)}
-            else {a=thigh+1;b=a+1;f=ease((y-ankle[1]+49)/80)}
-          }else{
-            const shoulder=r.pelvis[0]+54,grip=r.hands
-            const wrist=ease((y-cut)/66)
-            const gripX=mix([379,450,391][i],[346,416,350][i],wrist)+90*ease((y-grip[1]-36)/125)
-            const band=mix(43,150,ease((y-cut+12)/89))
-            const near=ease((x-gripX+band)/band)*ease((388-y)/125)*ease((y-cut+18)/15)
-            const helmet=bell((x-r.head[0])/108)*bell((y-108)/112)
-            const volume=105*bell((x-shoulder)/149)
-            z=mix(mix(volume,30+helmet*106,ease((205-y)/60)),169,near)
-            if(y>355){a=1;b=0;f=ease((y-355)/(hip[1]-84-355))}
-            else{
-              // The shell and the player's head have a single rigid transform.
-              // Only the neck and sleeves interpolate into the torso.
-              a=1;b=2;f=ease((232-y)/79)
-              c=3;g=near
-            }
-          }
-          vs.push(x,y,z,texX(u),y/1024,a,b,f,c,g,x-left,x-right,contour-x,cut-y)
+          // Start the hidden fold inside the fabric so the edge of the
+          // other leg cannot make a second bright stripe on the knee.
+          const inset=Math.min(reach*.47,i===0?3:6)
+          const under=front?Math.max(0,boundary+inset-x):0
+          const fold=Math.min(reach*.23,under*.58)
+          const u=under?boundary+inset+fold:x
+          vertex(x,y,u,y,a,b,f,pivot)
           if(j&&k){
             const n=first+j*(cols+1)+k
             ix.push(n-cols-2,n-cols-1,n,n-cols-2,n,n-1)
@@ -1659,84 +1602,46 @@ const Hitting=(()=>{
       }
     }
     surface(true);surface(false)
-    // Extend the cropped barrel above the frame. Clamp the sample to its
-    // top row while continuing the shaft at its actual angle.
-    const slope=[.438,.48,.31][i]
-    const rows=[[-84,profile[0][1],profile[0][2]],...profile]
-    const end=profile.at(-1)
-    rows.push([cut+3,end[1]+slope*3,end[2]+slope*3])
-    for(const [k,[y,left,right]] of rows.entries()){
-      const n=vs.length/stride
-      for(const x of [left-1,right+1]){
-        const xx=x+Math.min(y,0)*slope
-        vs.push(xx,y,155,texX(x),Math.max(y,0)/1024,4,4,0,4,0,x-left,x-right,0,4096)
-      }
-      if(k)ix.push(n-2,n-1,n,n-1,n+1,n)
+    // A single quad carries the original upper body pixels. Extend just the
+    // cropped top edge of the barrel to cover the very top of the viewport.
+    const n=vs.length/stride
+    for(const y of [-56,0,450]){
+      for(const x of [50,624])vertex(x+Math.min(0,y)*r.slope,y,x,Math.max(0,y))
     }
+    for(const j of [n,n+2])ix.push(j,j+1,j+2,j+1,j+3,j+2)
     return {data:new Float32Array(vs),indices:new Uint16Array(ix)}
   }
   const vertex=`#version 300 es
   precision highp float;
-  layout(location=0) in vec3 position;
+  layout(location=0) in vec2 position;
   layout(location=1) in vec2 textureCoord;
   layout(location=2) in vec3 weights;
-  layout(location=3) in vec2 outer;
-  layout(location=4) in vec4 batEdges;
-  uniform mat4 joints[11];
-  out vec4 edge;
-  out vec2 uv;out float light;
+  layout(location=3) in vec2 pivot;
+  uniform vec4 moves[7];
+  out vec2 uv;
+  vec2 rotateBy(vec2 p,vec2 r){
+    return vec2(r.x*p.x-r.y*p.y,r.y*p.x+r.x*p.y);
+  }
   void main(){
-    vec4 init=vec4(position,1.);
-    vec4 a=joints[int(weights.x)]*init,b=joints[int(weights.y)]*init;
-    vec3 p=mix(mix(a,b,weights.z),joints[int(outer.x)]*init,outer.y).xyz;
-    float lens=1.-(p.z-position.z)/2300.;
-    vec2 view=(p.xy-vec2(330.,452.))/lens+vec2(330.,452.);
-    gl_Position=vec4(view.x/344.-1.,1.-(view.y+16.)/536.,0.,1.);
-    edge=batEdges;uv=textureCoord;light=1.+clamp((p.z-position.z)*.0008,-.05,.05);
+    vec4 a=moves[int(weights.x)],b=moves[int(weights.y)];
+    vec2 p;
+    if(weights.z<=0.){
+      p=rotateBy(position,a.xy)+a.zw;
+    }else if(weights.z>=1.){
+      p=rotateBy(position,b.xy)+b.zw;
+    }else{
+      vec2 r=normalize(mix(a.xy,b.xy,weights.z));
+      p=rotateBy(position-pivot,r)+rotateBy(pivot,a.xy)+a.zw;
+    }
+    gl_Position=vec4(p.x/344.-1.,1.-(p.y+16.)/536.,0.,1.);
+    uv=textureCoord;
   }`
   const fragment=`#version 300 es
   precision highp float;
-  in vec2 uv;in float light;
-  in vec4 edge;
+  in vec2 uv;
   uniform sampler2D photo;
   out vec4 color;
-  void main(){
-    vec4 tex=texture(photo,uv);
-    float unitX=textureSize(photo,0).x==1024?1.5/1024.:1./1536.;
-    if(edge.w>2000.){
-      // The separate wooden shaft always samples the same taper and grain.
-      float coverage=smoothstep(-.44,.44,min(edge.x,-edge.y));
-      float safe=max(0.,1.82-edge.x)-max(0.,1.82+edge.y);
-      tex=texture(photo,uv+vec2(safe*unitX,0.))*coverage;
-    }else{
-      if(uv.y<0.)discard;
-      if(edge.w>=0.&&edge.x>-3.5&&edge.y<3.5){
-        // Under the original bat only a few pixels of shell are revealed.
-        // Continue the adjacent shell colours into that narrow occlusion.
-        if(edge.z<-.6)discard;
-        // Sample beyond the original antialiased outline. A soft transition
-        // across the rim avoids leaving a second silhouette on the helmet.
-        float l=max(0.,edge.x+3.5),r=max(0.,3.5-edge.y);
-        vec4 left=texture(photo,uv-vec2((l+.14*l)*unitX,.12*l/1024.));
-        vec4 right=texture(photo,uv+vec2((r+.14*r)*unitX,.12*r/1024.));
-        float f=smoothstep(.26,.74,l/(l+r));
-        float visibility=smoothstep(.2,.9,right.a);
-        vec4 shell=mix(left,right,f*visibility);
-        // On the bearded hitter the barrel also crosses the cheek. The
-        // bright edge is very narrow, so continue it down from the temple.
-        if(uv.x>.7&&uv.y>.112){
-          float y=uv.y*1024.;
-          float cheek=smoothstep(117.,128.,y)*(1.-smoothstep(147.,162.,y));
-          vec4 tone=texture(photo,vec2(1176.5/1536.,(125.+(y-125.)*.32)/1024.));
-          tone.rgb*=1.-.48*smoothstep(133.,158.,y)-.22*clamp(edge.z/10.,0.,1.);
-          shell=mix(shell,tone,f*cheek);
-        }
-        tex=mix(tex,shell*smoothstep(-.6,.6,edge.z),smoothstep(0.,1.55,min(l,r)));
-      }
-    }
-    if(tex.a<.03)discard;
-    color=vec4(tex.rgb*light,tex.a);
-  }`
+  void main(){color=texture(photo,uv);}`
   function create(){
     const canvas=document.createElement('canvas')
     canvas.width=1032;canvas.height=1608
@@ -1752,7 +1657,7 @@ const Hitting=(()=>{
     gl.linkProgram(program)
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
     gl.useProgram(program)
-    const poses=gl.getUniformLocation(program,'joints[0]')
+    const poses=gl.getUniformLocation(program,'moves[0]')
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true)
     const textures=[sprites.lead,sprites.stance].map(im=>{
       const tex=gl.createTexture()
@@ -1768,7 +1673,7 @@ const Hitting=(()=>{
       const vao=gl.createVertexArray();gl.bindVertexArray(vao)
       gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
       gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
-      for(const [id,n,start] of [[0,3,0],[1,2,12],[2,3,20],[3,2,32],[4,4,40]]){
+      for(const [id,n,start] of [[0,2,0],[1,2,8],[2,3,16],[3,2,28]]){
         gl.enableVertexAttribArray(id);gl.vertexAttribPointer(id,n,gl.FLOAT,false,stride*4,start)
       }
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer())
@@ -1780,7 +1685,7 @@ const Hitting=(()=>{
       if(gl.isContextLost())return null
       const state=pose(i,p,ms,phase,t)
       gl.clear(gl.COLOR_BUFFER_BIT)
-      gl.uniformMatrix4fv(poses,false,state.mats)
+      gl.uniform4fv(poses,state.moves)
       gl.bindVertexArray(models[i].vao)
       gl.bindTexture(gl.TEXTURE_2D,textures[i?1:0])
       gl.drawElements(gl.TRIANGLES,models[i].n,gl.UNSIGNED_SHORT,0)
@@ -2018,7 +1923,7 @@ class Field {
     for(const shoe of [lead,back]){
       let [x,y,len]=shoe
       const front=actor&&shoe===lead
-      if(front){x+=actor.step[0]*factor;y+=(4+actor.step[2]*.30)*factor;c.globalAlpha*=(1-.80*actor.lift)}
+      if(front){x+=actor.step[0]*factor;y+=actor.ground*factor;c.globalAlpha*=(1-.80*actor.lift)}
       radialShadow(c,bx+x*unit,by+y*unit-6,len*unit*1.55,26,.54)
       radialShadow(c,bx+x*unit,by+y*unit-4,len*unit*1.12,11,.95)
       c.globalAlpha=1-walk
