@@ -303,10 +303,129 @@ body:not([data-mode=lobby]) #shade{
   #start .copy{position:static;align-self:center}
   #start .tagline{max-width:260px}
 }
+
+/* The scoreboard stays off the field while a pitch is in play. */
+body:not([data-mode=lobby]) #boardOpen{display:none}
+#boardOpen{gap:.6em;border-radius:30px;background:#0b111feb;border:1px solid #ffffff42;font-size:clamp(13px,1.66vh,18px);font-weight:720;align-self:stretch;padding:0 .82em 0 1.1em;box-shadow:0 2px 9px #06112326}
+#boardOpen:hover{background:#222733}
+.cup{color:var(--gold)}
+#boardOpen svg{width:1.22em;height:1.22em}
+#boardOpen svg:last-child{width:.95em;opacity:.68}
+#leaderScore{color:var(--gold);font-size:.92em;border-left:1px solid #ffffff38;padding-left:.7em}
+#boardDialog{width:min(420px,94vw);padding:0;border:0;border-radius:18px;overscroll-behavior:contain}
+#boardCard{background:linear-gradient(155deg,#1a202d 0,#121720 60%,#131923);border:1px solid #ffffff24;border-radius:18px;display:flex;flex-direction:column;padding:clamp(20px,3vh,32px) clamp(18px,2.1vw,28px);min-width:0}
+.boardHeading{display:flex;align-items:center;gap:9px}
+.boardHeading h2{font-size:clamp(26px,3.7vh,38px);margin-right:auto;letter-spacing:.005em}
+.boardHeading>.cup{width:1.55em;height:1.55em}
+.boardHeading .round{width:32px;flex-shrink:0;background:#ffffff08;border-color:#ffffff29}
+.boardHeading .round:hover{background:#ffffff12}
+.boardHeading .round svg{width:56%;height:56%}
+#boardMount #closeBoard{display:none}
+@keyframes updateBoard{to{transform:rotate(360deg)}}
+#refreshBoard.busy svg{animation:updateBoard 1.1s linear infinite}
+.boardTabs{background:#090d16;border:1px solid #ffffff13;display:flex;align-items:stretch;gap:3px;padding:4px;border-radius:10px;margin:clamp(12px,2.2vh,22px) 0 9px}
+.boardTabs button{flex:1;border:1px solid transparent;color:#acb3c1;min-height:35px;font-size:14px;font-weight:720;border-radius:7px}
+.boardTabs button[aria-pressed=true]{color:white;background:#2f384c;border-color:#ffffff14;box-shadow:0 1px 5px #0003}
+.boardTabs button:hover{color:#fff}
+#boardScope,#boardMessage{font-size:12px;line-height:1.48;color:#bdc4d2;font-weight:510;text-wrap:pretty}
+#boardScope{min-height:2.94em}
+#boardMessage{margin-top:12px;color:#e3e7f0}
+#boardMessage.boardError{color:#ffab8f}
+.rankGrid{display:grid;grid-template-columns:25px minmax(0,1fr) 43px 66px;align-items:center;text-align:right;gap:4px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;padding:0 10px}
+.rankGrid span:first-child,.rankGrid span:nth-child(2){text-align:left}
+.rankLabels{color:#a6aebd;font-size:10px;letter-spacing:.11em;min-height:29px;border-bottom:1px solid #ffffff2a}
+#standings{position:relative;overflow:auto;max-height:clamp(138px,25vh,260px);scrollbar-width:thin;scrollbar-color:#555c6b transparent}
+#boardDialog #standings{max-height:clamp(154px,43vh,440px)}
+.standing{min-height:42px;border-bottom:1px solid #ffffff10}
+.standing span:first-child{color:#b3baca;font-weight:650}
+.standing span:nth-child(2){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.standing span:nth-child(3){font-weight:530;font-size:13px;color:#c8cfdd}
+.standing span:last-child{font-weight:825}
+.standing:first-child span:is(:first-child,:last-child){color:var(--gold)}
+.standing.mine{box-shadow:inset 3px 0 var(--orange);background:#ff6c2d1c}
+.standing.mine small{display:inline-block;margin-left:5px;font-size:9px;color:#ffad7f;letter-spacing:.03em;font-weight:830;text-transform:uppercase}
+.standing.provisional{color:#ffd8bf}
+.boardEmpty{font-size:14px;color:#e2e6ee;padding:1.9em 9%;text-align:center;text-wrap:balance;border-bottom:1px solid #ffffff1c}
+#scoreForm{margin-top:auto;padding-top:17px}
+#scoreForm label{display:block;margin:0 0 7px;font-size:10px;color:#c9cfd9}
+.signup{display:flex;gap:8px}
+#playerName{min-width:0;width:100%;height:44px;padding:0 .75em;background:#090d16;border:1px solid #ffffff36;border-radius:8px;color:#fff;font-size:16px;user-select:text;-webkit-user-select:text;cursor:text}
+#playerName:focus{outline:2px solid var(--gold);outline-offset:1px}
+#saveScore{flex-shrink:0;padding:0 15px;min-height:42px;border-radius:8px;font-size:14px}
+#boardCard button:disabled{cursor:default;opacity:.63;transform:none}
+#invite{color:#f3f4f6;font-weight:670;align-self:center;padding:.6em 1em;margin-top:13px;font-size:13px}
+#invite:hover{color:var(--gold)}
+#post{display:flex;align-items:safe center;justify-content:center;overscroll-behavior:contain}
+.reportFrame{width:min(1100px,100%);display:grid;grid-template-columns:minmax(0,1.65fr) minmax(344px,1fr);gap:14px;align-items:stretch;margin:auto}
+.reportFrame .report{width:100%;margin:0;display:flex;flex-direction:column;padding:clamp(23px,min(2.6vw,4vh),38px)}
+.reportFrame .reportBody{flex:1}
+#boardMount{min-width:0}
+#boardMount #boardCard{height:100%}
+@media(max-aspect-ratio:31/20) and (min-aspect-ratio:1/1) and (min-width:681px){
+  body[data-mode=lobby] #tools{top:calc(clamp(18px,3.6vh,50px) + clamp(77px,7vw,140px))}
+}
+@media(max-width:1000px){
+  #post{padding:14px}
+  .reportFrame{width:min(580px,100%);display:flex;flex-direction:column;gap:14px;background:#141821fa;border:1px solid #ffffff24;border-radius:18px;padding:22px}
+  .reportFrame .report,.reportFrame .reportBody{display:contents}
+  .reportFrame .eyebrow{margin-bottom:-7px;font-size:10px}
+  .reportFrame .stats{display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr;column-gap:12px;align-items:center}
+  .stats .totalPoints{position:static;width:auto;display:flex;justify-content:center;align-items:baseline;gap:6px;margin:0}
+  .stats #finalPoints{font-size:28px}
+  .stats .totalPoints .micro{font-size:9px}
+  .stats dl{grid-area:1 / 2 / 3 / 3;width:100%;margin:0}
+  .stats dt,.stats dd{font-size:12px}
+  .stats dl>div{padding:4px 0}
+  .stats dl>div:first-child{border-top:0}
+  .stats .gradeRow{padding:0;width:100%;display:flex;flex-direction:column;gap:5px;text-align:center}
+  .stats #grade{font-size:44px}
+  .stats .gradeRow b{font-size:21px;margin:0}
+  .stats .gradeRow span{font-size:11px}
+  .reportFrame .chartPane{width:100%;order:6}
+  .reportFrame .reportBottom{order:5;margin:0}
+  .reportFrame .reportTitle h2{font-size:31px}
+  .reportFrame #line{font-size:12px}
+  #boardMount #boardCard{padding:16px;background:#0e131d;border-radius:12px}
+  #boardMount .boardHeading h2{font-size:24px}
+  #boardMount .boardHeading>.cup{width:20px;height:20px}
+  #boardMount #boardMessage{margin-top:8px}
+  #boardMount #standings{max-height:146px}
+  #boardMount .boardTabs{margin:9px 0}
+  #boardMount #scoreForm{padding-top:12px}
+  #boardMount #invite{margin:9px 0 -6px}
+  #boardScope{min-height:0}
+  .standing{min-height:36px}
+}
+@media(max-width:680px){
+  #boardOpen{position:absolute;right:0;top:calc(100% + 10px);height:36px;min-width:134px;gap:6px;font-size:12px;white-space:nowrap}
+  #leaderScore{display:none}
+  #post{padding:10px}
+  .reportFrame{padding:16px;gap:12px}
+  .reportFrame .reportBottom .primary{min-height:42px}
+  #boardMount #boardCard{padding:12px}
+  .rankGrid{grid-template-columns:22px minmax(0,1fr) 39px 56px;padding:0 6px;font-size:13px}
+  .rankLabels{font-size:10px}
+  .standing span:nth-child(3){font-size:12px}
+  #saveScore{padding:0 .8em;font-size:13px}
+}
+@media(max-width:365px){
+  .reportFrame{padding:12px}
+  .stats .totalPoints{flex-direction:column;align-items:center;gap:1px}
+  .reportFrame .stats{grid-template-columns:33% 1fr}
+  #boardMount #boardCard{padding:10px}
+  .boardHeading>.cup{width:19px}
+  .boardHeading{gap:6px}
+  .boardHeading h2{font-size:24px}
+  #boardOpen{min-width:118px;font-size:11px}
+  #boardMount #boardScope,#boardMount #boardMessage{font-size:11px}
+}
 </style>
 </head>
 <body data-mode="lobby">
 <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="s-trophy" viewBox="0 0 24 24"><path d="M6.5 3h11v5c0 4.2-2 7-5.5 7s-5.5-2.8-5.5-7ZM6 5H2.5v1c0 3.5 1.6 5.3 4.9 5.6M18 5h3.5v1c0 3.5-1.6 5.3-4.9 5.6M12 15v4m-4 2h8m-6-1 2-1 2 1"/></symbol>
+<symbol id="s-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="s-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.2-4L4 9m0-5v5h5M4 13a8 8 0 0 0 14.2 4l1.8-2m0 5v-5h-5"/></symbol>
 <symbol id="s-link" viewBox="0 0 24 24"><path d="m9.8 14.2 4.4-4.4M7 9l-2.6 2.6a5.65 5.65 0 1 0 8 8l2.3-2.3M17 15l2.6-2.6a5.65 5.65 0 1 0-8-8L9.3 6.7"/></symbol>
 <symbol id="s-sound" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
 <symbol id="s-mute" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
@@ -340,6 +459,7 @@ body:not([data-mode=lobby]) #shade{
     <div id="chances" hidden><span>ABS</span><div>LA <i></i><i></i></div><div>SF <i></i><i></i></div></div>
   </section>
   <nav id="tools" aria-label="Game controls">
+    <button type="button" id="boardOpen" aria-haspopup="dialog"><svg class="cup"><use href="#s-trophy"/></svg><span>Scoreboard</span><span id="leaderScore" hidden></span><svg><use href="#s-chevron"/></svg></button>
     <button class="round" id="pause" title="Pause (P)" aria-label="Pause" hidden><svg><use href="#s-pause"/></svg></button>
     <button class="round" id="sound" title="Mute (M)" aria-label="Mute"><svg><use href="#s-sound"/></svg></button>
     <button class="round" id="help" title="How to play" aria-label="How to play"><svg><use href="#s-help"/></svg></button>
@@ -383,7 +503,7 @@ body:not([data-mode=lobby]) #shade{
     </div>
   </section>
   <section id="post" hidden>
-    <div class="report">
+    <div class="reportFrame"><div class="report">
       <div class="micro eyebrow">Oracle Park &nbsp; / &nbsp; Top of the 1st</div>
       <div class="reportTitle"><h2>Umpire report</h2><span id="line"></span></div>
       <div class="reportBody">
@@ -409,8 +529,31 @@ body:not([data-mode=lobby]) #shade{
         </div>
       </div>
       <div class="reportBottom"><button class="copy" id="copyScore"><svg><use href="#s-link"/></svg><span>Copy score &amp; link</span></button><button class="primary" id="restart"><svg><use href="#s-replay"/></svg>Play again</button></div>
-    </div>
+    </div><div id="boardMount"></div></div>
   </section>
+  <dialog id="boardDialog" aria-labelledby="boardTitle">
+    <section id="boardCard" aria-label="Umpire scoreboard">
+      <header class="boardHeading">
+        <svg class="cup"><use href="#s-trophy"/></svg><h2 id="boardTitle">Scoreboard</h2>
+        <button type="button" id="refreshBoard" class="round" aria-label="Refresh scoreboard" title="Refresh scoreboard"><svg><use href="#s-refresh"/></svg></button>
+        <button type="button" id="closeBoard" class="round" aria-label="Close scoreboard" title="Close scoreboard"><svg><use href="#s-close"/></svg></button>
+      </header>
+      <div class="boardTabs" role="group" aria-label="Choose scoreboard">
+        <button type="button" id="publicTab" aria-pressed="true">Everyone</button>
+        <button type="button" id="friendTab" aria-pressed="false">Friends</button>
+      </div>
+      <p id="boardScope"></p>
+      <div class="rankGrid rankLabels micro" aria-hidden="true"><span>#</span><span>Umpire</span><span>Acc.</span><span>Points</span></div>
+      <div id="standings" role="list" aria-label="Umpires ranked by points" tabindex="0"></div>
+      <div id="boardMessage" role="status" aria-live="polite"></div>
+      <form id="scoreForm" hidden>
+        <label for="playerName" class="micro">Nickname</label>
+        <div class="signup"><input id="playerName" type="text" aria-label="Nickname" placeholder="Your nickname" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" required>
+        <button id="saveScore" type="submit" class="primary">Post score</button></div>
+      </form>
+      <button id="invite" class="copy" type="button"><svg><use href="#s-link"/></svg><span>Copy invite link</span></button>
+    </section>
+  </dialog>
   <dialog id="modal">
     <button id="close" class="round" aria-label="Close"><svg><use href="#s-close"/></svg></button>
     <div class="eyebrow micro">The Call &nbsp; / &nbsp; Oracle Park</div>
@@ -421,6 +564,8 @@ body:not([data-mode=lobby]) #shade{
       <p>Press <kbd>Space</kbd> or tap <strong>Call strike</strong> within <strong>2 seconds</strong> of release. Let the timer expire for a ball. The two lines show each new hitter’s upper and lower limits, then fade before release. The catcher may try to sell a close ball by moving his mitt.</p>
       <h3>Risk and reward</h3>
       <p>A strike call starts at 250 points and drops to 50. Get it right to earn those points or lose them if you’re wrong. Wait for a ball to earn or lose 50. Call a strike in the last half-second and the crowd will boo.</p>
+      <h3>Compare scores</h3>
+      <p>After three outs, post a nickname to Everyone or choose Friends and copy your invite link. Each board ranks your best inning from this browser by points, then accuracy.</p>
       <h3>Watch for a head tap</h3>
       <p>The batter, pitcher or catcher can challenge immediately. Each club starts with two ABS challenges and keeps successful ones. Your grade counts your original calls.</p>
       <p class="small">Three strikes retire the hitter. Four balls give them first base. After two straight walks, the next hitter flies out automatically.</p>
@@ -1174,7 +1319,7 @@ const Plate=(()=>{
 // planted. The lead leg is a separate surface behind the rear hip.
 const Hitting=(()=>{
   const rigs=[
-    {width:683,head:[297,119,24],hands:[417,202,155],bat:340,
+    {width:683,head:[297,119,24],hands:[417,202,155],bat:334,
      pelvis:[206,536,0],back:[[187,548,62],[307,689,119],[232,941,123]],front:[[250,527,-92],[343,656,-186],[312,817,-269]],
      seam:[[510,320,342],[552,294,314],[600,330,357],[620,340,366],[650,358,385],[680,375,390],[700,376,380],[735,363,369],[780,337,355],[813,323,356],[840,314,407],[874,305,428],[887,305,433]],
      end:887,lift:75,step:66,open:.13},
@@ -1182,10 +1327,28 @@ const Hitting=(()=>{
      pelvis:[308,527,0],back:[[268,536,77],[369,681,113],[295,937,138]],front:[[349,519,-86],[450,664,-154],[400,866,-223]],
      seam:[[497,426,446],[524,372,399],[557,388,433],[600,410,469],[650,431,493],[676,441,500],[704,438,493],[745,415,476],[810,387,452],[863,369,452],[890,354,491],[931,350,515],[936,350,515]],
      end:936,lift:59,step:82,open:.095},
-    {width:768,head:[345,123,21],hands:[425,217,142],bat:365,
+    {width:768,head:[345,123,21],hands:[425,217,142],bat:354,
      pelvis:[248,517,0],back:[[213,540,67],[313,688,125],[241,939,139]],front:[[296,516,-75],[397,667,-162],[345,866,-245]],
      seam:[[500,367,385],[523,318,339],[563,342,393],[600,358,418],[645,372,433],[681,389,451],[706,386,438],[749,362,419],[810,339,397],[865,321,375],[893,309,419],[933,289,445],[936,288,445]],
      end:936,lift:93,step:64,open:.16}
+  ]
+  // Each row describes the exposed bat in source space. The four values are
+  // y, left edge, right edge and the contour of the helmet behind the shaft.
+  // The bat is a separate tapered surface, never part of the helmet skin.
+  const barrels=[
+    [[0,316.5,351.7,0],[34,334,364.2,300],[43,338.4,367.3,336],
+     [50,342.2,369.8,344],[64,349.4,375.2,355],[80,357,381,360.3],
+     [89,361.1,384.6,361],[106,369.6,391.6,361],[122,377.9,397.9,371],
+     [136,384.5,403.4,350]],
+    [[0,382.3,415.8,0],[31,399.7,427.1,384],[34,401.5,428.2,423],
+     [39,404.4,430.2,436],[48,409.8,433.9,447],[69,421.8,442,459],
+     [90,433.1,450.9,462],[96,436.3,453.3,466],[104,440.7,456.8,476],
+     [106,441.8,457.6,451],[119,448.3,462.7,453],[133,456.2,469.8,453],
+     [137,458.4,471.5,452]],
+    [[0,338.6,370.6,0],[34,351,378.8,325],[37,352,379.6,368],
+     [42,354,380.8,382],[56,359,384.4,403],[82,368.2,391.2,414],
+     [102,375,396.5,417],[111,378.3,398.8,435],[114,379.3,399.6,415],
+     [127,383.5,403.5,409],[145,390,409.1,410],[159,395,412.7,407]]
   ]
   const sum=(v,w)=>v.map((a,i)=>a+w[i]),dif=(v,w)=>v.map((a,i)=>a-w[i])
   const times=(v,k)=>v.map(a=>a*k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
@@ -1234,14 +1397,19 @@ const Hitting=(()=>{
     const hips=[-24*load+13*plant+2*rock,10*load+15*plant+2*breath,38*load-21*plant]
     const rear=[0,-3*check,0],twist=r.open*(load-check*.76)
     const shift=[-21*load+15*plant+3*rock,6*load+16*plant+3*breath,32*load-31*plant]
-    const head=[shift[0]*.69,shift[1]*.69,shift[2]*.82]
-    const hands=[-34*load+21*check+3*rock,9*load+21*check-6*wag,38*load-21*check]
+    // Keep the eyes level as weight transfers. The hands turn the bat about
+    // a balance point above the grip so the barrel lags behind the wrists.
+    const head=[shift[0]*.82,shift[1]*.75,0]
+    const tilt=.012*load+.021*plant+.007*rock
+    const pivot=[r.bat+[28,33,21][i],68,0]
+    const batAngle=tilt+.077*load-.078*check+.039*wag
+    const grip=[head[0]+.6*rock,head[1]+1.8*load+2.3*check-1.6*wag,0]
+    const bat=joint(pivot,grip,0,0,batAngle)
     const mats=[
       joint(r.pelvis,hips,.031*plant,twist*.6,0),
-      joint([r.pelvis[0]+38,295,0],shift,.028*plant,twist,.019*load-.026*check),
-      joint(r.head,head,.035*check,-.033*load+.044*check,.027*plant+.008*rock),
-      joint(r.hands,hands,.02*plant,twist*.47,-.12*load+.15*check+wag*.05),
-      joint(r.hands,hands,.09*plant,.09*check,-.155*load+.2*check+wag*.083),
+      joint([r.pelvis[0]+38,295,0],shift,.021*plant,twist*.55,.012*load-.013*check),
+      joint(r.head,head,0,0,tilt),
+      bat,bat,
       ...leg(r.back,hips,rear,.057*check),
       ...leg(r.front,hips,step,.20*lift-.025*plant)
     ]
@@ -1249,9 +1417,21 @@ const Hitting=(()=>{
   }
   // Reconstruct the volume of the thighs, torso, helmet and arms from the
   // different sight lines. Bind the visible surface to the joint palette.
-  const gripSlope=i=>[.4,.46,.26][i]
+  const stride=14
   function mesh(i){
-    const r=rigs[i],vs=[],ix=[]
+    const r=rigs[i],vs=[],ix=[],profile=barrels[i]
+    const cut=profile.at(-1)[0],uScale=1/(i?1536:682.66667)
+    const texX=x=>x*uScale+(i===2?.5:0)
+    function batRow(y){
+      for(let n=1;n<profile.length;n++){
+        const a=profile[n-1],b=profile[n]
+        if(y<=b[0]){
+          const f=sat((y-a[0])/(b[0]-a[0]))
+          return [1,2,3].map(k=>mix(a[k],b[k],f))
+        }
+      }
+      return profile.at(-1).slice(1)
+    }
     const bell=x=>Math.sqrt(Math.max(0,1-x*x))
     function edge(y,axis){
       const a=r.seam
@@ -1262,11 +1442,12 @@ const Hitting=(()=>{
     }
     function surface(front){
       const cols=front?72:136,rows=front?124:252
-      const first=vs.length/10
+      const first=vs.length/stride
       for(let j=0;j<=rows;j++){
         const lo=r.seam[0][0],top=front?lo:-80
         const y=mix(top,front?r.end:1024,j/rows)
         const boundary=edge(y,1)
+        const [left,right,contour]=batRow(y)
         let last=mix(624,boundary,ease((y-(lo-20))/20))
         if(y>r.end)last=mix(boundary,624,ease((y-r.end)/12))
         for(let k=0;k<=cols;k++){
@@ -1275,7 +1456,7 @@ const Hitting=(()=>{
           const under=front?Math.max(0,boundary-x):0
           const reach=Math.max(0,edge(y,2)-boundary)
           // Continue the inner trouser surface into the region normally hidden by the back knee.
-          const u=under?boundary+Math.min(reach*.54,4+under*.28):x-Math.min(0,y)*(gripSlope(i))
+          const u=under?boundary+Math.min(reach*.54,4+under*.28):x
           const [hip,knee,ankle]=front?r.front:r.back
           const thigh=front?8:5
           let a=0,b=0,f=0,c=0,g=0,z=0
@@ -1288,20 +1469,22 @@ const Hitting=(()=>{
             else {a=thigh+1;b=a+1;f=ease((y-ankle[1]+49)/80)}
           }else{
             const shoulder=r.pelvis[0]+54,grip=r.hands
-            const near=ease((x-shoulder+75)/149)*ease((360-y)/89)*ease((y-128)/55)
+            const wrist=ease((y-cut)/66)
+            const gripX=mix([379,450,391][i],[346,416,350][i],wrist)+90*ease((y-grip[1]-36)/125)
+            const band=mix(43,150,ease((y-cut+12)/89))
+            const near=ease((x-gripX+band)/band)*ease((388-y)/125)*ease((y-cut+18)/15)
             const helmet=bell((x-r.head[0])/108)*bell((y-108)/112)
             const volume=105*bell((x-shoulder)/149)
             z=mix(mix(volume,30+helmet*106,ease((205-y)/60)),169,near)
             if(y>355){a=1;b=0;f=ease((y-355)/(hip[1]-84-355))}
             else{
-              a=1;b=2;f=ease((228-y)/80)
+              // The shell and the player's head have a single rigid transform.
+              // Only the neck and sleeves interpolate into the torso.
+              a=1;b=2;f=ease((232-y)/79)
               c=3;g=near
-              const handle=mix(r.bat,grip[0],y/grip[1])
-              const shaft=ease((76-Math.abs(x-handle))/56)*ease((grip[1]-y+19)/87)
-              if(shaft>0){c=4;g=Math.max(g,shaft*.85);z=mix(z,168,shaft)}
             }
           }
-          vs.push(x,y,z,u/(i?1536:682.66667)+(i===2?.5:0),y/1024,a,b,f,c,g)
+          vs.push(x,y,z,texX(u),y/1024,a,b,f,c,g,x-left,x-right,contour-x,cut-y)
           if(j&&k){
             const n=first+j*(cols+1)+k
             ix.push(n-cols-2,n-cols-1,n,n-cols-2,n,n-1)
@@ -1310,6 +1493,20 @@ const Hitting=(()=>{
       }
     }
     surface(true);surface(false)
+    // Extend the cropped barrel above the frame. Clamp the sample to its
+    // top row while continuing the shaft at its actual angle.
+    const slope=[.438,.48,.31][i]
+    const rows=[[-84,profile[0][1],profile[0][2]],...profile]
+    const end=profile.at(-1)
+    rows.push([cut+3,end[1]+slope*3,end[2]+slope*3])
+    for(const [k,[y,left,right]] of rows.entries()){
+      const n=vs.length/stride
+      for(const x of [left-1,right+1]){
+        const xx=x+Math.min(y,0)*slope
+        vs.push(xx,y,155,texX(x),Math.max(y,0)/1024,4,4,0,4,0,x-left,x-right,0,4096)
+      }
+      if(k)ix.push(n-2,n-1,n,n-1,n+1,n)
+    }
     return {data:new Float32Array(vs),indices:new Uint16Array(ix)}
   }
   const vertex=`#version 300 es
@@ -1318,7 +1515,9 @@ const Hitting=(()=>{
   layout(location=1) in vec2 textureCoord;
   layout(location=2) in vec3 weights;
   layout(location=3) in vec2 outer;
+  layout(location=4) in vec4 batEdges;
   uniform mat4 joints[11];
+  out vec4 edge;
   out vec2 uv;out float light;
   void main(){
     vec4 init=vec4(position,1.);
@@ -1327,15 +1526,48 @@ const Hitting=(()=>{
     float lens=1.-(p.z-position.z)/2300.;
     vec2 view=(p.xy-vec2(330.,452.))/lens+vec2(330.,452.);
     gl_Position=vec4(view.x/344.-1.,1.-(view.y+16.)/536.,0.,1.);
-    uv=textureCoord;light=1.+clamp((p.z-position.z)*.0008,-.05,.05);
+    edge=batEdges;uv=textureCoord;light=1.+clamp((p.z-position.z)*.0008,-.05,.05);
   }`
   const fragment=`#version 300 es
   precision highp float;
   in vec2 uv;in float light;
+  in vec4 edge;
   uniform sampler2D photo;
   out vec4 color;
   void main(){
     vec4 tex=texture(photo,uv);
+    float unitX=textureSize(photo,0).x==1024?1.5/1024.:1./1536.;
+    if(edge.w>2000.){
+      // The separate wooden shaft always samples the same taper and grain.
+      float coverage=smoothstep(-.44,.44,min(edge.x,-edge.y));
+      float safe=max(0.,1.82-edge.x)-max(0.,1.82+edge.y);
+      tex=texture(photo,uv+vec2(safe*unitX,0.))*coverage;
+    }else{
+      if(uv.y<0.)discard;
+      if(edge.w>=0.&&edge.x>-3.5&&edge.y<3.5){
+        // Under the original bat only a few pixels of shell are revealed.
+        // Continue the adjacent shell colours into that narrow occlusion.
+        if(edge.z<-.6)discard;
+        // Sample beyond the original antialiased outline. A soft transition
+        // across the rim avoids leaving a second silhouette on the helmet.
+        float l=max(0.,edge.x+3.5),r=max(0.,3.5-edge.y);
+        vec4 left=texture(photo,uv-vec2((l+.14*l)*unitX,.12*l/1024.));
+        vec4 right=texture(photo,uv+vec2((r+.14*r)*unitX,.12*r/1024.));
+        float f=smoothstep(.26,.74,l/(l+r));
+        float visibility=smoothstep(.2,.9,right.a);
+        vec4 shell=mix(left,right,f*visibility);
+        // On the bearded hitter the barrel also crosses the cheek. The
+        // bright edge is very narrow, so continue it down from the temple.
+        if(uv.x>.7&&uv.y>.112){
+          float y=uv.y*1024.;
+          float cheek=smoothstep(117.,128.,y)*(1.-smoothstep(147.,162.,y));
+          vec4 tone=texture(photo,vec2(1176.5/1536.,(125.+(y-125.)*.32)/1024.));
+          tone.rgb*=1.-.48*smoothstep(133.,158.,y)-.22*clamp(edge.z/10.,0.,1.);
+          shell=mix(shell,tone,f*cheek);
+        }
+        tex=mix(tex,shell*smoothstep(-.6,.6,edge.z),smoothstep(0.,1.55,min(l,r)));
+      }
+    }
     if(tex.a<.03)discard;
     color=vec4(tex.rgb*light,tex.a);
   }`
@@ -1370,8 +1602,8 @@ const Hitting=(()=>{
       const vao=gl.createVertexArray();gl.bindVertexArray(vao)
       gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
       gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
-      for(const [id,n,start] of [[0,3,0],[1,2,12],[2,3,20],[3,2,32]]){
-        gl.enableVertexAttribArray(id);gl.vertexAttribPointer(id,n,gl.FLOAT,false,40,start)
+      for(const [id,n,start] of [[0,3,0],[1,2,12],[2,3,20],[3,2,32],[4,4,40]]){
+        gl.enableVertexAttribArray(id);gl.vertexAttribPointer(id,n,gl.FLOAT,false,stride*4,start)
       }
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer())
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW)
@@ -1893,6 +2125,226 @@ const Replay=(()=>{
 })()
 
 ;
+// One shared scoreboard per invite. Only a voluntary post saves a nickname.
+const Scoreboard=(()=>{
+  const $=id=>document.getElementById(id)
+  const number=n=>n.toLocaleString('en-US')
+  const base='https://www.canyoubuildit.com/the-call'
+  const offline=location.protocol==='file:'
+  const valid=id=>/^[0-9a-f]{32}$/.test(id)
+  const randomID=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+  const get=k=>{try{return localStorage.getItem('the-call.'+k)}catch{return null}}
+  const put=(k,v)=>{try{localStorage.setItem('the-call.'+k,v);return true}catch{return false}}
+  const incoming=()=>/^#board=([0-9a-f]{32})$/.exec(location.hash)?.[1]
+  const compare=(a,b)=>b.points-a.points||b.accuracy-a.accuracy
+  function mount(copy){
+    const player=valid(get('player'))?get('player'):randomID()
+    put('player',player)
+    let friend=incoming()||get('friend')
+    if(!valid(friend))friend=randomID()
+    if(!offline)put('friend',friend)
+    let board=offline?'local':incoming()||'public'
+    const friends=()=>board!=='public'&&!offline
+    const link=()=>base+(friends()?'#board='+board:'')
+    const card=$('boardCard'),modal=$('boardDialog'),list=$('standings'),form=$('scoreForm')
+    const name=$('playerName'),msg=$('boardMessage')
+    name.value=get('nickname')||''
+    let version=0,run=null,saving=false,rows=[],loading=true,error=''
+    function status(text,failed=false){
+      msg.textContent=text
+      msg.classList.toggle('boardError',failed)
+    }
+    async function api(action,data){
+      const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12500)
+      let response,body
+      try{
+        response=await fetch('/api/the-call',{method:'POST',cache:'no-store',credentials:'omit',
+          headers:{'Content-Type':'application/json'},signal:controller.signal,
+          body:JSON.stringify({action,board,player,...data})})
+        body=await response.json()
+      }catch{
+        throw Error('Can’t reach the scoreboard. Check your connection and refresh.')
+      }finally{clearTimeout(timeout)}
+      if(!response.ok)throw Error(body.error||'Couldn’t update scores. Try again.')
+      return body
+    }
+    function begin(seed){
+      if(modal.open)modal.close()
+      ++version
+      modal.append(card)
+      if(offline){run={};return}
+      const current=run={ticket:null,submitted:new Set()}
+      // Authorize in parallel with the windup. Network speed never affects the pitch timer.
+      current.ready=api('begin',{seed}).then(x=>current.ticket=x.ticket).catch(()=>null)
+    }
+    function finish(game){
+      run.grade=game.grade()
+      run.calls=game.state.history.map(r=>r.calledStrike?r.elapsedMs:null)
+      run.submitted=new Set()
+      saving=false
+      $('boardMount').append(card)
+      $('post').scrollTop=0
+      refresh()
+    }
+    function localRows(){
+      try{return (JSON.parse(get('standings')||'[]')).map(x=>({...x,me:x.name===get('nickname')}))}catch{return []}
+    }
+    function label(button,text){
+      if(button.dataset.label===text)return
+      clearTimeout(button.resetTimer)
+      button.querySelector('span').textContent=text
+      button.dataset.label=text
+    }
+    function flags(){
+      const friendMode=friends()
+      $('friendTab').setAttribute('aria-pressed',String(friendMode))
+      $('publicTab').setAttribute('aria-pressed',String(!friendMode))
+      $('publicTab').textContent=offline?'This device':'Everyone'
+      $('friendTab').hidden=offline
+      $('invite').hidden=offline
+      label($('invite'),friendMode?'Copy invite link':'Invite friends')
+      $('boardScope').textContent=offline?'Offline scores stay in this browser.':
+        friendMode?'Only people with this link can view and post scores.':'Anyone can see posted nicknames and scores.'
+      $('boardOpen').querySelector('span').textContent=friendMode?'Friends board':'Scoreboard'
+      label($('copyLink'),friendMode?'Copy invite link':'Copy game link')
+      for(const id of ['refreshBoard','friendTab','publicTab','invite','saveScore','playerName'])$(id).disabled=saving
+      $('refreshBoard').disabled=loading||saving
+      $('refreshBoard').classList.toggle('busy',loading)
+      $('saveScore').textContent=saving?'Posting…':offline?'Save score':'Post score'
+    }
+    function rowNode(r,place){
+      const line=document.createElement('div')
+      line.setAttribute('role','listitem')
+      line.className='rankGrid standing'+(r.me?' mine':'')+(r.pending?' provisional':'')
+      const mark=r.pending?'Your inning':r.name
+      line.setAttribute('aria-label','Rank '+place+', '+mark+(r.me&&!r.pending?', you':'')+', '+r.accuracy+' percent, '+r.points+' points')
+      for(const text of [place,mark,r.accuracy+'%',number(r.points)]){
+        const span=document.createElement('span');span.textContent=text;line.append(span)
+      }
+      if(r.me&&!r.pending){
+        const me=document.createElement('small');me.textContent='You'
+        line.children[1].append(me)
+      }
+      return line
+    }
+    function render(){
+      flags()
+      const g=run?.grade,posted=run?.submitted?.has(board),mine=rows.find(r=>r.me)
+      const improves=g&&(!mine||compare(g,mine)<0)
+      const inTop=g&&(rows.length<100||compare(g,rows[99])<0)
+      const preview=g&&improves&&inTop&&!posted&&!loading&&!error
+      const visible=preview?[...rows.filter(r=>!r.me),{...g,me:true,pending:true}].sort(compare).slice(0,100):rows
+      const current=visible.findIndex(r=>r.me)
+      const lead=$('leaderScore')
+      lead.hidden=!rows.length||!!error
+      lead.textContent=rows.length?number(rows[0].points)+' pts':''
+      form.hidden=!g||loading||!!error||(!offline&&(!preview||posted))
+      list.replaceChildren()
+      if(!visible.length){
+        const empty=document.createElement('p')
+        empty.className='boardEmpty'
+        empty.textContent=loading?'Loading scores…':error?'Scores unavailable':friends()?'Invite friends and post the first score.':'Finish an inning to post the first score.'
+        list.append(empty)
+      }else{
+        visible.forEach((r,i)=>list.append(rowNode(r,i+1)))
+        const myRow=list.querySelector('.mine')
+        if(myRow&&g)list.scrollTop=Math.max(0,myRow.offsetTop-list.clientHeight/2+myRow.offsetHeight/2)
+        else list.scrollTop=0
+      }
+      const gap=current>0?visible[0].points-visible[current].points:0
+      const margin=current===0&&visible.length>1?visible[0].points-visible[1].points:0
+      const vs=gap>0?number(gap)+' pts behind first':margin>0?'Leading by '+number(margin)+' pts':null
+      if(error)status(error,true)
+      else if(loading)status('Updating standings…')
+      else if(!g)status(mine?'Your best is #'+(current+1)+' · '+number(mine.points)+' points':'Best inning per player · Points, then accuracy')
+      else if(preview)status('You’d rank #'+(current+1)+(vs?' · '+vs:offline?' on this device.':'. Post your score to join.'))
+      else if(mine&&compare(mine,g)<0)status('Your best stands at #'+(current+1)+' · '+number(mine.points)+' points')
+      else if(mine)status((posted?'Score saved':'Your best')+' · #'+(current+1)+(vs?' · '+vs:' · '+number(mine.points)+' pts'))
+      else status('Only the top 100 scores are listed.')
+    }
+    async function refresh(){
+      if(saving)return
+      const token=++version
+      loading=true;error=''
+      render()
+      try{
+        const data=offline?localRows():(await api('list')).rows
+        if(token===version)rows=data
+      }catch(e){if(token===version)error=e.message}
+      if(token!==version)return
+      loading=false;render()
+    }
+    function choose(id){
+      if(offline||saving||board===id)return
+      board=id;rows=[]
+      const url=new URL(location.href)
+      url.hash=friends()?'board='+board:''
+      history.replaceState(null,'',url)
+      refresh()
+    }
+    $('boardOpen').onclick=()=>{
+      if(document.body.dataset.mode!=='lobby')return
+      modal.showModal()
+      $('closeBoard').focus()
+      refresh()
+    }
+    const close=()=>{modal.close();$('boardOpen').blur()}
+    $('closeBoard').onclick=close
+    modal.oncancel=e=>{e.preventDefault();close()}
+    modal.onclick=e=>{
+      const b=modal.getBoundingClientRect()
+      if(e.target===modal&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))close()
+    }
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden&&!saving&&!loading&&(modal.open||document.body.dataset.mode==='end'))refresh()
+    })
+    $('refreshBoard').onclick=refresh
+    $('friendTab').onclick=()=>choose(friend)
+    $('publicTab').onclick=()=>choose('public')
+    $('invite').onclick=e=>{choose(friend);copy(e.currentTarget,link())}
+    window.addEventListener('hashchange',()=>{
+      if(offline||saving)return
+      if(incoming()){friend=incoming();put('friend',friend)}
+      choose(incoming()||'public')
+    })
+    form.onsubmit=async e=>{
+      e.preventDefault()
+      if(!run?.grade||saving||loading)return
+      const nick=name.value.normalize('NFC').trim().replace(/ +/g,' ')
+      if(!/^[\p{L}\p{N} ._'’-]{1,16}$/u.test(nick)||!/[\p{L}\p{N}]/u.test(nick)){
+        status('Use a nickname with 1–16 letters or numbers.',true);name.focus();return
+      }
+      const active=run,token=++version
+      saving=true;flags()
+      status(offline?'Saving…':'Posting score…')
+      try{
+        let data
+        if(offline){
+          const old=rows.find(r=>r.name===nick)
+          const next=old&&compare(old,run.grade)<=0?rows:[...rows.filter(r=>r.name!==nick),{...run.grade,name:nick}].sort(compare).slice(0,100)
+          if(!put('standings',JSON.stringify(next)))throw Error('Allow browser storage to save offline scores.')
+          data=next.map(r=>({...r,me:r.name===nick}))
+        }else{
+          await active.ready
+          if(token!==version)return
+          if(!active.ticket)throw Error('Couldn’t verify the start of this inning. Play again while connected to post.')
+          data=(await api('submit',{ticket:active.ticket,calls:active.calls,name:nick})).rows
+        }
+        if(token!==version)return
+        put('nickname',nick);rows=data;active.submitted.add(board)
+        saving=false;render()
+      }catch(e){
+        if(token!==version)return
+        saving=false;flags();status(e.message,true)
+      }
+    }
+    refresh()
+    return {begin,finish,link}
+  }
+  return {mount}
+})()
+
+;
 (()=>{
 'use strict'
 const $=id=>document.getElementById(id), show=(id,yes=true)=>$(id).hidden=!yes
@@ -1902,7 +2354,7 @@ const LIMIT=2000, LATE=1500
 const fmt=n=>n.toLocaleString('en-US')
 const signed=n=>(n>0?'+':'−')+Math.abs(n)+' pts'
 const callTime=r=>r.calledStrike?(r.late?'Late · ':'')+(Math.floor(r.elapsedMs)/1000).toFixed(3)+' s':'Auto ball'
-const shareURL='https://www.canyoubuildit.com/the-call'
+const ranking=Scoreboard.mount(copy)
 async function copy(button,text){
   const label=button.querySelector('span')
   if(!button.dataset.label)button.dataset.label=label.textContent
@@ -1913,10 +2365,10 @@ async function copy(button,text){
     button.resetTimer=setTimeout(()=>label.textContent=button.dataset.label,2000)
   }catch{window.prompt('Copy to share',text)}
 }
-$('copyLink').onclick=e=>copy(e.currentTarget,shareURL)
+$('copyLink').onclick=e=>copy(e.currentTarget,ranking.link())
 $('copyScore').onclick=e=>{
   const g=game.grade()
-  copy(e.currentTarget,'I scored '+fmt(g.points)+' points in The Call at Oracle Park. '+g.correct+'/'+g.total+' correct ('+g.letter+'). Can you beat me? '+shareURL)
+  copy(e.currentTarget,'I scored '+fmt(g.points)+' points in The Call at Oracle Park. '+g.correct+'/'+g.total+' correct ('+g.letter+'). Can you beat me? '+ranking.link())
 }
 let field,game,phase='lobby',phaseTime=0,release=0,pitch=null,result=null,pressed=null,ready=false
 let paused=false,freeze=0,elapsedPause=0,idx=0,playback={},selected=-1
@@ -1948,6 +2400,7 @@ function start(){
   if(paused)unpause()
   audio.start()
   game=new PlateEngine()
+  ranking.begin(game.seed)
   show('start',false);show('post',false);show('challenge',false);show('live');show('pause');show('chances')
   show('tools');show('score');show('pitchBadge',false)
   score();nextPitch(true)
@@ -2108,7 +2561,7 @@ function update(now){
   else if(phase==='contact'&&clock>2200)advance()
 }
 function loop(timestamp){
-  if(!paused&&phase!=='end'){
+  if(!paused&&phase!=='end'&&!$('boardDialog').open){
     // Sample the animation at the display clock rather than at the unpredictable
     // instant when each callback happens to start executing on the main thread.
     const current=time()
@@ -2130,6 +2583,7 @@ function finish(){
   put('grade',g.letter);put('accuracy',g.accuracy+'%');put('correct',g.correct+' / '+g.total)
   put('missS',g.missedStrikes);put('missB',g.missedBalls);put('abs',g.challenges);put('overturned',g.overturned)
   renderChart(-1)
+  ranking.finish(game)
 }
 function renderChart(index){
   const all=game.state.history
@@ -2197,6 +2651,8 @@ $('play').onclick=$('restart').onclick=$('newGame').onclick=start
 $('strike').onpointerdown=e=>{if(e.button===0){e.preventDefault();strike()}}
 $('strike').onclick=strike;$('full').onclick=fullscreen;$('sound').onclick=mute
 window.addEventListener('keydown',e=>{
+  if($('boardDialog').open||e.target?.matches?.('input,textarea,[contenteditable]'))return
+  if(e.code==='Space'&&e.target?.matches?.('#boardOpen,#saveScore,#invite,#publicTab,#friendTab,#refreshBoard,#copyLink,#copyScore,#restart'))return
   if(!ready||e.metaKey||e.altKey||e.ctrlKey)return
   if(paused){
     if(e.code==='KeyP'&&!e.repeat)unpause()
