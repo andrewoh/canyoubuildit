@@ -573,6 +573,35 @@ body:not([data-mode=lobby]) #boardOpen{display:none}
 @media(max-width:1000px),(max-height:760px){
   #post #boardMount #standings{max-height:144px}
 }
+
+#postEntry{margin-top:11px;padding:10px 12px;border-radius:10px;background:#0b111c;border:1px solid #ffffff19}
+.entryCaption{display:flex;align-items:center;justify-content:space-between;gap:9px;line-height:1.4;font-size:12px;font-weight:650;color:#d1d8e3}
+#entryStatus.alert{color:#ff967a}#entryStatus.saved{color:var(--green)}
+#viewStandings{font-size:12px;color:var(--gold);font-weight:700;white-space:nowrap;flex-shrink:0;min-height:26px}
+#postEntry #scoreForm{padding-top:5px;margin:0}
+#postEntry #saveScore{min-width:128px}
+#postEntry #saveScore:disabled{opacity:.7}
+#postEntry .signup input{background:#161f2e}
+#postEntry:has(#scoreForm[hidden]){padding-block:5px}
+#boardMount #invite{margin-top:auto}
+.smallBoard .pctRight{min-width:65px}
+@media(min-width:1001px){#viewStandings{display:none}#postEntry{padding:8px 12px}#postEntry .entryCaption{font-size:12px}}
+@media(max-width:640px){#postEntry{margin-top:9px;padding:6px 10px 10px}.entryCaption,#viewStandings{font-size:11px}#postEntry #saveScore{min-width:104px;padding:0 12px;font-size:14px}}
+@media(max-width:365px){.entryCaption,#viewStandings{font-size:10px}#postEntry{padding-inline:7px}}
+
+#returnToPost{display:none}
+#boardCard #postEntry{margin-top:14px;padding:0;background:none;border:0}
+#boardCard #postEntry:has(#scoreForm[hidden]){display:none}
+#boardCard #saveScore{min-width:104px}
+#boardCard .signup{gap:7px}
+#boardCard #postEntry .entryCaption{color:#d1d8e3}
+#boardCard #postEntry .entryCaption:has(.alert){display:none}
+#boardCard #postEntry #scoreForm{padding-top:7px}
+@media(max-width:1000px){
+  #boardMount #returnToPost{display:flex;justify-content:flex-start;color:var(--gold);min-height:42px;font-size:13px;font-weight:750}
+}
+@media(max-width:365px){.pctStats{gap:14px}}
+@media(max-width:640px){.smallBoard .pctStats{gap:20px}}
 </style>
 </head>
 <body data-mode="lobby">
@@ -681,6 +710,13 @@ body:not([data-mode=lobby]) #boardOpen{display:none}
             </div></div>
             <div id="compareNote"></div>
           </section>
+          <div id="postEntry">
+            <div class="entryCaption"><span id="entryStatus" role="status"></span><button type="button" id="viewStandings">Scoreboard ↓</button></div>
+            <form id="scoreForm" hidden>
+              <div class="signup"><input id="playerName" type="text" aria-label="Nickname" placeholder="Nickname" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" required>
+                <button id="saveScore" type="submit" class="primary">Post score</button></div>
+            </form>
+          </div>
           <div class="splitStats">
             <div><strong id="reactionTime"></strong><span>Avg. strike call</span></div>
             <div><strong id="lateCount"></strong><span>Late calls</span></div>
@@ -723,11 +759,7 @@ body:not([data-mode=lobby]) #boardOpen{display:none}
       <div class="rankGrid rankLabels micro" aria-hidden="true"><span>#</span><span>Umpire</span><span>Acc.</span><span>Points</span></div>
       <div id="standings" role="list" aria-label="Umpires ranked by points" tabindex="0"></div>
       <div id="boardMessage" role="status" aria-live="polite"></div>
-      <form id="scoreForm" hidden>
-        <label for="playerName" class="micro">Nickname</label>
-        <div class="signup"><input id="playerName" type="text" aria-label="Nickname" placeholder="Your nickname" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" required>
-        <button id="saveScore" type="submit" class="primary">Post score</button></div>
-      </form>
+      <button id="returnToPost" type="button" hidden>Post score ↑</button>
       <button id="invite" class="copy" type="button"><svg><use href="#s-link"/></svg><span>Copy invite link</span></button>
     </section>
   </dialog>
@@ -742,7 +774,8 @@ body:not([data-mode=lobby]) #boardOpen{display:none}
       <h3>Risk and reward</h3>
       <p>A strike call starts at 250 points and drops to 50. Get it right to earn those points or lose them if you’re wrong. Wait for a ball to earn or lose 50. Call a strike in the last half-second and the crowd will boo.</p>
       <h3>Compare scores</h3>
-      <p>After three outs, post a nickname to Everyone or choose Friends and copy your invite link. Each board ranks your best inning from this browser by points, then accuracy. Your percentile compares this inning with other players’ best scores on that board. Ties count half.</p>
+      <p>Every completed online inning counts anonymously, including repeat plays. Your report compares your points with all other innings. You’ll see your rank until there are 10 other scores, then your percentile. Ties count half toward your percentile.</p>
+      <p>To show a nickname, choose Everyone or Friends and select <strong>Post score</strong>. Each board keeps your best posted score from this browser. Copy your Friends invite link to play together.</p>
       <h3>Watch for a head tap</h3>
       <p>The batter, pitcher or catcher can challenge immediately. Each club starts with two ABS challenges and keeps successful ones. Your grade counts your original calls.</p>
       <p class="small">Three strikes retire the hitter. Four balls give them first base. After two straight walks, the next hitter flies out automatically.</p>
@@ -2225,7 +2258,8 @@ const Replay=(()=>{
 })()
 
 ;
-// One shared scoreboard per invite. Only a voluntary post saves a nickname.
+// Anonymous comparisons count every verified online inning, once. The
+// separate named boards only receive a nickname on an explicit submission.
 const Scoreboard=(()=>{
   const $=id=>document.getElementById(id)
   const number=n=>n.toLocaleString('en-US')
@@ -2250,32 +2284,65 @@ const Scoreboard=(()=>{
     const name=$('playerName'),msg=$('boardMessage')
     name.value=get('nickname')||''
     let version=0,run=null,saving=false,rows=[],loading=false,error='',comparison=null
+    const entry=$('entryStatus')
+    const panel=$('postEntry'),narrow=matchMedia('(max-width:1000px)')
+    function positionEntry(){
+      if(!run?.grade||narrow.matches)$('relative').after(panel)
+      else $('invite').before(panel)
+    }
+    narrow.addEventListener('change',positionEntry)
+    $('returnToPost').onclick=()=>{
+      panel.scrollIntoView({block:'center',behavior:'instant'})
+      name.focus({preventScroll:true})
+    }
+    $('viewStandings').onclick=()=>{
+      card.scrollIntoView({block:'start',behavior:'instant'})
+      $('refreshBoard').focus({preventScroll:true})
+    }
     function status(text,failed=false){
+      if(run?.grade){
+        const scope=offline?'this device':friends()?'Friends':'Everyone'
+        const submitted=run.submitted.has(board)
+        let notice=failed||saving||loading?text:
+          submitted?(offline?'Score saved on this device':'Score posted to '+scope):
+          !form.hidden?(offline?'Save on this device':friends()?'Join Friends · Link holders only':'Join Everyone · Public nickname'):
+          text
+        entry.textContent=notice
+        entry.classList.toggle('alert',failed)
+        entry.classList.toggle('saved',!failed&&!loading&&!saving&&submitted)
+      }
       msg.textContent=text
       msg.classList.toggle('boardError',failed)
     }
-    async function api(action,data){
+    async function api(action,data,destination=board){
       const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12500)
       let response,body
       try{
         response=await fetch('/api/the-call',{method:'POST',cache:'no-store',credentials:'omit',
           headers:{'Content-Type':'application/json'},signal:controller.signal,
-          body:JSON.stringify({action,board,player,...data})})
+          keepalive:action==='finish',body:JSON.stringify({action,board:destination,player,...data})})
         body=await response.json()
       }catch{
-        throw Error('Can’t reach the scoreboard. Check your connection and refresh.')
+        throw Object.assign(Error('Can’t reach the scoreboard. Check your connection and refresh.'),{retry:true})
       }finally{clearTimeout(timeout)}
-      if(!response.ok)throw Error(body.error||'Couldn’t update scores. Try again.')
+      if(!response.ok)throw Object.assign(Error(body.error||'Couldn’t update scores. Try again.'),{retry:response.status>=500})
       return body
     }
     function begin(seed){
       if(modal.open)modal.close()
       ++version
+      $('relative').after(panel)
       modal.append(card)
+      comparison=null;loading=false;error='';saving=false
       if(offline){run={};return}
       const current=run={ticket:null,submitted:new Set()}
       // Authorize in parallel with the windup. Network speed never affects the pitch timer.
-      current.ready=api('begin',{seed}).then(x=>current.ticket=x.ticket).catch(()=>null)
+      current.ready=api('begin',{seed}).catch(async()=>{
+        // A brief connection change during the windup need not lose the run.
+        await new Promise(resolve=>setTimeout(resolve,650))
+        if(run!==current||current.grade)return null
+        return api('begin',{seed})
+      }).then(x=>current.ticket=x?.ticket||null).catch(()=>null)
     }
     function finish(game){
       run.grade=game.grade()
@@ -2283,6 +2350,7 @@ const Scoreboard=(()=>{
       run.submitted=new Set()
       saving=false
       $('boardMount').append(card)
+      positionEntry()
       $('post').scrollTop=0
       refresh()
     }
@@ -2304,7 +2372,7 @@ const Scoreboard=(()=>{
       $('invite').hidden=offline
       label($('invite'),friendMode?'Copy invite link':'Invite friends')
       $('boardScope').textContent=offline?'Offline scores stay in this browser.':
-        friendMode?'Only people with this link can view and post scores.':'Anyone can see posted nicknames and scores.'
+        friendMode?'Friends with this link see posted scores. Percentiles use all completed innings.':'Public nicknames and scores. Every completed inning counts toward percentiles, even without a nickname.'
       $('boardOpen').querySelector('span').textContent=friendMode?'Friends board':'Scoreboard'
       label($('copyLink'),friendMode?'Copy invite link':'Copy game link')
       for(const id of ['refreshBoard','friendTab','publicTab','invite','saveScore','playerName'])$(id).disabled=saving
@@ -2329,7 +2397,7 @@ const Scoreboard=(()=>{
     }
     function render(){
       flags()
-      if(run?.grade)Recap.compare({scope:offline?'This device':friends()?'Friends':'Everyone',loading,error,comparison,rows})
+      if(run?.grade)Recap.compare({scope:offline?'This device':'All innings',loading,error,comparison,rows})
       const g=run?.grade,posted=run?.submitted?.has(board),mine=rows.find(r=>r.me)
       const improves=g&&(!mine||compare(g,mine)<0)
       const inTop=g&&(rows.length<100||compare(g,rows[99])<0)
@@ -2339,7 +2407,10 @@ const Scoreboard=(()=>{
       const lead=$('leaderScore')
       lead.hidden=!rows.length||!!error
       lead.textContent=rows.length?number(rows[0].points)+' pts':''
-      form.hidden=!g||loading||!!error||(!offline&&(!preview||posted))
+      // Named posting is independent of the global comparison.
+      form.hidden=!g||loading||!!error||(!offline&&(!improves||posted))
+      $('returnToPost').hidden=form.hidden
+      $('returnToPost').textContent=offline?'Save on device ↑':'Post to '+(friends()?'Friends':'Everyone')+' ↑'
       list.replaceChildren()
       if(!visible.length){
         const empty=document.createElement('p')
@@ -2358,10 +2429,32 @@ const Scoreboard=(()=>{
       if(error)status(error,true)
       else if(loading)status('Updating standings…')
       else if(!g)status(mine?'Your best is #'+(current+1)+' · '+number(mine.points)+' points':'Best inning per player · Points, then accuracy')
-      else if(preview)status('You’d rank #'+(current+1)+(vs?' · '+vs:offline?' on this device.':'. Post your score to join.'))
+      else if(preview)status('Preview · You’d rank #'+(current+1)+(vs?' · '+vs:offline?' on this device.':'. Post your score to join.'))
       else if(mine&&compare(mine,g)<0)status('Your best stands at #'+(current+1)+' · '+number(mine.points)+' points')
       else if(mine)status((posted?'Score saved':'Your best')+' · #'+(current+1)+(vs?' · '+vs:' · '+number(mine.points)+' pts'))
-      else status('Only the top 100 scores are listed.')
+      else if(posted)status('Score saved. Only the top 100 appear on the board.')
+      else status('Only the top 100 posted scores appear here.')
+    }
+    async function reportFor(active,destination){
+      await active.ready
+      if(!active.ticket)throw Error('Couldn’t verify this start. Your report is available locally.')
+      if(!active.counted){
+        // One request per completion. Tab changes can share this in-flight
+        // request. A retry with the same ticket is also safe on the server.
+        if(!active.pending){
+          const send=()=>api('finish',{ticket:active.ticket,calls:active.calls},destination)
+          active.pending=send().catch(async err=>{
+              if(!err.retry||!navigator.onLine)throw err
+              await new Promise(resolve=>setTimeout(resolve,700))
+              return send()
+            })
+            .then(result=>{active.counted=true;return {result,destination}})
+            .finally(()=>{active.pending=null})
+        }
+        const completed=await active.pending
+        if(completed.destination===destination)return completed.result
+      }
+      return api('list',{pool:true,score:active.grade.points,ticket:active.ticket},destination)
     }
     async function refresh(){
       if(saving)return
@@ -2369,7 +2462,7 @@ const Scoreboard=(()=>{
       loading=true;error=''
       render()
       try{
-        const res=offline?{rows:localRows()}:await api('list',run?.grade?{score:run.grade.points}:{})
+        const res=offline?{rows:localRows()}:run?.grade?await reportFor(run,board):await api('list',{})
         if(token===version){rows=res.rows;comparison=res.comparison||null}
       }catch(e){if(token===version)error=e.message}
       if(token!==version)return
@@ -2400,6 +2493,9 @@ const Scoreboard=(()=>{
       if(!document.hidden&&!saving&&!loading&&(modal.open||document.body.dataset.mode==='end'))refresh()
     })
     $('refreshBoard').onclick=refresh
+    window.addEventListener('online',()=>{
+      if(!offline&&run?.grade&&error&&!loading&&!saving&&document.body.dataset.mode==='end')refresh()
+    })
     $('friendTab').onclick=()=>choose(friend)
     $('publicTab').onclick=()=>choose('public')
     $('invite').onclick=e=>{choose(friend);copy(e.currentTarget,link())}
@@ -2429,7 +2525,7 @@ const Scoreboard=(()=>{
           await active.ready
           if(token!==version)return
           if(!active.ticket)throw Error('Couldn’t verify the start of this inning. Play again while connected to post.')
-          const res=await api('submit',{ticket:active.ticket,calls:active.calls,name:nick})
+          const res=await api('submit',{pool:true,ticket:active.ticket,calls:active.calls,name:nick})
           if(token!==version)return
           data=res.rows
           comparison=res.comparison||null
@@ -2452,7 +2548,7 @@ const Scoreboard=(()=>{
 ;
 // The downloadable artwork has no dependency on UI state or player identity.
 const ShareCard = {
-  draw({grade:g,history,streak,avg,percentile,others,scope}){
+  draw({grade:g,history,streak,avg,percentile,place,others,scope}){
     const canvas=document.createElement('canvas')
     canvas.width=canvas.height=1200
     const c=canvas.getContext('2d')
@@ -2517,14 +2613,17 @@ const ShareCard = {
 
     // A percentile always identifies its reference population.
     const ranked=Number.isFinite(percentile)&&others>0
-    const comparison=(scope||'Everyone')+' · '+fmt(others||0)+' other player'+(others===1?'':'s')
+    const comparison=fmt(others||0)+' other '+(scope==='This device'?'local player':'inning')+(others===1?'':'s')
     const stat=(x,value,label,color)=>{
       text(value,x,837,60,color,'display',0,'center',310)
       text(label,x,881,24,dim,650,0,'center',335)
     }
-    if(ranked){
+    if(place){
+      text(place,232,835,52,gold,'display',0,'center',310)
+      text(scope==='This device'?'Local points rank':'Innings by points',232,881,23,dim,650,0,'center',336)
+    }else if(ranked){
       const suffix=percentile>=11&&percentile<=13?'th':(['th','st','nd','rd'][percentile%10]||'th')
-      text(percentile+suffix+' percentile',232,835,48,gold,'display',0,'center',310)
+      text((percentile===0?'<1st':percentile+suffix)+' percentile',232,835,48,gold,'display',0,'center',310)
       text(comparison,232,881,23,dim,650,0,'center',325)
     }else stat(232,g.overturned,'ABS overturns',paper)
     stat(600,streak,'Best call streak',paper)
@@ -2561,12 +2660,12 @@ const ShareCard = {
 }
 
 ;
-// Live personal report. Compare this run to each other browser's best inning.
+// Compare the current inning with the distribution of all other online finishes.
 const Recap=(()=>{
   const $=id=>document.getElementById(id),put=(key,text)=>$(key).textContent=text
   const fmt=n=>n.toLocaleString('en-US')
   let data
-  const ordinal=n=>n+([11,12,13].includes(n%100)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'))
+  const ordinal=n=>n===0?'<1st':n+([11,12,13].includes(n%100)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'))
   function show(game){
     const g=game.grade(),history=game.state.history
     const strikes=history.filter(p=>p.calledStrike)
@@ -2612,19 +2711,41 @@ const Recap=(()=>{
       comparison={others:peers.length,below:peers.filter(r=>r.points<points).length,equal:peers.filter(r=>r.points===points).length}
     }
     const count=!error&&!loading&&comparison?comparison.others:0
-    const percentile=count?Math.round(100*(comparison.below+.5*comparison.equal)/count):null
-    Object.assign(data,{percentile,others:count,scope})
+    // A single opponent makes a percentile jump straight from 0 to 100.
+    // For small groups show this inning's place by points, sharing ties.
+    const small=count>0&&count<10
+    const group=scope==='This device'?'player':'inning'
+    const population=scope==='This device'?'This device · '+fmt(count)+' other '+group+(count===1?'':'s'):
+      fmt(count)+' other completed '+group+(count===1?'':'s')
+    const rank=small?1+count-comparison.below-comparison.equal:null
+    const percentile=count>=10?Math.round(100*(comparison.below+.5*comparison.equal)/count):null
+    const place=small?(comparison.equal?'T-':'#')+rank+' of '+(count+1):null
+    Object.assign(data,{percentile,place,others:count,scope})
     let width
-    if(count){
+    $('relative').classList.toggle('smallBoard',small)
+    if(small){
+      put('pctTitle','Rank by points')
+      put('population',population)
+      put('percentile',place)
+      const tie=comparison.equal
+      const top=comparison.top??rows.filter(r=>!r.me)[0]?.points
+      const gap=points-top
+      const detail=tie?'Tied with '+tie+' other '+group+(tie===1?'':'s'):
+        gap>0?fmt(gap)+' pts ahead of the next score':fmt(-gap)+' pts behind first'
+      put('compareNote',detail)
+      $('relative').title='Tied points share a place. Percentiles appear at 10 other scores.'
+      put('pctLow','Last');put('pctMid','');put('pctHigh','First')
+      width=100*(count+1-rank)/count
+    }else if(count){
       width=percentile
       put('pctTitle','Score percentile')
-      put('population',scope+' · '+fmt(count)+' other '+(count===1?'player':'players'))
+      put('population',population)
       put('percentile',ordinal(percentile))
       put('pctLow','0');put('pctMid','50th');put('pctHigh','100th')
       const ties=comparison.equal
       const median=Number.isFinite(comparison.median)?'  ·  Median '+fmt(comparison.median)+' pts':''
       put('compareNote','Ahead of '+fmt(comparison.below)+' of '+fmt(count)+(ties?'  ·  Tied with '+fmt(ties):'')+median)
-      $('relative').title='Your points against each other player’s best score. Ties count half.'
+      $('relative').title='Your inning versus all other completed innings. Ties count half.'
     }else{
       const won=data.history.filter(r=>r.correct).reduce((n,r)=>n+r.points,0)
       const lost=won-points
@@ -2633,7 +2754,7 @@ const Recap=(()=>{
       put('population',scope)
       put('percentile',(points>0?'+':'')+fmt(points))
       put('pctLow','+'+fmt(won)+' earned');put('pctMid','');put('pctHigh','−'+fmt(lost)+' lost')
-      put('compareNote',loading?'Checking scores…':error?'Percentile unavailable. Refresh the scoreboard to retry.':'Your percentile will appear when another player posts here.')
+      put('compareNote',loading?'Comparing scores…':error?'Percentile unavailable. Refresh the scoreboard to retry.':'No other scores yet. Your points are shown above.')
       $('relative').title=''
     }
     $('relative').classList.toggle('solo',!count)
