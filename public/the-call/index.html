@@ -135,6 +135,7 @@ dialog{padding:32px;width:min(470px,92vw);max-height:92dvh;overflow:auto;margin:
 @media(max-height:500px){.brand{font-size:8.5vh}.guide{margin-top:1.8vh}#start{bottom:2.7vh}#callArea{bottom:2vh}.clock{height:3px}#strike{font-size:13px}#timing{display:none}#feedback{bottom:1.8vh}#decision{font-size:8.5vh}}
 @media(max-height:395px){.brand{display:none}#reviewNote{font-size:11px}.reviewBox{width:65vh}}
 
+#game{position:relative}
 #park{position:absolute;top:0;left:50%;height:100%;transform:translateX(-50%);pointer-events:none}
 #progress{position:absolute;height:4px;left:0;right:0;bottom:0;background:#070a1059}
 #progress i{display:block;height:100%;width:100%;background:var(--orange);transform-origin:left;transform:scaleX(0)}
@@ -295,6 +296,11 @@ body:not([data-mode=lobby]) #shade{
 @media(pointer:coarse){
   #strike kbd,.guide kbd{display:none}
   .guide span:first-child{font-size:0}.guide span:first-child:before{content:"Tap for strike";font-size:13px}
+}
+
+@media(max-aspect-ratio:49/50) and (max-height:600px){
+  #start .copy{position:static;align-self:center}
+  #start .tagline{max-width:260px}
 }
 </style>
 </head>
@@ -1476,19 +1482,22 @@ class Field {
     this.resize()
   }
   resize(){
-    const d=Math.min(devicePixelRatio||1,2,2700/innerWidth)
+    const {clientWidth:viewWidth,clientHeight:viewHeight}=this.el.parentElement
+    const d=Math.min(devicePixelRatio||1,2,2700/viewWidth)
     // A portrait screen needs room above the field for the score and
     // below it for touch input. Keep the hitter and the plate in the shot.
-    const portrait=innerWidth<innerHeight*.98
-    const height=portrait?Math.round(Math.min(innerHeight*.59,Math.max(innerWidth*.95,innerHeight*.465))):innerHeight
-    const top=portrait?Math.round(Math.min(innerHeight*.19,Math.max(132,innerHeight*.16))):0
+    const portrait=viewWidth<=viewHeight*.98
+    const top=portrait?Math.round(Math.min(viewHeight*.24,Math.max(132,viewHeight*.16))):0
+    const controls=viewHeight<=755?232:viewWidth<=680?292:345
+    const available=Math.max(viewHeight*.33,viewHeight-top-controls)
+    const height=portrait?Math.round(Math.min(available,viewHeight*.59,Math.max(viewWidth*.95,viewHeight*.465))):viewHeight
     document.documentElement.style.setProperty('--field-end',(top+height)+'px')
     for(const surface of [this.base,this.el]){
       surface.style.height=height+'px'
       surface.style.top=top+'px'
     }
-    this.reviewWidth=0;this.el.width=Math.round(innerWidth*d);this.el.height=Math.round(height*d)
-    this.w=innerWidth/height*941;this.center=this.w*.5
+    this.reviewWidth=0;this.el.width=Math.round(viewWidth*d);this.el.height=Math.round(height*d)
+    this.w=viewWidth/height*941;this.center=this.w*.5
     this.k=this.el.height/941;this.lens=Plate.lens(this.w)
     this.base.width=2508;this.base.height=1412
     this.base.style.width=Math.max(1,1672/this.w)*100+'%'
