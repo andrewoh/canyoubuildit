@@ -6,7 +6,8 @@ import PlateEngine from "./the-call-engine.cjs";
 type Body = Record<string, unknown>;
 type Grade = ReturnType<PlateEngine["grade"]>;
 type Entry = Grade & { id: string; name: string };
-type Local = { key: Buffer; boards: Map<string, Entry[]> };
+type Saved = Entry | Pick<Entry, "id" | "points" | "accuracy">;
+type Local = { key: Buffer; boards: Map<string, Saved[]> };
 
 const idPattern = /^[a-f0-9]{32}$/;
 const ttl = 24 * 60 * 60 * 1000;
@@ -66,19 +67,37 @@ function displayName(value: unknown) {
   return name;
 }
 
-function compare(a: Entry, b: Entry) {
+function compare(a: Saved, b: Saved) {
   return b.points - a.points || b.accuracy - a.accuracy;
 }
 
-function merge(rows: Entry[], entry: Entry) {
+function merge(rows: Saved[], entry: Entry) {
   const old = rows.find(row => row.id === entry.id);
   if (old && compare(old, entry) <= 0) return rows;
-  if (rows.length >= 100 && compare(rows[99], entry) <= 0) return rows;
   // Stable sort keeps the order in which tied scores were achieved.
-  return [...rows.filter(row => row.id !== entry.id), entry].sort(compare).slice(0, 100);
+  const ranked = [...rows.filter(row => row.id !== entry.id), entry].sort(compare);
+  // A player outside the top 100 can only enter it by posting a new best,
+  // which supplies a fresh name and grade. Retain just the ranking data.
+  return ranked.map((row, index) => index < 100 || !("name" in row) ? row :
+    { id: row.id, points: row.points, accuracy: row.accuracy });
 }
 
-async function scoreboard(board: string, entry?: Entry): Promise<Entry[]> {
+function comparison(rows: Saved[], id: string, points: number) {
+  // Board order is descending. Ties here depend only on points, even when
+  // the displayed standings break the tie by accuracy.
+  const peers = rows.filter(row => row.id !== id);
+  const others = peers.length;
+  let below = 0, equal = 0;
+  for (const row of peers) {
+    if (row.points < points) below++;
+    else if (row.points === points) equal++;
+  }
+  const median = others ? (peers[Math.floor((others - 1) / 2)].points +
+    peers[Math.floor(others / 2)].points) / 2 : null;
+  return { others, below, equal, median, top: peers[0]?.points ?? null };
+}
+
+async function scoreboard(board: string, entry?: Entry): Promise<Saved[]> {
   if (local) {
     const rows = local.boards.get(board) ?? [];
     if (!entry) return rows;
@@ -92,8 +111,8 @@ async function scoreboard(board: string, entry?: Entry): Promise<Entry[]> {
     if (current && (current.statusCode !== 200 || !current.blob.etag)) {
       throw new Error("Unexpected leaderboard version");
     }
-    const rows: Entry[] = current ? await new Response(current.stream).json() : [];
-    if (!Array.isArray(rows) || rows.length > 100) throw new Error("Invalid leaderboard");
+    const rows: Saved[] = current ? await new Response(current.stream).json() : [];
+    if (!Array.isArray(rows)) throw new Error("Invalid leaderboard");
     if (!entry) return rows;
     const next = merge(rows, entry);
     if (rows === next) return rows;
@@ -129,9 +148,15 @@ export async function handleScore(body: Body) {
   const entry = action === "submit"
     ? { id, name: displayName(body.name), ...replay(player, body.ticket, body.calls) }
     : undefined;
+  const points = entry ? entry.points : body.score;
+  if (points !== undefined && (typeof points !== "number" || !Number.isInteger(points) || Math.abs(points) > 9000)) {
+    throw new RequestError("Use a whole score between −9,000 and 9,000.");
+  }
   const scores = await scoreboard(board, entry);
+  const leaders = scores.slice(0, 100).filter((row): row is Entry => "name" in row);
   return {
-    rows: scores.map(({ id: owner, name, points, accuracy, correct, total, letter }) => ({
+    ...(points === undefined ? {} : { comparison: comparison(scores, id, points) }),
+    rows: leaders.map(({ id: owner, name, points, accuracy, correct, total, letter }) => ({
       name, points, accuracy, correct, total, letter, me: owner === id
     }))
   };

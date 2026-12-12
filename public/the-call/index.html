@@ -419,10 +419,154 @@ body:not([data-mode=lobby]) #boardOpen{display:none}
   #boardOpen{min-width:118px;font-size:11px}
   #boardMount #boardScope,#boardMount #boardMessage{font-size:11px}
 }
+
+/* Umpire report */
+#post{background:#070d19ba;backdrop-filter:blur(13px);padding:18px}
+#post .reportFrame{display:grid;grid-template-columns:minmax(0,1.74fr) minmax(352px,1fr);width:min(1110px,100%);padding:0;border:0;background:none;gap:16px}
+.recap{min-width:0;overflow:hidden;border-radius:18px;background:#141b28;border:1px solid #ffffff29;box-shadow:0 16px 80px #01050e55;display:flex;flex-direction:column}
+.stadium{position:relative;isolation:isolate;background:#121b28;overflow:hidden;padding:20px 29px;color:#fff7eb}
+.stadium:before,.stadium:after{position:absolute;inset:0;z-index:-1;content:''}
+.stadium:before{background:var(--park) 100% 31%/168% auto no-repeat}
+.stadium:after{background:linear-gradient(95deg,#0b121efa 3%,#101726c7 39%,#10142608 74%,#0e1321ab 100%),linear-gradient(0deg,#11182683,transparent 78%)}
+.gameMark{display:flex;align-items:center;gap:13px;text-transform:uppercase}
+.gameMark strong{font:400 19px/1 var(--title);transform:skew(-8deg);color:#ff763d}
+.gameMark span{font-size:10px;letter-spacing:.13em;font-weight:830;border-left:1px solid #ffffff7a;padding-left:13px}
+.stadium h2{font:400 clamp(34px,5.7vh,56px)/1.03 var(--title);letter-spacing:.004em;margin:10px 0 5px}
+#post .stadium #line{font-size:13px;font-weight:600;color:#e0e4ea}
+.matchup{position:absolute;top:50%;right:5%;display:flex;align-items:center;gap:13px;transform:translateY(-50%);filter:drop-shadow(0 3px 7px #02060da8)}
+.matchup img{width:clamp(35px,3.6vw,52px);height:clamp(47px,4.8vw,68px);object-fit:contain}
+.matchup em{font:italic 850 16px/1 Inter;text-transform:uppercase}
+.recapBody{--padding:clamp(20px,2.2vw,32px);padding:0 var(--padding);display:flex;flex-direction:column;justify-content:space-between;flex:1}
+.statLine{display:grid;grid-template-columns:auto 1.06fr 1.2fr 1fr;align-items:center;gap:clamp(12px,1.4vw,22px);padding:clamp(14px,2.4vh,24px) 0}
+#donut{width:clamp(73px,10.6vh,105px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#141b28 81%,transparent 84%),conic-gradient(var(--green) var(--accuracy),#3a4251 var(--accuracy));box-shadow:0 0 0 1px #ffffff0a}
+#donut #grade{font:400 clamp(35px,5.3vh,53px)/1.2 var(--title);color:#fffaf1;padding-right:.07em}
+.headlineStat{display:flex;flex-direction:column;gap:4px}
+.headlineStat~.headlineStat{padding-left:clamp(12px,1.9vw,26px);border-left:1px solid #ffffff26}
+.headlineStat .micro,.pctHeader .micro,.plotHead .micro{font-weight:780;letter-spacing:.11em;font-size:11px;color:#bec7d6}
+.headlineStat b,.headlineStat #finalPoints{font:400 clamp(31px,4.6vh,48px)/1.16 var(--title);letter-spacing:0}
+.headlineStat #finalPoints{color:var(--gold)}
+.headlineStat>span,.splitStats span{color:#b7c2d0;font-size:12px;font-weight:520}
+.percentileBox{background:linear-gradient(105deg,#2f2928,#201f27 65%,#171e2a);padding:14px 19px;border-left:3px solid var(--gold);border-radius:3px 10px 10px 3px}
+.pctHeader,.pctStats,.pctLabels{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.pctHeader .micro{color:var(--gold)}
+#population,#compareNote{font-size:12px;color:#dce1e8}
+.pctStats{gap:24px;margin:7px 0 4px}
+#percentile{font:400 clamp(31px,4.4vh,43px)/1.12 var(--title);color:var(--gold);min-width:2.1em}
+.pctRight{flex:1;padding-top:5px}
+.pctTrack{height:9px;background:#42485a;position:relative;border-radius:2px}
+#fillPct{height:100%;width:var(--percentile);border-radius:inherit;background:linear-gradient(90deg,#ff6c34,#ffca53);transition:width .45s ease-out}
+#pctMarker{position:absolute;left:var(--percentile);top:50%;width:14px;height:14px;border:3px solid #fff8ec;background:var(--orange);box-shadow:0 2px 9px #0008;transform:translate(-50%,-50%) rotate(45deg);border-radius:2px;transition:left .45s ease-out}
+.pctLabels{margin-top:7px;font-weight:650;font-size:11px;color:#c4cbd7}
+.solo #pctMarker{display:none}
+.solo .pctTrack{background:#ff896f}
+.solo #fillPct{background:#83e4b8}
+#compareNote{line-height:1.4;margin-top:4px;color:#c6cbd6}
+.splitStats{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(14px,2.1vh,20px) 0;text-align:center}
+.splitStats>div{display:flex;flex-direction:column;gap:4px}
+.splitStats>div+div{border-left:1px solid #ffffff22}
+.splitStats strong{font-size:clamp(19px,2.45vh,25px);letter-spacing:-.03em;font-weight:790;line-height:1.1}
+.pitchPlot{padding:14px 15px 10px;border-radius:10px;background:#0b111c}
+.plotHead{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.plotHead .micro{color:#e8edf7}
+.plotHead #all{margin-right:auto}
+.plotHead .round{width:28px}
+.missLegend{font-size:12px;color:#bec7d6}
+.missLegend span{font-weight:780;color:#ff9978}
+#post #ledger{padding:0;margin:0 0 4px;min-height:0;height:clamp(74px,10vh,100px);align-items:stretch;gap:0;flex-wrap:nowrap;position:relative}
+#ledger:before{content:'';position:absolute;top:calc(50% - 9px);height:1px;left:0;right:0;background:#ffffff3d}
+#post #ledger button{position:relative;min-width:0;flex:1;border:none;margin:0;background:none;height:auto;font:650 11px/1 Inter;color:var(--green)}
+#post #ledger button.miss{color:#ff886b}
+#post #ledger button:is(:hover,.picked){background:#ffffff12}
+#post #ledger button span{position:absolute;bottom:2px;color:#aab6c7}
+#post #ledger button.picked span{color:white}
+#post #ledger button i{position:absolute;height:calc(var(--bar) * .83);min-height:3px;bottom:calc(50% + 9px);border-radius:3px 3px 0 0;background:currentColor;width:68%;max-width:30px}
+#post #ledger button.miss i{top:calc(50% - 8px);bottom:auto;border-radius:0 0 3px 3px}
+#post #chartNote{min-height:19px;color:#dce2ec;line-height:1.45;text-align:left;font-size:12px}
+#post #chartNote i:first-child{margin-left:0}
+#post #chartNote span{float:right;color:#aab6c7}
+.cardActions{display:flex;align-items:center;gap:clamp(16px,2vw,28px);margin:19px 0 22px}
+.cardActions .primary{margin-left:auto;min-height:43px;padding:0 18px;font-size:15px}
+.cardActions .copy{font-size:13px}
+#boardMount #scoreForm[hidden]+#invite{margin-top:auto}
+#post #boardMount #standings{max-height:clamp(196px,27vh,310px)}
+@media(max-width:1000px){
+  #post .reportFrame{display:flex;flex-direction:column;gap:14px;width:min(680px,100%)}
+  #post .recap{flex-shrink:0}
+}
+@media(max-width:640px){
+  #post{padding:9px}
+  .recap{border-radius:14px}
+  .recapBody{--padding:14px}
+  .stadium{padding:16px}
+  .gameMark{gap:8px}.gameMark strong{font-size:16px}.gameMark span{padding-left:8px;font-size:8px}
+  .matchup{gap:7px;right:14px}.matchup img{width:27px;height:38px}.matchup em{font-size:11px}
+  .stadium h2{font-size:clamp(26px,8.3vw,39px)}
+  .statLine{gap:9px;padding:16px 0;grid-template-columns:auto 1fr 1.12fr .86fr}
+  #donut{width:clamp(46px,14.5vw,72px)}#donut #grade{font-size:26px}
+  .headlineStat b,.headlineStat #finalPoints{font-size:clamp(23px,7vw,36px)}
+  .headlineStat>span,.splitStats span{font-size:10px}.headlineStat .micro{font-size:9px;letter-spacing:.04em}
+  .headlineStat~.headlineStat{padding-left:8px}
+  .pctHeader .micro,.plotHead .micro{font-size:10px}.pctHeader{gap:4px;flex-wrap:wrap}
+  #population,#compareNote{font-size:11px}
+  .pctStats{gap:12px}.percentileBox{padding:11px 12px}
+  #percentile{font-size:29px}.pctLabels{font-size:10px}
+  .splitStats>div{padding:0 3px}.splitStats strong{font-size:17px}
+  .pitchPlot{padding:8px 10px}.plotHead{flex-wrap:wrap;margin-bottom:4px;gap:4px 8px}
+  .missLegend{width:100%;order:4;font-size:11px}
+  #post #ledger{height:80px}#post #ledger button{font-size:10px}
+  #post #ledger.dense button:nth-child(even):not(.picked) span{visibility:hidden}
+  #post #chartNote{font-size:11px}
+  #post #chartNote span{display:block;float:none}
+  .cardActions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 16px}
+  .cardActions .primary{grid-area:2 / 1 / 3 / 3;width:100%}
+  .cardActions .copy{font-size:12px;min-height:22px}
+}
+@media(max-width:365px){
+ .headlineStat .micro{font-size:8px}.recapBody{--padding:10px}.statLine{gap:5px}
+ .headlineStat>span{font-size:9px}.splitStats span{font-size:9px}.splitStats strong{font-size:16px}
+ .pctLabels{font-size:9px}.pctStats{gap:8px}
+}
+
+.reportAside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.reportAside #boardMount{flex:1;display:flex}
+.reportAside #boardMount #boardCard{height:auto;flex:1}
+#post #boardMount #standings{max-height:clamp(145px,20vh,206px)}
+.byType{padding:18px 23px 20px;background:#131a26;border:1px solid #ffffff25;border-radius:16px}
+.byType .micro{display:flex;justify-content:space-between;font-size:11px;color:#eaf0fb;letter-spacing:.1em}
+.byType .micro span{color:#a8b6c9;font-size:10px}
+#pitchGroups>div{display:grid;grid-template-columns:86px 1fr 41px;gap:10px;align-items:center;font-size:13px;margin-top:10px}
+#pitchGroups span{color:#d5dde8}
+#pitchGroups b{text-align:right;font-weight:720}
+#pitchGroups i{height:7px;display:block;border-radius:2px;background:linear-gradient(90deg,#84ebb8 var(--success),#434f62 var(--success))}
+@media(max-width:1000px){.reportAside{display:contents}.byType{order:2}}
+@media(max-width:640px){
+  .headlineStat .micro{font-size:clamp(7px,2.09vw,10px);letter-spacing:.02em;white-space:nowrap}
+  .headlineStat>span{white-space:nowrap}
+  #chartNote{overflow-wrap:anywhere}
+}
+@media(min-width:1001px) and (max-height:760px){
+  #post{padding:10px}
+  .stadium{padding:14px 26px}
+  .statLine{padding:12px 0}
+  .cardActions{margin:15px 0 18px}
+  .recap .splitStats{margin:14px 0}
+  #boardMount #boardCard{padding:17px 21px}
+  #boardMount #boardScope{min-height:0}
+  #boardMount .standing{min-height:36px}
+  .reportAside{gap:10px}
+  .byType{padding:14px 22px 16px}
+  #pitchGroups>div{margin-top:7px}
+}
+#post #boardMount #standings{max-height:168px;scroll-snap-type:y proximity}
+#post .standing{scroll-snap-align:start}
+@media(max-width:1000px),(max-height:760px){
+  #post #boardMount #standings{max-height:144px}
+}
 </style>
 </head>
 <body data-mode="lobby">
 <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="s-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
 <symbol id="s-trophy" viewBox="0 0 24 24"><path d="M6.5 3h11v5c0 4.2-2 7-5.5 7s-5.5-2.8-5.5-7ZM6 5H2.5v1c0 3.5 1.6 5.3 4.9 5.6M18 5h3.5v1c0 3.5-1.6 5.3-4.9 5.6M12 15v4m-4 2h8m-6-1 2-1 2 1"/></symbol>
 <symbol id="s-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="s-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.2-4L4 9m0-5v5h5M4 13a8 8 0 0 0 14.2 4l1.8-2m0 5v-5h-5"/></symbol>
@@ -503,33 +647,55 @@ body:not([data-mode=lobby]) #boardOpen{display:none}
     </div>
   </section>
   <section id="post" hidden>
-    <div class="reportFrame"><div class="report">
-      <div class="micro eyebrow">Oracle Park &nbsp; / &nbsp; Top of the 1st</div>
-      <div class="reportTitle"><h2>Umpire report</h2><span id="line"></span></div>
-      <div class="reportBody">
-        <div class="stats">
-          <div class="totalPoints"><strong id="finalPoints"></strong> <span class="micro">points</span></div>
-          <div class="gradeRow"><strong id="grade"></strong><div><b id="accuracy"></b><span>Accuracy</span></div></div>
-          <dl>
-            <div><dt>Correct calls</dt><dd id="correct"></dd></div>
-            <div><dt>Missed strikes</dt><dd id="missS"></dd></div>
-            <div><dt>Missed balls</dt><dd id="missB"></dd></div>
-            <div><dt>ABS challenges</dt><dd id="abs"></dd></div>
-            <div><dt>Overturned</dt><dd id="overturned"></dd></div>
-          </dl>
-        </div>
-        <div class="chartPane">
-          <div class="chartTop">
-            <button class="round" id="prev" title="Previous pitch" aria-label="Previous pitch"><svg><use href="#s-back"/></svg></button>
-            <button id="all" class="micro" title="Show all pitches">All pitches</button>
-            <button class="round" id="next" title="Next pitch" aria-label="Next pitch"><svg><use href="#s-next"/></svg></button>
+    <div class="reportFrame">
+      <article class="recap" aria-label="Umpire report">
+        <header class="stadium">
+          <div class="gameMark"><strong>The Call</strong><span>Oracle Park &nbsp; / &nbsp; Top 1</span></div>
+          <h2>Umpire report</h2>
+          <span id="line"></span>
+          <div class="matchup"><img id="reportLA" alt="Dodgers"><em>vs</em><img id="reportSF" alt="Giants"></div>
+        </header>
+        <div class="recapBody">
+          <div class="statLine">
+            <div id="donut"><strong id="grade"></strong></div>
+            <div class="headlineStat"><div class="micro">Accuracy</div><b id="accuracy"></b><span><span id="correct"></span> correct</span></div>
+            <div class="headlineStat earned"><div class="micro">Points</div><b id="finalPoints"></b><span id="pointSplit"></span></div>
+            <div class="headlineStat"><div class="micro">Best streak</div><b id="streak"></b><span>in a row</span></div>
           </div>
-          <div id="ledger" aria-label="Pitch history"></div>
-          <div id="chartNote"></div>
+          <section class="percentileBox" id="relative">
+            <div class="pctHeader"><span id="pctTitle" class="micro">Score percentile</span><span id="population"></span></div>
+            <div class="pctStats"><strong id="percentile"></strong><div class="pctRight">
+              <div class="pctTrack"><div id="fillPct"></div><i id="pctMarker"></i></div>
+              <div class="pctLabels"><span id="pctLow">0</span><span id="pctMid">50th</span><span id="pctHigh">100th</span></div>
+            </div></div>
+            <div id="compareNote"></div>
+          </section>
+          <div class="splitStats">
+            <div><strong id="reactionTime"></strong><span>Avg. strike call</span></div>
+            <div><strong id="lateCount"></strong><span>Late calls</span></div>
+            <div><strong id="abs"></strong><span>Challenges</span></div>
+            <div><strong id="overturned"></strong><span>Overturned</span></div>
+          </div>
+          <section class="pitchPlot">
+            <div class="plotHead">
+              <button id="all" class="micro" title="Show all pitches">Points by pitch</button>
+              <div class="missLegend"><span id="missS"></span> missed strikes &nbsp; · &nbsp; <span id="missB"></span> missed balls</div>
+              <button class="round" id="prev" aria-label="Previous pitch"><svg><use href="#s-back"/></svg></button>
+              <button class="round" id="next" aria-label="Next pitch"><svg><use href="#s-next"/></svg></button>
+            </div>
+            <div id="ledger" aria-label="Points won or lost on each pitch"></div>
+            <div id="chartNote" role="status"></div>
+          </section>
+          <footer class="cardActions">
+            <button class="copy" id="saveCard"><svg><use href="#s-save"/></svg><span>Save image</span></button>
+            <button class="copy" id="copyScore"><svg><use href="#s-link"/></svg><span>Copy score &amp; link</span></button>
+            <button class="primary" id="restart"><svg><use href="#s-replay"/></svg>Play again</button>
+          </footer>
         </div>
-      </div>
-      <div class="reportBottom"><button class="copy" id="copyScore"><svg><use href="#s-link"/></svg><span>Copy score &amp; link</span></button><button class="primary" id="restart"><svg><use href="#s-replay"/></svg>Play again</button></div>
-    </div><div id="boardMount"></div></div>
+      </article>
+      <aside class="reportAside"><div id="boardMount"></div>
+        <section class="byType"><div class="micro">Accuracy by pitch <span>Correct</span></div><div id="pitchGroups"></div></section></aside>
+    </div>
   </section>
   <dialog id="boardDialog" aria-labelledby="boardTitle">
     <section id="boardCard" aria-label="Umpire scoreboard">
@@ -565,7 +731,7 @@ body:not([data-mode=lobby]) #boardOpen{display:none}
       <h3>Risk and reward</h3>
       <p>A strike call starts at 250 points and drops to 50. Get it right to earn those points or lose them if you’re wrong. Wait for a ball to earn or lose 50. Call a strike in the last half-second and the crowd will boo.</p>
       <h3>Compare scores</h3>
-      <p>After three outs, post a nickname to Everyone or choose Friends and copy your invite link. Each board ranks your best inning from this browser by points, then accuracy.</p>
+      <p>After three outs, post a nickname to Everyone or choose Friends and copy your invite link. Each board ranks your best inning from this browser by points, then accuracy. Your percentile compares this inning with other players’ best scores on that board. Ties count half.</p>
       <h3>Watch for a head tap</h3>
       <p>The batter, pitcher or catcher can challenge immediately. Each club starts with two ABS challenges and keeps successful ones. Your grade counts your original calls.</p>
       <p class="small">Three strikes retire the hitter. Four balls give them first base. After two straight walks, the next hitter flies out automatically.</p>
@@ -2149,7 +2315,7 @@ const Scoreboard=(()=>{
     const card=$('boardCard'),modal=$('boardDialog'),list=$('standings'),form=$('scoreForm')
     const name=$('playerName'),msg=$('boardMessage')
     name.value=get('nickname')||''
-    let version=0,run=null,saving=false,rows=[],loading=true,error=''
+    let version=0,run=null,saving=false,rows=[],loading=false,error='',comparison=null
     function status(text,failed=false){
       msg.textContent=text
       msg.classList.toggle('boardError',failed)
@@ -2229,6 +2395,7 @@ const Scoreboard=(()=>{
     }
     function render(){
       flags()
+      if(run?.grade)Recap.compare({scope:offline?'This device':friends()?'Friends':'Everyone',loading,error,comparison,rows})
       const g=run?.grade,posted=run?.submitted?.has(board),mine=rows.find(r=>r.me)
       const improves=g&&(!mine||compare(g,mine)<0)
       const inTop=g&&(rows.length<100||compare(g,rows[99])<0)
@@ -2248,7 +2415,7 @@ const Scoreboard=(()=>{
       }else{
         visible.forEach((r,i)=>list.append(rowNode(r,i+1)))
         const myRow=list.querySelector('.mine')
-        if(myRow&&g)list.scrollTop=Math.max(0,myRow.offsetTop-list.clientHeight/2+myRow.offsetHeight/2)
+        if(myRow&&g)list.scrollTop=current<4?0:Math.max(0,myRow.offsetTop-myRow.offsetHeight)
         else list.scrollTop=0
       }
       const gap=current>0?visible[0].points-visible[current].points:0
@@ -2268,8 +2435,8 @@ const Scoreboard=(()=>{
       loading=true;error=''
       render()
       try{
-        const data=offline?localRows():(await api('list')).rows
-        if(token===version)rows=data
+        const res=offline?{rows:localRows()}:await api('list',run?.grade?{score:run.grade.points}:{})
+        if(token===version){rows=res.rows;comparison=res.comparison||null}
       }catch(e){if(token===version)error=e.message}
       if(token!==version)return
       loading=false;render()
@@ -2328,7 +2495,10 @@ const Scoreboard=(()=>{
           await active.ready
           if(token!==version)return
           if(!active.ticket)throw Error('Couldn’t verify the start of this inning. Play again while connected to post.')
-          data=(await api('submit',{ticket:active.ticket,calls:active.calls,name:nick})).rows
+          const res=await api('submit',{ticket:active.ticket,calls:active.calls,name:nick})
+          if(token!==version)return
+          data=res.rows
+          comparison=res.comparison||null
         }
         if(token!==version)return
         put('nickname',nick);rows=data;active.submitted.add(board)
@@ -2338,10 +2508,219 @@ const Scoreboard=(()=>{
         saving=false;flags();status(e.message,true)
       }
     }
-    refresh()
+    // Score reads are deferred until a board or the report is visible.
+    flags()
     return {begin,finish,link}
   }
   return {mount}
+})()
+
+;
+// The downloadable artwork has no dependency on UI state or player identity.
+const ShareCard = {
+  draw({grade:g,history,streak,avg,percentile,others,scope}){
+    const canvas=document.createElement('canvas')
+    canvas.width=canvas.height=1200
+    const c=canvas.getContext('2d')
+    c.imageSmoothingQuality='high'
+    const ink='#101521',paper='#fffaf2',orange='#ff6227',gold='#ffc147',
+      mint='#84ebb8',coral='#ff875e',dim='#c2ccdc',edge='#384252'
+    const fmt=v=>v.toLocaleString('en-US')
+    function rect(x,y,w,h,col){
+      c.fillStyle=col;c.fillRect(x,y,w,h)
+    }
+    function gradient(x,y,x2,y2,stops){
+      const fill=c.createLinearGradient(x,y,x2,y2)
+      for(const [t,col] of stops)fill.addColorStop(t,col)
+      return fill
+    }
+    function text(value,x,y,size,col=paper,weight=700,track=0,align='center',maxWidth=1200){
+      c.font=weight==='display'?'400 '+size+'px Anton, Impact, sans-serif':weight+' '+size+'px Inter, Arial, sans-serif'
+      c.textAlign=align;c.textBaseline='alphabetic';c.fillStyle=col
+      c.letterSpacing=track+'px'
+      c.fillText(String(value),x,y,maxWidth)
+    }
+    function plate(x,y,w,h,col){
+      c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.lineTo(x+w,y+h*.77)
+      c.lineTo(x+w/2,y+h);c.lineTo(x,y+h*.77);c.closePath()
+      c.fillStyle=col;c.fill()
+    }
+    // Keep the matchup marks inside the stadium display.
+    rect(0,0,1200,1200,ink)
+    const s=1200/1672
+    c.save();c.scale(s,s);c.drawImage(sprites.clay,0,0,1672,941)
+    drawBoard(c)
+    c.restore()
+    rect(0,0,1200,680,gradient(0,0,0,680,[[0,'#10152122'],[.35,'#10152100'],[.45,'#10152177'],[.61,ink],[1,ink]]))
+    // Wordmark and orange wings match the lobby.
+    c.save();c.translate(600,358);c.transform(1,0,-.155,1,0,0)
+    c.shadowBlur=20;c.shadowOffsetY=8;c.shadowColor='#04050a99'
+    text('THE CALL',0,58,147,paper,'display',-2)
+    c.shadowBlur=0;c.shadowOffsetY=0
+    for(const dir of [-1,1]){
+      c.save();c.scale(dir,1);c.translate(255,0)
+      c.beginPath();c.moveTo(0,-23);c.lineTo(42,-23);c.lineTo(84,-4);c.lineTo(84,4)
+      c.lineTo(42,23);c.lineTo(0,23);c.closePath();c.clip()
+      for(const yy of [-23,-5,13])rect(0,yy,84,10,orange)
+      c.restore()
+    }
+    c.restore()
+    text('UMPIRE REPORT',600,475,28,orange,850,5)
+    rect(66,463,342,2,edge);rect(792,463,342,2,edge)
+
+    // Primary scoring line.
+    c.save();c.translate(203,617);c.transform(1,0,-.08,1,0,0)
+    plate(-108,-99,216,206,orange)
+    plate(-101,-92,202,191,ink)
+    plate(-96,-87,192,180,orange)
+    text(g.letter,0,46,129,paper,'display',0,'center',162)
+    c.restore()
+    text(fmt(g.points),590,650,157,gold,'display',0,'center',440)
+    text(g.accuracy+'%',976,650,136,paper,'display',0,'center',302)
+    text('UMPIRE POINTS',590,705,25,dim,800,2.5)
+    text(g.correct+' / '+g.total+' CORRECT',976,705,25,dim,800,1.6,'center',326)
+    rect(66,758,1068,2,edge)
+
+    // A percentile always identifies its reference population.
+    const ranked=Number.isFinite(percentile)&&others>0
+    const comparison=(scope||'Everyone')+' · '+fmt(others||0)+' other player'+(others===1?'':'s')
+    const stat=(x,value,label,color)=>{
+      text(value,x,837,60,color,'display',0,'center',310)
+      text(label,x,881,24,dim,650,0,'center',335)
+    }
+    if(ranked){
+      const suffix=percentile>=11&&percentile<=13?'th':(['th','st','nd','rd'][percentile%10]||'th')
+      text(percentile+suffix+' percentile',232,835,48,gold,'display',0,'center',310)
+      text(comparison,232,881,23,dim,650,0,'center',325)
+    }else stat(232,g.overturned,'ABS overturns',paper)
+    stat(600,streak,'Best call streak',paper)
+    if(Number.isFinite(avg))stat(968,(avg/1000).toFixed(2)+' s','Avg. strike call',paper)
+    else stat(968,history.filter(p=>p.calledStrike).length,'Strike calls',paper)
+    rect(415,791,2,95,edge);rect(783,791,2,95,edge)
+    rect(66,920,1068,2,edge)
+
+    text('PITCH BY PITCH',66,970,25,paper,850,2,'left')
+    const key=(x,label,col)=>{
+      plate(x,949,22,23,col)
+      if(col===coral)plate(x+3,952,16,16,ink)
+      text(label,x+33,970,24,paper,650,0,'left')
+    }
+    key(848,'Correct',mint);key(1008,'Missed',coral)
+    // Each plate is the umpire's original call. Keep sequence left to right.
+    const rows=Math.max(1,Math.ceil(history.length/24))
+    const cols=Math.ceil(history.length/rows)||1,step=1068/cols
+    const h=Math.min(74,102/rows-5),w=Math.min(84,step*.87)
+    history.forEach((call,i)=>{
+      const x=66+step*(i%cols+.5),y=987+(107-rows*(h+5))*.5+Math.floor(i/cols)*(h+5)
+      plate(x-w/2,y,w,h,call.correct?mint:coral)
+      if(!call.correct){
+        const inset=Math.min(4,h*.069,w*.084)
+        plate(x-w/2+inset,y+inset,w-2*inset,h-2*inset,ink)
+      }
+      text(call.calledStrike?'S':'B',x,y+h*.65,Math.min(38,h*.55,w*.64),call.correct?ink:coral,900)
+    })
+    rect(0,1114,1200,86,'#1c2433')
+    text('Can you beat my score?',66,1167,30,paper,750,-.5,'left')
+    text('canyoubuildit.com/the-call',1134,1167,30,gold,750,-.5,'right')
+    return canvas
+  }
+}
+
+;
+// Live personal report. Compare this run to each other browser's best inning.
+const Recap=(()=>{
+  const $=id=>document.getElementById(id),put=(key,text)=>$(key).textContent=text
+  const fmt=n=>n.toLocaleString('en-US')
+  let data
+  const ordinal=n=>n+([11,12,13].includes(n%100)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'))
+  function show(game){
+    const g=game.grade(),history=game.state.history
+    const strikes=history.filter(p=>p.calledStrike)
+    const avg=strikes.length?strikes.reduce((t,p)=>t+p.elapsedMs,0)/strikes.length:null
+    let chain=0,streak=0
+    for(const p of history){
+      chain=p.correct?chain+1:0
+      streak=Math.max(streak,chain)
+    }
+    data={grade:g,history,streak,avg,percentile:null,others:0,scope:'Everyone'}
+    put('streak',streak)
+    put('reactionTime',avg===null?'—':(avg/1000).toFixed(2)+' s')
+    put('lateCount',strikes.filter(p=>p.late).length)
+    put('pointSplit',fmt(Math.round(g.points/g.total))+' per pitch')
+    const groups=new Map()
+    for(const r of history){
+      const type=r.pitch.type
+      const counts=groups.get(type)||[0,0]
+      counts[0]+=Number(r.correct);counts[1]++
+      groups.set(type,counts)
+    }
+    $('pitchGroups').replaceChildren()
+    for(const [type,[right,total]] of [...groups].sort((a,b)=>b[1][1]-a[1][1])){
+      const row=document.createElement('div')
+      const label=document.createElement('span'),meter=document.createElement('i'),score=document.createElement('b')
+      label.textContent=type.replace('4-Seam Fastball','Four-seam')
+      meter.style.setProperty('--success',right*100/total+'%')
+      score.textContent=right+' / '+total
+      row.append(label,meter,score);$('pitchGroups').append(row)
+    }
+    $('donut').style.setProperty('--accuracy',g.accuracy+'%')
+    $('reportLA').src=ASSETS.whiteLA;$('reportSF').src=ASSETS.SF
+    document.querySelector('.stadium').style.setProperty('--park','url("'+ASSETS.clay+'")')
+    $('saveCard').querySelector('span').textContent='Save image'
+    $('missS').nextSibling.nodeValue=' missed strike'+(g.missedStrikes===1?'':'s')+'  ·  '
+    $('missB').nextSibling.nodeValue=' missed ball'+(g.missedBalls===1?'':'s')
+  }
+  function compare({scope,loading,error,comparison,rows}){
+    if(!data)return
+    const points=data.grade.points
+    if(scope==='This device'&&!loading){
+      const peers=rows.filter(r=>!r.me)
+      comparison={others:peers.length,below:peers.filter(r=>r.points<points).length,equal:peers.filter(r=>r.points===points).length}
+    }
+    const count=!error&&!loading&&comparison?comparison.others:0
+    const percentile=count?Math.round(100*(comparison.below+.5*comparison.equal)/count):null
+    Object.assign(data,{percentile,others:count,scope})
+    let width
+    if(count){
+      width=percentile
+      put('pctTitle','Score percentile')
+      put('population',scope+' · '+fmt(count)+' other '+(count===1?'player':'players'))
+      put('percentile',ordinal(percentile))
+      put('pctLow','0');put('pctMid','50th');put('pctHigh','100th')
+      const ties=comparison.equal
+      const median=Number.isFinite(comparison.median)?'  ·  Median '+fmt(comparison.median)+' pts':''
+      put('compareNote','Ahead of '+fmt(comparison.below)+' of '+fmt(count)+(ties?'  ·  Tied with '+fmt(ties):'')+median)
+      $('relative').title='Your points against each other player’s best score. Ties count half.'
+    }else{
+      const won=data.history.filter(r=>r.correct).reduce((n,r)=>n+r.points,0)
+      const lost=won-points
+      width=won/(won+lost)*100
+      put('pctTitle','Points breakdown')
+      put('population',scope)
+      put('percentile',(points>0?'+':'')+fmt(points))
+      put('pctLow','+'+fmt(won)+' earned');put('pctMid','');put('pctHigh','−'+fmt(lost)+' lost')
+      put('compareNote',loading?'Checking scores…':error?'Percentile unavailable. Refresh the scoreboard to retry.':'Your percentile will appear when another player posts here.')
+      $('relative').title=''
+    }
+    $('relative').classList.toggle('solo',!count)
+    $('relative').style.setProperty('--percentile',width+'%')
+  }
+  $('saveCard').onclick=async()=>{
+    if(!data)return
+    const label=$('saveCard').querySelector('span')
+    try{
+      const canvas=ShareCard.draw(data)
+      const file=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+      if(!file)throw Error('Missing PNG')
+      const url=URL.createObjectURL(file)
+      const a=document.createElement('a');a.href=url;a.download='The-Call-'+data.grade.points+'-pts.png'
+      document.body.append(a);a.click();a.remove()
+      setTimeout(()=>URL.revokeObjectURL(url),60000)
+      label.textContent='Image ready'
+      setTimeout(()=>label.textContent='Save image',2200)
+    }catch{label.textContent='Try again'}
+  }
+  return {show,compare}
 })()
 
 ;
@@ -2582,6 +2961,7 @@ function finish(){
   put('finalPoints',fmt(g.points))
   put('grade',g.letter);put('accuracy',g.accuracy+'%');put('correct',g.correct+' / '+g.total)
   put('missS',g.missedStrikes);put('missB',g.missedBalls);put('abs',g.challenges);put('overturned',g.overturned)
+  Recap.show(game)
   renderChart(-1)
   ranking.finish(game)
 }
@@ -2595,7 +2975,11 @@ function renderChart(index){
     ledger.replaceChildren(...all.map((r,i)=>{
       const button=document.createElement('button')
       button.className=r.correct?'':'miss'
-      button.textContent=String(i+1).padStart(2,'0')
+      const stem=document.createElement('i'),tag=document.createElement('span')
+      stem.style.setProperty('--bar',(Math.abs(r.points)/250*46)+'%')
+      tag.textContent=String(i+1)
+      button.append(stem,tag)
+      button.title='Pitch '+(i+1)+' · '+r.pitch.type+' · '+signed(r.points)
       button.setAttribute('aria-label','Pitch '+(i+1)+(r.correct?', correct':', missed'))
       button.onclick=()=>renderChart(selected===i?-1:i)
       return button
@@ -2605,12 +2989,12 @@ function renderChart(index){
     b.classList.toggle('picked',selected===i)
     b.setAttribute('aria-pressed',selected===i)
   })
-  put('all',chosen?'Pitch '+(selected+1)+' / '+all.length:'All pitches')
+  put('all',chosen?'Pitch '+(selected+1)+' / '+all.length:'Points by pitch')
   if(!chosen){
-    $('chartNote').innerHTML='<i style="background:#84ebb8"></i>Correct <i style="background:#ff855c"></i>Missed<br>Select a pitch to review your call.'
+    $('chartNote').innerHTML='<i style="background:#84ebb8"></i>Earned <i style="background:#ff855c"></i>Lost<span>Choose a pitch for details</span>'
   }else{
     const r=chosen,p=r.pitch
-    $('chartNote').innerHTML=p.type+' · '+p.mph.toFixed(1)+' mph<br>'+type(r.calledStrike)+' · '+callTime(r)+' · <b style="color:'+(r.correct?'#84ebb8':'#ff855c')+'">'+signed(r.points)+'</b><br>'+(r.correct?'Correct':'Missed')+' · Actual pitch was a '+type(p.strike).toLowerCase()
+    $('chartNote').innerHTML=p.type+' · '+p.mph.toFixed(1)+' mph · '+type(r.calledStrike)+' · '+callTime(r)+' · <b style="color:'+(r.correct?'#84ebb8':'#ff855c')+'">'+signed(r.points)+'</b> <span>'+(r.correct?'Correct':'Missed')+' · Actual '+type(p.strike).toLowerCase()+'</span>'
   }
 }
 $('prev').onclick=()=>renderChart(selected-1)
